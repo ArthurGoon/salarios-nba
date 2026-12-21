@@ -1,8 +1,21 @@
 # O que explica o salário de um jogador da NBA?
 
-Predição e interpretação dos salários da temporada 2022-23 (467 jogadores), comparando regressão linear, Ridge, Lasso, Random Forest e gradient boosting, com permutation importance e SHAP. Trabalho da disciplina de Mineração de Dados, UFSCar, 2026.
+Previsão e interpretação dos salários de 467 jogadores na temporada 2022-23, com regressão linear, Ridge, Lasso, Random Forest e gradient boosting.
 
-**Resultado.** Os modelos simples empatam com os complexos: no teste, o Ridge tem R² de 0,59 (em log), contra 0,55 do Random Forest e 0,56 do gradient boosting.
+![Importância das variáveis para prever o salário](docs/o_que_explica_o_salario.png)
+
+**Resultado principal.** Tempo em quadra e idade pesam muito mais do que pontos por jogo. Os modelos simples empatam com os complexos: no teste, o Ridge explica 59% da variação do salário (em log), contra 56% do gradient boosting e 55% do Random Forest.
+
+**Métodos:** validação cruzada, regularização, permutation importance, dependência parcial e SHAP. **Ferramentas:** Python (pandas, scikit-learn, SHAP).
+
+Trabalho da disciplina de Mineração de Dados, UFSCar, 2026.
+
+<details>
+<summary>English summary</summary>
+
+What explains an NBA player's salary? 467 players, 2022-23 season. Minutes played and age matter far more than points per game, and simple models match complex ones: on the test set, Ridge explains 59% of the variation in log salary, versus 56% for gradient boosting and 55% for Random Forest. Interpretation with permutation importance, partial dependence and SHAP.
+
+</details>
 
 ### Estrutura do repositório
 
@@ -13,7 +26,7 @@ Predição e interpretação dos salários da temporada 2022-23 (467 jogadores),
 
 ---
 
-## Regressão — como reproduzir
+## Regressão: como reproduzir
 
 ```bash
 cd Regressão
