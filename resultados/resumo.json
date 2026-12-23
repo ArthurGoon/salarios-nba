@@ -1,0 +1,128 @@
+{
+  "jogadores_na_temporada": 539,
+  "jogadores_analisados": 446,
+  "por_fase": {
+    "Já negociou": 255,
+    "Escala de novato": 114,
+    "Início de carreira": 77
+  },
+  "novatos": {
+    "jogadores": 114,
+    "r2_draft": 0.967,
+    "r2_desempenho": 0.251
+  },
+  "mercado": {
+    "r2": 0.677,
+    "r2_ic95": [
+      0.604,
+      0.738
+    ],
+    "erro_mediano_pct": 33.964,
+    "dentro_do_dobro_ou_metade_pct": 79.608,
+    "dentro_da_faixa_pct": 78.824,
+    "r2_tempo_e_idade": 0.649,
+    "r2_pontos_e_idade": 0.609,
+    "r2_sem_rescisao": 0.684,
+    "r2_so_hoopshype": 0.705
+  },
+  "temporada_anterior": {
+    "jogadores": 238,
+    "r2_mesma_temporada": 0.667,
+    "r2_temporada_anterior": 0.715,
+    "diferenca_ic95": [
+      -0.007,
+      0.107
+    ]
+  },
+  "contrato_seguinte": {
+    "novatos": 55,
+    "com_salario_depois": 44,
+    "turmas_2019_e_2020": {
+      "jogadores": 44,
+      "modelo": [
+        0.86,
+        0.73,
+        0.92
+      ],
+      "pontos": [
+        0.88,
+        0.77,
+        0.93
+      ],
+      "minutos": [
+        0.89,
+        0.8,
+        0.93
+      ],
+      "salario_de_novato": [
+        0.16,
+        -0.18,
+        0.47
+      ],
+      "ordem_do_draft": [
+        0.21,
+        -0.14,
+        0.51
+      ],
+      "mediana_seguinte_sobre_sugerido": 1.402
+    },
+    "so_turma_2020": {
+      "jogadores": 22,
+      "modelo": [
+        0.87,
+        0.67,
+        0.95
+      ],
+      "pontos": [
+        0.83,
+        0.55,
+        0.94
+      ],
+      "minutos": [
+        0.93,
+        0.77,
+        0.98
+      ],
+      "salario_de_novato": [
+        0.04,
+        -0.44,
+        0.53
+      ],
+      "ordem_do_draft": [
+        0.04,
+        -0.44,
+        0.53
+      ],
+      "mediana_seguinte_sobre_sugerido": 1.516
+    },
+    "quem_saiu_conta_como_ultimo": {
+      "jogadores": 55,
+      "modelo": [
+        0.74,
+        0.54,
+        0.87
+      ],
+      "pontos": [
+        0.79,
+        0.61,
+        0.9
+      ],
+      "minutos": [
+        0.77,
+        0.57,
+        0.9
+      ],
+      "salario_de_novato": [
+        0.32,
+        0.02,
+        0.57
+      ],
+      "ordem_do_draft": [
+        0.34,
+        0.05,
+        0.6
+      ],
+      "mediana_seguinte_sobre_sugerido": 1.146
+    }
+  }
+}

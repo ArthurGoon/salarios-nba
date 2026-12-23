@@ -1,7 +1,7 @@
-modelo,r2,r2_desvio,erro_mediano_pct,mae_usd,divisoes_em_que_o_ridge_vence
-Média (referência),-0.0108,0.0067,76.4442,7103252.3708,10
-Regressão linear,0.6385,0.0731,43.5294,4038253.6642,6
-Ridge,0.6462,0.0723,43.0046,4112651.722,0
-Lasso,0.6507,0.0747,42.5551,3968854.5724,3
-Random Forest,0.6572,0.0788,40.4271,3704855.9208,4
-Gradient boosting,0.658,0.0851,41.6972,3570712.0604,3
+modelo,r2,erro_mediano_pct,diferenca_para_ridge,diferenca_min,diferenca_max
+Ridge,0.677,33.964,0.0,0.0,0.0
+Média (referência),-0.01,67.796,-0.686,-0.752,-0.618
+Regressão linear,0.673,32.531,-0.004,-0.016,0.009
+Lasso,0.68,33.512,0.004,-0.002,0.01
+Random Forest,0.658,37.438,-0.019,-0.051,0.01
+Gradient boosting,0.652,34.398,-0.025,-0.056,0.004
