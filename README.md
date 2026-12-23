@@ -1,5 +1,7 @@
 # O que explica o salário de um jogador da NBA?
 
+[![CI](https://github.com/ArthurGoon/salarios-nba/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/salarios-nba/actions/workflows/ci.yml)
+
 **Um jogador da NBA é pago pelo que joga ou pela regra do contrato em que está?**
 
 Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um desempenho mostra quem custa pouco, quem custa muito e quem vai ficar caro na próxima renovação. Este projeto responde com os salários e as estatísticas da temporada 2022-23.
@@ -20,7 +22,7 @@ Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um des
 
 ![Quanto cada grupo de informações explica sozinho e quanto faz falta](figuras/grupos.png)
 
-**4. O salário de novato diz pouco sobre o contrato seguinte. O desempenho diz muito.** O teste usa os novatos de 2019 e 2020 que seguiram na liga e o que receberam no primeiro ano fora da tabela. A correlação de ordem vai de 0 (nenhuma relação) a 1 (mesma ordem). Ela é de 0,16 para o salário de novato e de 0,86 para o salário sugerido pelo modelo. Pontos por jogo, sozinhos, chegam a 0,88. O modelo não ordena melhor que os pontos. O que ele acrescenta é o valor em dólares, e esse valor costuma ficar abaixo: na mediana, o contrato seguinte foi 1,4 vez o sugerido.
+**4. O salário de novato diz pouco sobre o contrato seguinte. O desempenho diz muito.** Entre os novatos de 2019 e 2020 que seguiram na liga, comparei a ordem dos salários antes e depois do novo contrato. A correlação seria 1 se a ordem fosse a mesma e 0 se não houvesse relação. Ela é de 0,16 para o salário de novato e de 0,86 para o salário sugerido pelo modelo. Só os pontos por jogo já chegam a 0,88. O que o modelo acrescenta é um valor em dólares, que costuma ficar baixo: na mediana, o contrato seguinte foi 1,4 vez o sugerido.
 
 ![Contrato seguinte comparado com o salário de novato e com o sugerido](figuras/contrato_seguinte.png)
 
