@@ -23,19 +23,20 @@ def virgula(v):
 
 def test_numeros_escritos_na_pagina():
     m, n, c = R["mercado"], R["novatos"], R["contrato_seguinte"]
-    seguiram = [j for j in JOGADORES if j["seguinte"]]
-    acima = sum(j["seguinte"] > j["sugerido"] for j in seguiram)
     turma, todos = c["turmas_2019_e_2020"], c["quem_saiu_conta_como_ultimo"]
     novatos = [j for j in JOGADORES if j["fase"] == NOVATO]
     assert round(10 * sum(j["salario"] < j["sugerido"] for j in novatos) / len(novatos)) == 8
     esperado = [
-        f"São {n['jogadores']} novatos da 1ª rodada", f"{100 * n['r2_draft']:.0f}% da variação do salário vem da ordem",
-        f"{100 * n['r2_desempenho']:.0f}% é o que o desempenho", f"{100 * m['r2']:.0f}% da variação do salário é explicada",
+        f"São {n['jogadores']} novatos da 1ª rodada",
+        f"{100 * n['r2_draft']:.0f}% das diferenças de salário se explicam pela ordem",
+        f"{100 * n['r2_desempenho']:.0f}% é quanto o desempenho",
+        f"{100 * m['r2']:.0f}% das diferenças de salário se explicam por estatísticas",
         f"Estes {R['por_fase'][MERCADO]} entraram", f"os {R['por_fase'][MERCADO]} jogadores que já negociaram",
-        f"Os {c['com_salario_depois']} novatos de 2019 e 2020", f"{acima} dos {len(seguiram)} passam a receber mais",
-        f"{virgula(turma['modelo'][0])} é a semelhança", f"ela é de {virgula(turma['salario_de_novato'][0])}",
-        f"Outros {c['novatos'] - c['com_salario_depois']} não tinham",
-        f"mudam para {virgula(todos['modelo'][0])} e {virgula(todos['salario_de_novato'][0])}",
+        f"São os {c['com_salario_depois']} que seguiram na liga",
+        f"{virgula(turma['modelo'][0])} em uma escala até 1",
+        f"salário de novato fica em {virgula(turma['salario_de_novato'][0])}",
+        f"Outros {c['novatos'] - c['com_salario_depois']} ficaram sem contrato",
+        f"os números são {virgula(todos['modelo'][0])} e {virgula(todos['salario_de_novato'][0])}",
         f"erro mediano é de {m['erro_mediano_pct']:.0f}%",
         f"Dos {R['jogadores_na_temporada']} que entraram em quadra, {len(DADOS['fora'])} não tinham"]
     assert not [e for e in esperado if e not in PAGINA]
@@ -70,7 +71,7 @@ def test_veredito_segue_a_faixa_e_o_contrato(navegador):
         assert lugar == ("mais" if j["salario"] > j["maior"] else "menos" if j["salario"] < j["menor"] else "dentro")
         assert ("fila do draft" in veredito) == (j["fase"] == NOVATO)
         if j["fase"] == MERCADO:
-            assert veredito == {"mais": "Ganha mais que o esperado", "menos": "Ganha menos que o esperado",
+            assert veredito == {"mais": "Não. Ganha mais que o esperado", "menos": "Não. Ganha menos que o esperado",
                                 "dentro": "Dentro do esperado"}[lugar]
         assert ("rescisão" in explicacao) == bool(j["rescisao"])
         assert not re.search(r"undefined|NaN|null| 0ª", explicacao), nome

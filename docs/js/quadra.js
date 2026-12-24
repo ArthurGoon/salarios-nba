@@ -1,46 +1,48 @@
 // A quadra: cada ponto é um jogador, que corre do banco para o lugar dele em cada momento da história.
 import { MERCADO, NOVATO, NUMERO_DA_POSICAO, dolares, limitar, sobrenome } from "./calculos.js";
 import { $, animar, elemento, semMovimento, suave } from "./comum.js";
+import { criarCena } from "./cena.js";
 
-const TINTA = "#2b1131";
-const CAL = "#fffaf0";
+const [TINTA, FERRUGEM, CAL] = ["#2b1131", "#96341c", "#fffaf0"];
 const [PISO, TOPO] = [1e6, 53e6];
 const MARCAS = [1e6, 2e6, 5e6, 10e6, 20e6, 50e6];
 const daFila = (j) => (30.6 - j.escolha) / 30.2; // a 1ª escolha fica à direita
-const doJogo = (j) => Math.log(j.sugerido / PISO) / Math.log(TOPO / PISO);
 const emDolar = (v) => Math.log(v / PISO) / Math.log(TOPO / PISO);
+const doJogo = (j) => emDolar(j.sugerido);
+const trecho = (t, de, ate) => limitar((t - de) / (ate - de), 0, 1);
 
-// Cada momento diz quem joga, o eixo x e o y de cada um. "nomes" são os casos rotulados na quadra.
+// Cada momento diz quem joga, quem fica só como sombra e onde. "nomes" são os casos rotulados.
 const MOMENTOS = [
-  { joga: (j) => j.fase === NOVATO, x: daFila, y: (j) => j.salario, eixo: "fila", turmas: true, nomes: [] },
+  { joga: (j) => j.fase === NOVATO, x: daFila, y: (j) => j.salario, eixo: "fila", nomes: [] },
   { joga: (j) => j.fase === NOVATO, x: doJogo, y: (j) => j.salario, eixo: "jogo", nomes: ["LaMelo Ball", "Desmond Bane", "James Wiseman"] },
-  { joga: (j) => j.fase === MERCADO, x: doJogo, y: (j) => j.salario, eixo: "jogo", nomes: ["Stephen Curry", "Duncan Robinson", "Dennis Schröder"] },
-  { joga: (j) => j.seguinte !== null, x: doJogo, y: (j) => j.seguinte, eixo: "jogo", salto: true, nomes: ["Desmond Bane", "James Wiseman"] },
+  { joga: (j) => j.fase === MERCADO, x: doJogo, y: (j) => j.salario, eixo: "jogo", nomes: ["Rudy Gobert", "Duncan Robinson", "Dennis Schröder"] },
+  { joga: (j) => j.seguinte !== null, sombra: (j) => j.fase === MERCADO, x: doJogo, y: (j) => j.seguinte, eixo: "jogo", salto: true, nomes: ["Tyrese Haliburton", "James Wiseman"] },
 ];
 
 export function criarQuadra(jogadores, aoEscolher) {
   const tela = $("quadra");
   const g = tela.getContext("2d");
   const dica = $("dica");
-  const pontos = jogadores.map((j) => ({ j, x: 0, y: 0, r: 0, joga: false }));
-  let [L, A, campo, banco] = [0, 0, null, null];
-  let [momento, escolhido, sobre, fase, parar] = [0, null, null, 1, () => {}];
+  const cena = criarCena(jogadores);
+  const pontos = jogadores.map((j) => ({ j, x: 0, y: 0, r: 0, alfa: 1, joga: false }));
+  let [L, A, campo, banco, rotulos] = [0, 0, null, null, []];
+  let [momento, anterior, escolhido, sobre, fase, parar] = [0, 0, null, null, 1, () => {}];
+  const estreita = () => L < 600;
 
   const naQuadra = (u, valor) => [campo.x + u * campo.l, campo.y + (1 - emDolar(valor)) * campo.a];
 
   function medir() {
-    const escala = Math.min(2, devicePixelRatio || 1);
     if (tela.clientHeight < 200) return; // ainda sem estilo ou em janela minúscula
+    const escala = Math.min(2, devicePixelRatio || 1);
     [L, A] = [tela.clientWidth, tela.clientHeight];
     tela.width = L * escala;
     tela.height = A * escala;
     g.setTransform(escala, 0, 0, escala, 0, 0);
-    const estreito = L < 600;
-    const fundo = estreito ? 104 : 112;
-    campo = { x: 34, y: 30, l: L - 48, a: A - 30 - fundo };
-    banco = { x: 34, y: A - (estreito ? 32 : 44), l: L - 48, passo: estreito ? 6.4 : 9, r: estreito ? 1.9 : 2.7 };
+    const topo = estreita() ? 34 : 50;
+    campo = { x: 34, y: topo, l: L - 48, a: A - topo - (estreita() ? 104 : 116) };
+    banco = { x: 34, y: A - (estreita() ? 32 : 44), l: L - 48, passo: estreita() ? 6.4 : 9, r: estreita() ? 1.9 : 2.7 };
     alvos();
-    for (const p of pontos) [p.x, p.y, p.r] = [p.fx, p.fy, p.fr];
+    for (const p of pontos) [p.x, p.y, p.r, p.alfa] = [p.fx, p.fy, p.fr, p.fa];
     fase = 1;
     pintar();
   }
@@ -51,42 +53,92 @@ export function criarQuadra(jogadores, aoEscolher) {
     let sentados = 0;
     for (const p of pontos) {
       p.joga = m.joga(p.j);
-      if (p.joga) {
-        [p.fx, p.fy] = naQuadra(m.x(p.j), m.y(p.j));
-        p.fr = L < 600 ? 4.4 : 6.2;
-        if (m.salto) p.meio = naQuadra(m.x(p.j), p.j.salario)[1];
+      p.sombra = !p.joga && Boolean(m.sombra?.(p.j));
+      p.fa = p.sombra ? 0.2 : p.joga ? 1 : 0.5;
+      if (p.joga || p.sombra) {
+        [p.fx, p.fy] = naQuadra(m.x(p.j), p.sombra ? p.j.salario : m.y(p.j));
+        p.fr = estreita() ? 4.2 : 6.2;
+        p.meio = naQuadra(m.x(p.j), p.j.salario)[1];
+        p.cor = m.eixo === "jogo" && (p.sombra ? p.j.salario : m.y(p.j)) > p.j.sugerido ? FERRUGEM : TINTA;
       } else {
         const k = sentados++;
         p.fx = banco.x + ((k % porFila) + 0.5) * banco.passo;
         p.fy = banco.y + Math.floor(k / porFila) * banco.passo;
         p.fr = banco.r;
+        p.cor = TINTA;
       }
     }
-    return sentados;
+    posicionarRotulos(m);
+  }
+
+  // "Recebe mais" e "Recebe menos", nos cantos da quadra
+  function letreiroDoCanto() {
+    const corpo = limitar(campo.l * 0.05, 19, 42);
+    g.font = `${corpo}px Camisa`;
+    return { corpo, recuo: limitar(campo.l * 0.022, 9, 20), largura: g.measureText("RECEBE MENOS").width };
+  }
+
+  // Cada nome vai para o lugar, em volta do ponto, em que cobre menos pontos.
+  function posicionarRotulos(m) {
+    const corpo = 15;
+    const jogam = pontos.filter((p) => p.joga || p.sombra);
+    const eleito = jogam.find((p) => p.j === escolhido);
+    rotulos = [];
+    const caixas = cena.ocupa && m.salto ? [cena.ocupa(campo)] : [];
+    if (m.eixo === "jogo") {
+      const { corpo: alto, recuo, largura } = letreiroDoCanto();
+      caixas.push({ x: campo.x + campo.l - recuo - largura, y: campo.y + campo.a - recuo - alto, w: largura, h: alto });
+    }
+    const comNome = [eleito, ...m.nomes.map((n) => jogam.find((q) => q.j.nome === n && q !== eleito))].filter(Boolean);
+    for (const p of comNome) {
+      const forte = p === eleito;
+      const nome = estreita() ? sobrenome(p.j.nome) : p.j.nome;
+      g.font = `bold ${forte ? 18 : corpo}px Lato`;
+      const [w, h] = [g.measureText(nome).width + (forte ? 18 : 6), forte ? 29 : 20];
+      let melhor = null;
+      for (const raio of forte ? [17, 34, 54] : [22, 38, 56]) {
+        for (let a = 0; a < 16; a++) {
+          const [cx, cy] = [Math.cos((a * Math.PI) / 8), Math.sin((a * Math.PI) / 8)];
+          const [px, py] = [p.fx + cx * raio, p.fy + cy * raio];
+          const caixa = { x: cx > 0.3 ? px : cx < -0.3 ? px - w : px - w / 2, y: cy > 0.3 ? py : cy < -0.3 ? py - h : py - h / 2, w, h, px, py };
+          const dentro = caixa.x > campo.x + 5 && caixa.x + w < campo.x + campo.l - 5 && caixa.y > campo.y + 5 && caixa.y + h < campo.y + campo.a - 5;
+          const bate = (c) => caixa.x < c.x + c.w + 4 && c.x < caixa.x + w + 4 && caixa.y < c.y + c.h + 4 && c.y < caixa.y + h + 4;
+          const cobertos = jogam.filter((q) => q !== p && bate({ x: q.fx - 5, y: q.fy - 5, w: 10, h: 10 }));
+          const pesos = cobertos.reduce((s, q) => s + (comNome.includes(q) ? 40 : 6), 0);
+          const custo = (dentro ? 0 : 99) + caixas.filter(bate).length * 60 + pesos + raio / 8 + Math.abs(cy) * 2;
+          if (!melhor || custo < melhor.custo) melhor = { ...caixa, custo };
+        }
+      }
+      if (!forte && melhor.custo > (estreita() ? 24 : 60)) continue;
+      caixas.push(melhor);
+      rotulos.push({ p, nome, forte, ...melhor });
+    }
   }
 
   function mudar(novo) {
     if (novo === momento) return;
     parar();
-    momento = novo;
-    if (!campo) return;
+    [anterior, momento] = [momento, novo];
     sobre = null;
-    for (const p of pontos) [p.dx, p.dy, p.dr] = [p.x, p.y, p.r];
+    const { salto } = MOMENTOS[momento];
+    cena.mostrar(salto);
+    if (!campo) return;
+    for (const p of pontos) [p.dx, p.dy, p.dr, p.da] = [p.x, p.y, p.r, p.alfa];
     alvos();
-    const salto = MOMENTOS[momento].salto;
-    parar = animar(salto ? 1700 : 1000, (t) => {
+    // No último momento, quem estava no banco entra primeiro com o salário de novato e só depois salta.
+    parar = animar(salto ? 2300 : 1100, (t) => {
       fase = t;
       for (const p of pontos) {
         const espera = ((p.j.i * 37) % 100) / 100;
-        const ida = salto ? limitar(t / 0.5 - espera * 0.25, 0, 1) : limitar(t * 1.4 - espera * 0.4, 0, 1);
-        const e = suave(limitar(ida / (salto ? 0.75 : 1), 0, 1));
+        const e = suave(salto ? trecho(t, espera * 0.12, 0.3 + espera * 0.12) : trecho(t, espera * 0.28, 0.66 + espera * 0.28));
         const y = p.joga && salto ? p.meio : p.fy;
         p.x = p.dx + (p.fx - p.dx) * e;
         p.y = p.dy + (y - p.dy) * e;
         p.r = p.dr + (p.fr - p.dr) * e;
-        if (p.joga && salto) p.y += (p.fy - p.meio) * suave(limitar((t - 0.5) / 0.4 - espera * 0.25, 0, 1));
+        p.alfa = p.da + (p.fa - p.da) * e;
+        if (p.joga && salto) p.y += (p.fy - p.meio) * suave(trecho(t, 0.52 + espera * 0.1, 0.86 + espera * 0.1));
       }
-      if (t === 1) for (const p of pontos) [p.x, p.y, p.r] = [p.fx, p.fy, p.fr];
+      if (t === 1) for (const p of pontos) [p.x, p.y, p.r, p.alfa] = [p.fx, p.fy, p.fr, p.fa];
       pintar();
     });
   }
@@ -95,13 +147,22 @@ export function criarQuadra(jogadores, aoEscolher) {
     g.font = fonte;
     g.textAlign = lado;
     if (contorno) {
-      g.lineWidth = 5;
+      g.lineWidth = 6;
       g.lineJoin = "round";
-      g.strokeStyle = "#ecd0a0";
+      g.strokeStyle = "#ecd2a6";
       g.strokeText(t, x, y);
     }
     g.fillStyle = cor;
     g.fillText(t, x, y);
+  }
+
+  function risco(x0, y0, x1, y1, cor, largura) {
+    g.strokeStyle = cor;
+    g.lineWidth = largura;
+    g.beginPath();
+    g.moveTo(x0, y0);
+    g.lineTo(x1, y1);
+    g.stroke();
   }
 
   // Marcação de uma quadra de verdade, como tinta gasta sob os dados.
@@ -110,8 +171,8 @@ export function criarQuadra(jogadores, aoEscolher) {
     g.beginPath();
     g.rect(x, y, l, a);
     g.clip();
-    g.fillStyle = "rgba(150,52,28,.13)";
-    g.strokeStyle = "rgba(150,52,28,.26)";
+    g.fillStyle = "rgba(150,52,28,.09)";
+    g.strokeStyle = "rgba(150,52,28,.16)";
     g.lineWidth = 2;
     const deitada = l > a;
     const [longo, curto] = deitada ? [l, a] : [a, l];
@@ -144,39 +205,57 @@ export function criarQuadra(jogadores, aoEscolher) {
     g.restore();
   }
 
-  function pintarEixos(m) {
+  function pintarFila() {
+    const { x, y, l, a } = campo;
+    for (const e of estreita() ? [30, 20, 10, 1] : [30, 25, 20, 15, 10, 5, 1]) texto(`${e}ª`, x + daFila({ escolha: e }) * l, y + a + 21, { lado: "center" });
+    texto(estreita() ? "Ordem de escolha no draft" : "Ordem de escolha no draft, da última à primeira", x + l, y + a + 42, { lado: "right" });
+  }
+
+  // traço: quanto da linha de igualdade já foi pintado
+  function pintarJogo(traco) {
+    const { x, y, l, a } = campo;
+    for (const v of MARCAS) texto(v / 1e6, x + emDolar(v) * l, y + a + 21, { lado: "center" });
+    texto(estreita() ? "O jogo sugere (US$ milhões)" : "O jogo sugere (US$ milhões), por estatísticas e idade", x + l, y + a + 42, { lado: "right" });
+    const [x1, y1] = [x + l * traco, y + a - a * traco];
+    risco(x, y + a, x1, y1, TINTA, 7);
+    risco(x, y + a, x1, y1, CAL, 4);
+    const { corpo, recuo } = letreiroDoCanto();
+    const fonte = `${corpo}px Camisa`;
+    if (!MOMENTOS[momento].salto) texto("RECEBE MAIS", x + recuo, y + recuo + corpo * 0.72, { fonte, cor: FERRUGEM });
+    texto("RECEBE MENOS", x + l - recuo, y + a - recuo, { fonte, lado: "right" });
+  }
+
+  function pintarIgualdade({ x, y, l, a }) {
+    g.save();
+    g.translate(x + l * 0.02, y + a * 0.98);
+    g.rotate(-Math.atan2(a, l));
+    texto("recebe = o jogo sugere", 0, -13, { fonte: "bold 15px Lato", contorno: true });
+    g.restore();
+  }
+
+  function pintarEixos() {
     const { x, y, l, a } = campo;
     pintarPiso(campo);
+    const verbo = MOMENTOS[momento].salto ? "Passou a receber" : "Recebe";
+    texto(`${verbo}${estreita() && MOMENTOS[momento].salto ? "" : " (US$ milhões)"}`, x - 2, y - 12);
+    for (const v of MARCAS) {
+      const [, py] = naQuadra(0, v);
+      if (v > PISO) risco(x, py, x + l, py, "rgba(255,250,240,.6)", 1);
+      texto(v / 1e6, x - 9, Math.min(py + 5, y + a), { lado: "right" });
+    }
+    const eixos = { fila: pintarFila, jogo: pintarJogo };
+    const [de, para] = [MOMENTOS[anterior].eixo, MOMENTOS[momento].eixo];
+    if (de === para) eixos[para](1);
+    else {
+      g.globalAlpha = 1 - trecho(fase, 0, 0.18);
+      if (fase < 0.18) eixos[de](1);
+      g.globalAlpha = trecho(fase, 0.18, 0.4);
+      eixos[para](suave(trecho(fase, 0.2, 0.75)));
+      g.globalAlpha = 1;
+    }
     g.strokeStyle = CAL;
     g.lineWidth = 4;
     g.strokeRect(x, y, l, a);
-    texto("Recebe (US$ milhões)", x - 2, y - 12);
-    for (const v of MARCAS) {
-      const [, py] = naQuadra(0, v);
-      g.fillStyle = "rgba(255,250,240,.55)";
-      if (v > PISO) g.fillRect(x, py - 0.5, l, 1);
-      texto(v / 1e6, x - 9, Math.min(py + 5, y + a), { lado: "right" });
-    }
-    const base = y + a + 20;
-    if (m.eixo === "fila") {
-      for (const e of L < 600 ? [30, 20, 10, 1] : [30, 25, 20, 15, 10, 5, 1]) texto(`${e}ª`, x + daFila({ escolha: e }) * l, base, { lado: "center" });
-      texto("Lugar na fila do draft", x + l, base + 20, { lado: "right" });
-      return;
-    }
-    for (const v of MARCAS) texto(v / 1e6, x + emDolar(v) * l, base, { lado: "center" });
-    texto(L < 600 ? "O jogo sugere (US$ milhões)" : "O jogo sugere (US$ milhões), por estatística e idade", x + l, base + 20, { lado: "right" });
-    const [[x0, y0], [x1, y1]] = [naQuadra(0, PISO), naQuadra(1, TOPO)];
-    g.strokeStyle = CAL;
-    g.lineWidth = 4;
-    g.beginPath();
-    g.moveTo(x0, y0);
-    g.lineTo(x1, y1);
-    g.stroke();
-    const fonte = `${limitar(l * 0.05, 19, 44)}px Camisa`;
-    const cor = "rgba(150,52,28,.62)";
-    const recuo = limitar(l * 0.02, 8, 20);
-    texto("RECEBE MAIS", x + recuo, y + recuo + limitar(l * 0.04, 15, 34), { fonte, cor });
-    texto("RECEBE MENOS", x + l - recuo, y + a - recuo, { fonte, cor, lado: "right" });
   }
 
   function pintarTurmas() {
@@ -188,98 +267,80 @@ export function criarQuadra(jogadores, aoEscolher) {
       turma.forEach((p, i) => g[i ? "lineTo" : "moveTo"](p.x, p.y));
       g.stroke();
     }
-    const [x, y] = naQuadra(daFila({ escolha: 9.5 }), 6.6e6);
-    texto(L < 600 ? "4º ano" : "Turma de 2019, no 4º ano de contrato", x - 6, y - (L < 600 ? 12 : 16), { lado: "right", fonte: "bold 15px Lato", contorno: true });
-    const [x2, y2] = naQuadra(daFila({ escolha: 16 }), 3.4e6);
-    texto(L < 600 ? "1º a 3º ano" : "Turmas de 2020, 2021 e 2022", x2 + 6, y2 + 30, { fonte: "bold 15px Lato", contorno: true });
+    const [x, y] = naQuadra(daFila({ escolha: 11 }), 6.6e6);
+    texto(estreita() ? "4º ano" : "Quem está no 4º ano de contrato", x, y - 12, { lado: "right", fonte: "bold 15px Lato", contorno: true });
+    const [x2, y2] = naQuadra(daFila({ escolha: 17 }), 2.4e6);
+    texto(estreita() ? "1º a 3º ano" : "Do 1º ao 3º ano", x2, y2 + 6, { fonte: "bold 15px Lato", contorno: true });
   }
 
-  function rotulo(p, forte) {
-    const nome = L < 600 ? sobrenome(p.j.nome) : p.j.nome;
-    const fonte = `bold ${forte ? 17 : 15}px Lato`;
-    g.font = fonte;
-    const largura = g.measureText(nome).width;
-    const lado = p.x + largura + 24 > campo.x + campo.l ? "right" : "left";
-    const dx = (forte ? 19 : 11) * (lado === "left" ? 1 : -1);
-    if (!forte) return texto(nome, p.x + dx, p.y + 5, { fonte, lado, contorno: true });
-    g.fillStyle = TINTA;
-    g.fillRect(p.x + dx - (lado === "left" ? 7 : largura + 7), p.y - 13, largura + 14, 27);
-    texto(nome, p.x + dx, p.y + 6, { fonte, lado, cor: CAL });
+  function pintarNumero(p) {
+    texto(NUMERO_DA_POSICAO[p.j.posicao], p.x + 0.5, p.y + 6, { fonte: "17px Camisa", lado: "center", cor: CAL });
   }
 
-  function ficha(p) {
-    g.fillStyle = TINTA;
+  const corDe = (p) => (fase > 0.5 ? p.cor : TINTA);
+
+  function pintarRotulo({ p, nome, forte, ...lugar }) {
+    // o nome acompanha o ponto enquanto ele salta
+    const [andou, { w, h }] = [p.y - p.fy, lugar];
+    const [x, y, px, py] = [lugar.x, lugar.y + andou, lugar.px, lugar.py + andou];
+    const soNumero = forte && p.joga && estreita() && MOMENTOS[momento].salto;
+    if (!soNumero) risco(p.x, p.y, px, py, TINTA, forte ? 3 : 1.5);
+    g.beginPath();
+    g.arc(p.x, p.y, forte ? 13 : 8, 0, 7);
+    g.fillStyle = corDe(p);
+    g.fill();
     g.strokeStyle = CAL;
     g.lineWidth = 3;
-    g.beginPath();
-    g.arc(p.x, p.y, 13, 0, 7);
-    g.fill();
     g.stroke();
-    texto(NUMERO_DA_POSICAO[p.j.posicao], p.x + 0.5, p.y + 6, { fonte: "17px Camisa", lado: "center", cor: CAL });
+    if (soNumero) return pintarNumero(p); // no celular, o nome já está no placar da cena
+    if (!forte) return texto(nome, x + 3, y + 15, { fonte: "bold 15px Lato", contorno: true });
+    pintarNumero(p);
+    g.fillStyle = TINTA;
+    g.fillRect(x, y, w, h);
+    texto(nome, x + 9, y + 21, { fonte: "bold 18px Lato", cor: CAL });
+  }
+
+  function pintarPonto(p) {
+    g.globalAlpha = p.alfa;
+    g.fillStyle = corDe(p);
+    g.beginPath();
+    g.arc(p.x, p.y, p.r, 0, 7);
+    g.fill();
+    if (p.joga) g.stroke();
   }
 
   function pintar() {
     if (!campo) return;
     const m = MOMENTOS[momento];
     g.clearRect(0, 0, L, A);
-    pintarEixos(m);
-    if (m.salto) {
-      // a nuvem de quem já negociou fica ao fundo, e o rastro liga o salário de novato ao seguinte
-      g.fillStyle = "rgba(43,17,49,.17)";
-      for (const { j } of pontos) {
-        if (j.fase !== MERCADO) continue;
-        const [x, y] = naQuadra(doJogo(j), j.salario);
-        g.beginPath();
-        g.arc(x, y, 4.5, 0, 7);
-        g.fill();
-      }
-      if (fase > 0.5) {
-        g.strokeStyle = "rgba(43,17,49,.5)";
-        g.lineWidth = 1.5;
-        g.beginPath();
-        for (const p of pontos) {
-          if (!p.joga) continue;
-          g.moveTo(p.x, p.meio);
-          g.lineTo(p.x, p.y);
-        }
-        g.stroke();
-      }
+    pintarEixos();
+    if (m.eixo === "fila") {
+      g.globalAlpha = trecho(fase, 0.85, 1);
+      pintarTurmas();
+      g.globalAlpha = 1;
     }
-    if (m.turmas && fase > 0.98) pintarTurmas();
+    if (m.salto && fase > 0.5) for (const p of pontos) if (p.joga) risco(p.x, p.meio, p.x, p.y, "rgba(43,17,49,.5)", 1.5);
     g.strokeStyle = CAL;
     g.lineWidth = 1.3;
-    for (const p of pontos) {
-      g.fillStyle = p.joga ? TINTA : "rgba(43,17,49,.5)";
-      g.beginPath();
-      g.arc(p.x, p.y, p.r, 0, 7);
-      g.fill();
-      if (p.joga) g.stroke();
-    }
-    const fora = pontos.filter((p) => !p.joga).length;
+    for (const p of pontos) if (!p.joga) pintarPonto(p);
+    for (const p of pontos) if (p.joga) pintarPonto(p);
+    g.globalAlpha = 1;
     const eleito = pontos.find((p) => p.j === escolhido);
-    const sentado = eleito && !eleito.joga ? `, com ${eleito.j.nome}` : "";
-    texto(`No banco: ${fora} jogadores${sentado}`, banco.x, banco.y - 9);
-    if (sentado) {
-      g.lineWidth = 2;
-      g.fillStyle = TINTA;
-      g.beginPath();
-      g.arc(eleito.x, eleito.y, 6, 0, 7);
-      g.fill();
-      g.stroke();
-    }
-    if (fase > 0.98) {
-      for (const p of pontos) if (p.joga && p !== eleito && p !== sobre && m.nomes.includes(p.j.nome)) rotulo(p);
-    }
-    if (sobre && sobre !== eleito) {
+    const fora = pontos.filter((p) => !p.joga && !p.sombra);
+    const sentado = fora.includes(eleito) ? `, com ${estreita() ? sobrenome(eleito.j.nome) : eleito.j.nome}` : "";
+    texto(`No banco, fora desta conta: ${fora.length}${sentado}`, banco.x, banco.y - 9);
+    if (!estreita()) texto("Clique em um ponto", banco.x + banco.l, banco.y - 9, { lado: "right", fonte: "bold 15px Lato" });
+    if (sobre && sobre.j !== escolhido) {
+      g.strokeStyle = CAL;
       g.lineWidth = 3;
       g.beginPath();
       g.arc(sobre.x, sobre.y, 10, 0, 7);
       g.stroke();
     }
-    if (eleito?.joga) {
-      ficha(eleito);
-      rotulo(eleito, true);
-    }
+    g.globalAlpha = m.salto ? trecho(fase, 0.3, 0.45) : trecho(fase, 0.84, 1);
+    if (m.eixo === "jogo" && !estreita()) pintarIgualdade(campo);
+    for (const r of [...rotulos].reverse()) if (r.forte || !m.salto || fase === 1) pintarRotulo(r);
+    g.globalAlpha = 1;
   }
 
   function perto(e) {
@@ -335,12 +396,14 @@ export function criarQuadra(jogadores, aoEscolher) {
   const botoes = [...document.querySelectorAll("#momentos button")];
   function acompanhar() {
     const estreito = innerWidth < 900;
-    const linha = innerHeight * (estreito ? 0.86 : 0.6);
+    const linha = innerHeight * (estreito ? 0.86 : 0.62);
     let atual = 0;
     passos.forEach((p, i) => { if (p.getBoundingClientRect().top < linha) atual = i; });
     passos.forEach((p, i) => p.classList.toggle("ativo", i === atual));
     botoes.forEach((b, i) => b.setAttribute("aria-pressed", i === atual));
     mudar(atual);
+    const dentro = $("quadra").getBoundingClientRect().bottom > innerHeight * 0.4;
+    document.dispatchEvent(new CustomEvent("momento", { detail: Boolean(MOMENTOS[atual].salto) && dentro }));
   }
   addEventListener("scroll", acompanhar, { passive: true });
   botoes.forEach((b, i) => b.addEventListener("click", () => {
@@ -351,6 +414,8 @@ export function criarQuadra(jogadores, aoEscolher) {
   acompanhar();
   return (j) => {
     escolhido = j;
+    cena.trocar(j);
+    if (campo) posicionarRotulos(MOMENTOS[momento]);
     pintar();
   };
 }

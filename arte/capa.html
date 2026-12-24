@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Capa de 1280 por 640 (docs/capa.png). Abra com um servidor na raiz do repositório: /arte/capa.html -->
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Capa</title>
+<link rel="stylesheet" href="../docs/estilo.css">
+<style>
+  body { width: 1280px; height: 640px; overflow: hidden; }
+  .ginasio { display: block; width: 1280px; height: 640px; min-height: 0; padding: 0; }
+  .piso-fundo { height: 170px; }
+  h1 { position: relative; z-index: 3; padding-top: 34px; font-size: 116px; line-height: 1; text-align: center; white-space: nowrap; }
+  .capa-placar { position: absolute; z-index: 2; left: 70px; right: 70px; top: 176px; height: 330px; padding: 26px 44px; background: var(--painel); border: 7px solid var(--moldura); border-radius: 6px; }
+  .capa-placar::before, .capa-placar::after { content: ""; position: absolute; z-index: -1; bottom: 100%; width: 6px; height: 200px; background: var(--moldura); }
+  .capa-placar::before { left: 0; }
+  .capa-placar::after { right: 0; }
+  .lados { display: flex; justify-content: space-between; font: 40px/1 Camisa; text-transform: uppercase; }
+  .lados canvas { display: block; width: 500px; aspect-ratio: 19 / 7; margin-top: 16px; }
+  .lados div:last-child { color: var(--branco); }
+  .lados div:first-child { color: var(--ambar); }
+  .capa-reflexo canvas { position: absolute; top: 500px; width: 610px; height: 200px; filter: blur(8px); opacity: .5; mix-blend-mode: screen; }
+  .capa-pe { position: absolute; z-index: 3; left: 70px; right: 70px; bottom: 34px; display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; }
+</style>
+<div class="ginasio">
+  <div class="piso-fundo"><i></i></div>
+  <h1>Ganha pelo que joga?</h1>
+  <div class="capa-placar">
+    <div class="lados"><div>Recebe<canvas id="a"></canvas></div><div style="text-align:right">O jogo sugere<canvas id="b"></canvas></div></div>
+  </div>
+  <div class="capa-reflexo"><canvas id="ra" style="left:70px"></canvas><canvas id="rb" style="right:70px"></canvas></div>
+  <p class="capa-pe"><span>Salários da NBA, 2022-23</span><span>Arthur Gon | github.com/ArthurGoon</span></p>
+</div>
+<script type="module">
+  import { AMBAR, BRANCO, Letreiro } from "../docs/js/letreiro.js";
+  const dados = await (await fetch("../docs/dados.json")).json();
+  const j = dados.jogadores.find(([nome]) => nome === "Tyrese Haliburton");
+  const valor = (coluna) => j[dados.colunas.indexOf(coluna)];
+  new Letreiro(document.getElementById("a"), document.getElementById("ra"), AMBAR).mostrar(valor("salario"));
+  new Letreiro(document.getElementById("b"), document.getElementById("rb"), BRANCO).mostrar(valor("sugerido"));
+</script>
+</html>

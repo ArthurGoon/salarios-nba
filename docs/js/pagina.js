@@ -15,6 +15,6 @@ const escolher = (j) => partes.forEach((mostrar) => mostrar(j));
 partes.push(criarPlacar({ jogadores, fora: dados.fora }, escolher));
 partes.push(criarQuadra(jogadores, escolher));
 partes.push(criarElenco({ jogadores, times: dados.times }, escolher));
-criarDuelo({ jogadores, fora: dados.fora });
+partes.push(criarDuelo({ jogadores, fora: dados.fora }));
 escolher(jogadores.find((j) => j.nome === "Tyrese Haliburton"));
 document.documentElement.classList.add("pronta");

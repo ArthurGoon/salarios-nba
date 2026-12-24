@@ -25,25 +25,30 @@ export function lugar(j) {
 }
 
 export function veredito(j) {
-  if (j.fase === NOVATO) return "Quem decide é a fila do draft";
+  if (j.fase === NOVATO) return "Não. Ganha pela fila do draft";
   if (j.fase === INICIO) return "Ainda está nos primeiros anos";
-  return { mais: "Ganha mais que o esperado", menos: "Ganha menos que o esperado", dentro: "Dentro do esperado" }[lugar(j)];
+  return { mais: "Não. Ganha mais que o esperado", menos: "Não. Ganha menos que o esperado", dentro: "Dentro do esperado" }[lugar(j)];
+}
+
+const emVezes = (v) => numero(v, Math.round(v * 10) % 10 ? 1 : 0);
+
+// Distância entre os dois valores do placar, em palavras.
+export function distancia({ salario, sugerido }) {
+  const [vezes, acima] = [Math.max(salario, sugerido) / Math.min(salario, sugerido), salario > sugerido];
+  if (vezes < 1.1) return "Recebe quase o mesmo que o jogo dele sugere.";
+  if (vezes < 1.95) return `${acima ? "Recebe" : "O jogo dele sugere"} ${Math.round(100 * (vezes - 1))}% a mais do que ${acima ? "o jogo dele sugere" : "recebe"}.`;
+  return acima ? `Recebe ${emVezes(vezes)} vezes o que o jogo dele sugere.` : `O jogo dele sugere ${emVezes(vezes)} vezes o que recebe.`;
 }
 
 export function explicacao(j) {
-  const frases = [];
+  const frases = [distancia(j)];
   if (j.fase === NOVATO) {
-    frases.push(`Foi a ${j.escolha}ª escolha do draft de ${j.draft}, e a liga tabela o salário de cada lugar da fila.`);
-    if (j.seguinte !== null) frases.push(`Fora da tabela, passou a receber o equivalente a ${dolares(j.seguinte)}.`);
+    frases.push(`Foi a ${j.escolha}ª escolha do draft de ${j.draft}, e a liga fixa o salário de cada lugar da fila.`);
   } else if (j.fase === INICIO) {
     const entrada = j.escolha ? `como ${j.escolha}ª escolha do draft` : "sem ser escolhido no draft";
     frases.push(`Entrou em ${j.draft}, ${entrada}. O sugerido é o que recebe quem joga parecido e já negociou contrato.`);
   } else {
-    frases.push({
-      mais: "O salário passa da faixa em que ficam 8 de cada 10 jogadores com o mesmo valor sugerido.",
-      menos: "O salário não chega à faixa em que ficam 8 de cada 10 jogadores com o mesmo valor sugerido.",
-      dentro: "Ele já negociou contrato, e o salário cai na faixa em que ficam 8 de cada 10 com o mesmo valor sugerido.",
-    }[lugar(j)]);
+    frases.push(`Já negociou contrato, e o salário ${{ mais: "passa da", menos: "fica abaixo da", dentro: "cabe na" }[lugar(j)]} margem da estimativa.`);
   }
   if (j.rescisao) frases.push("Parte do que recebe é rescisão paga por um time anterior.");
   if (j.sugerido >= j.teto) frases.push("O sugerido parou no maior salário permitido.");
@@ -54,6 +59,14 @@ export function explicacao(j) {
 export function filtrar(lista, { time = "", posicao = "", fase = "" }) {
   return lista.filter((j) => (time === "" || j.times.includes(Number(time))) && (posicao === "" || j.posicao === posicao)
     && (fase === "" || j.fase === fase));
+}
+
+// Alguém da mesma posição, com sugerido próximo e salário bem diferente. Para novato, alguém que já negociou.
+export function adversario(j, jogadores) {
+  const longe = (a, b) => Math.abs(Math.log(a / b));
+  const outros = jogadores.filter((o) => o !== j && o.posicao === j.posicao && !o.rescisao && o.jogos >= 20);
+  const bons = outros.filter((o) => longe(o.salario, j.salario) > Math.log(1.5) && (j.fase === MERCADO || o.fase === MERCADO));
+  return (bons.length ? bons : outros).reduce((a, b) => (longe(b.sugerido, j.sugerido) < longe(a.sugerido, j.sugerido) ? b : a));
 }
 
 const regra = { [NOVATO]: "está na tabela do draft", [INICIO]: "está nos primeiros anos de liga", [MERCADO]: "já negociou contrato" };
@@ -67,14 +80,14 @@ export function resumoDoDuelo(a, b) {
     return vezes < 1.1 ? null : { maior, vezes };
   };
   const [jogo, dinheiro] = [compara(a.sugerido, b.sugerido), compara(a.salario, b.salario)];
-  const doJogo = jogo ? `O jogo sugere mais para ${jogo.maior}` : "Para o modelo, os dois valem quase o mesmo";
-  let doDinheiro = "os salários são quase iguais";
-  if (dinheiro) {
-    const { maior, vezes } = dinheiro;
+  const quanto = ({ maior, vezes }) => {
     const menor = maior === na ? nb : na;
-    doDinheiro = `${maior} recebe ${vezes >= 1.95 ? `${numero(vezes)} vezes o salário de ${menor}` : `${Math.round(100 * (vezes - 1))}% a mais que ${menor}`}`;
-  }
-  const liga = jogo && dinheiro && jogo.maior === dinheiro.maior ? "e" : "mas";
+    return vezes >= 1.95 ? `${emVezes(vezes)} vezes o salário de ${menor}` : `${Math.round(100 * (vezes - 1))}% a mais que ${menor}`;
+  };
+  let frase = jogo ? `O jogo sugere ${jogo.vezes < 1.25 ? "um pouco " : ""}mais para ${jogo.maior}` : "Para o modelo, os dois valem quase o mesmo";
+  if (!dinheiro) frase += `, ${jogo ? "mas" : "e"} os salários são quase iguais`;
+  else if (jogo?.maior === dinheiro.maior) frase += `, que recebe ${quanto(dinheiro)}`;
+  else frase += `, mas ${dinheiro.maior} recebe ${quanto(dinheiro)}`;
   const contratos = a.fase === b.fase ? "" : ` ${na} ${regra[a.fase]}; ${nb} ${regra[b.fase]}.`;
-  return `${doJogo}, ${!jogo && !dinheiro ? "e" : liga} ${doDinheiro}.${contratos}`;
+  return `${frase}.${contratos}`;
 }

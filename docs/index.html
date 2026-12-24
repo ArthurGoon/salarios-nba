@@ -27,21 +27,21 @@
 <a class="pular" href="#regras">Pular para a explicação</a>
 
 <div class="barra fora" id="barra">
-  <button type="button" id="barra-trocar" aria-label="Trocar o jogador do placar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
-  <b id="barra-nome"></b>
-  <span class="recebe">recebe <b id="barra-recebe"></b></span>
+  <div class="nome-campo"><input id="barra-busca" class="nome" type="text" role="combobox" aria-label="Trocar o jogador" aria-expanded="false" aria-controls="barra-busca-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="barra-busca-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul></div>
+  <span class="recebe"><span>recebe </span><b id="barra-recebe"></b></span>
   <span class="sugere">o jogo sugere <b id="barra-sugere"></b></span>
   <span class="barra-veredito" id="barra-veredito"></span>
 </div>
 
 <header class="ginasio">
   <div class="piso-fundo" aria-hidden="true"><i></i></div>
-  <p class="assinatura"><span>NBA, temporada 2022-23</span><a href="https://github.com/ArthurGoon/salarios-nba">Código e método</a></p>
+  <p class="assinatura"><span><span class="largo">Salários da </span>NBA, temporada 2022-23</span><span><span class="largo">Arthur Gon. </span><a href="https://github.com/ArthurGoon/salarios-nba">Código e método</a></span></p>
 
   <h1 id="pergunta">
     <span class="nome-campo">
       <input id="busca" class="nome" type="text" role="combobox" aria-label="Escolha um dos 446 jogadores" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false" value="Tyrese Haliburton">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <small aria-hidden="true">Trocar jogador</small>
       <ul class="lista" id="busca-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul>
     </span>
     <span class="resto">ganha pelo que joga?</span>
@@ -50,13 +50,13 @@
   <section class="placar" id="placar" aria-label="Placar do jogador">
     <p class="so-leitor" id="placar-lido" aria-live="polite"></p>
     <div class="numeros" aria-hidden="true">
-      <div class="lado-recebe"><p>Recebe</p><canvas id="n-recebe"></canvas></div>
-      <p class="unidade">milhões<br>de dólares</p>
-      <div class="lado-sugere"><p>O jogo sugere</p><canvas id="n-sugere"></canvas></div>
+      <div class="lado-recebe"><p>Recebe</p><small>US$ milhões na temporada</small><canvas id="n-recebe"></canvas></div>
+      <div class="lado-sugere"><p>O jogo sugere</p><small>estimativa por estatísticas e idade</small><canvas id="n-sugere"></canvas></div>
     </div>
     <div class="fileiras" aria-hidden="true">
       <div id="f-recebe"></div>
       <div id="f-sugere"></div>
+      <div class="margem"><i id="margem"></i></div>
       <p id="faixa-texto"></p>
       <p class="chave">1 lâmpada = US$ 1 milhão</p>
     </div>
@@ -73,39 +73,46 @@
 </header>
 
 <main>
+<div class="piso">
 <section class="regras" id="regras">
   <div class="abre">
-    <h2>Primeiro vale a fila. Depois, o jogo.</h2>
-    <p>Todo ano os times escolhem os estreantes em uma fila, o draft. A liga tabela o salário de quem sai na 1ª rodada por até quatro temporadas: quanto antes for escolhido, mais recebe. Só depois dá para negociar.</p>
+    <h2>No primeiro contrato, vale a ordem do draft</h2>
+    <p>Todo ano os times da liga escolhem os estreantes em fila. Essa escolha é o draft. Quem sai na 1ª rodada tem salário fixado pela liga por até quatro temporadas, e quem é escolhido antes recebe mais. Só depois dá para negociar.</p>
   </div>
   <div class="jogada">
-    <div class="palco">
-      <canvas id="quadra" role="img" aria-label="Quadra com um ponto por jogador. A cada passo do texto, os pontos se reorganizam: novatos pela ordem do draft, os mesmos novatos pelo que jogam, quem já negociou contrato e novatos depois do fim da tabela. Os valores de cada jogador estão na lista do fim da página."></canvas>
+    <div class="palco" id="palco">
+      <canvas id="quadra" role="img" aria-label="Quadra com um ponto por jogador. A cada passo do texto, os pontos se reorganizam: novatos pela ordem do draft, os mesmos novatos pelo que jogam, quem já negociou contrato e novatos depois do fim do primeiro contrato. Os valores de cada jogador estão na lista do fim da página."></canvas>
+      <div class="cena" id="cena" aria-hidden="true">
+        <p id="cena-nome"></p>
+        <div><span id="cena-rotulo"></span><canvas id="cena-recebe"></canvas></div>
+        <div><span>o jogo sugere</span><canvas id="cena-sugere"></canvas></div>
+      </div>
       <div class="momentos" id="momentos" role="group" aria-label="Momentos da quadra">
-        <button type="button" aria-label="1. Novatos pela fila do draft">1</button><button type="button" aria-label="2. Os mesmos novatos pelo jogo">2</button><button type="button" aria-label="3. Quem já negociou contrato">3</button><button type="button" aria-label="4. Depois da tabela">4</button>
+        <button type="button" aria-label="1. Novatos pela ordem do draft">1<span>Fila</span></button><button type="button" aria-label="2. Os mesmos novatos pelo jogo">2<span>Jogo</span></button><button type="button" aria-label="3. Quem já negociou contrato">3<span>Negociou</span></button><button type="button" aria-label="4. Depois do contrato de novato">4<span>Depois</span></button>
       </div>
     </div>
     <div class="passos">
       <article class="passo">
-        <h3>O novato recebe pela fila</h3>
-        <p>São 114 novatos da 1ª rodada, e cada turma do draft forma uma escada quase perfeita.</p>
-        <p class="medida"><b>97%</b> da variação do salário vem da ordem de escolha e do ano do contrato.</p>
+        <h3>Novato recebe pela ordem de escolha</h3>
+        <p>São 114 novatos da 1ª rodada. Quem foi escolhido antes está à direita e recebe mais, com quase nenhuma exceção.</p>
+        <p class="medida"><b>97%</b> das diferenças de salário se explicam pela ordem de escolha e pelo ano do contrato.</p>
+        <p class="ressalva">Na altura, cada degrau multiplica o salário: de 2 para 4 milhões é o mesmo passo que de 10 para 20.</p>
       </article>
       <article class="passo">
-        <h3>Troque a fila pelo jogo e a escada some</h3>
-        <p>São os mesmos 114 e os mesmos salários. Agora, quanto mais à direita, mais o jogo deles sugere. Oito em cada dez ficam abaixo da linha branca, em que os dois valores são iguais.</p>
-        <p class="medida"><b>25%</b> é o que o desempenho em quadra explica do salário deles.</p>
+        <h3>Pelo que jogam, os mesmos novatos se espalham</h3>
+        <p>Agora está à direita quem tem jogo para receber mais. Os salários são os mesmos, e a fila se desfaz. Oito em cada dez ficam abaixo da linha branca, em que os dois valores são iguais.</p>
+        <p class="medida"><b>25%</b> é quanto o desempenho em quadra explica do salário deles.</p>
       </article>
       <article class="passo">
-        <h3>Quem já negociou sobe com o jogo</h3>
-        <p>Estes 255 entraram na liga até 2018. O salário acompanha o jogo, com muita folga: um mesmo desempenho rende contratos bem diferentes.</p>
-        <p class="medida"><b>68%</b> da variação do salário é explicada por estatísticas e idade.</p>
+        <h3>Quem já negociou recebe mais quando joga mais</h3>
+        <p>Estes 255 entraram na liga até 2018. O salário acompanha o jogo, mas com folga: um mesmo desempenho rende contratos bem diferentes.</p>
+        <p class="medida"><b>68%</b> das diferenças de salário se explicam por estatísticas e idade.</p>
       </article>
       <article class="passo">
-        <h3>Acabou a tabela, o jogo aparece no salário</h3>
-        <p>Os 44 novatos de 2019 e 2020 que seguiram na liga saem da tabela e entram na nuvem de quem já negociou. A nova ordem dos salários segue a do jogo, e 32 dos 44 passam a receber mais que o sugerido.</p>
-        <p class="medida"><b>0,86</b> é a semelhança entre a ordem do sugerido e a dos novos salários, em que 1 é a mesma ordem. Para o salário de novato, ela é de 0,16.</p>
-        <p class="ressalva">Outros 11 não tinham contrato de temporada inteira depois. Contados como últimos da fila, os valores mudam para 0,74 e 0,32.</p>
+        <h3>No contrato seguinte, o salário segue o jogo</h3>
+        <p>Os novatos de 2019 e 2020 saíram do contrato fixado pela liga e se juntaram a quem já negociou.</p>
+        <p class="medida"><b>0,86</b> em uma escala até 1: é quanto a ordem dos novos salários repete a ordem do jogo. A ordem do salário de novato fica em 0,16.</p>
+        <p class="ressalva">São os 44 que seguiram na liga, em valores de 2022-23. Outros 11 ficaram sem contrato de temporada inteira. Se entram no fim da fila, os números são 0,74 e 0,32.</p>
       </article>
     </div>
   </div>
@@ -113,8 +120,8 @@
 
 <section class="duelo" id="duelo">
   <div class="circulo" aria-hidden="true"></div>
-  <h2>Um contra um</h2>
-  <p class="convite">Troque os nomes e veja quem recebe mais e quem joga mais.</p>
+  <h2>Jogo parecido, salário diferente</h2>
+  <p class="convite">Este é o jogador do placar contra alguém da mesma posição. Troque os nomes.</p>
   <div class="placar">
     <div class="dupla">
       <div class="nome-campo"><input id="duelo-0" class="nome" type="text" role="combobox" aria-label="Primeiro jogador" aria-expanded="false" aria-controls="duelo-0-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="duelo-0-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul><p id="duelo-0-quem"></p></div>
@@ -126,6 +133,7 @@
   </div>
   <div class="casos" id="duelo-casos" role="group" aria-label="Duelos sugeridos"></div>
 </section>
+</div>
 
 <section class="elenco" id="elenco">
   <h2>Quem recebe mais e quem recebe menos do que o jogo sugere</h2>

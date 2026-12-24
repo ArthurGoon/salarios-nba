@@ -2,6 +2,8 @@
 import { milhoes, simples } from "./calculos.js";
 import { elemento } from "./comum.js";
 
+const CONHECIDOS = ["LeBron James", "Stephen Curry", "Luka Dončić", "Nikola Jokić", "Ja Morant", "Zion Williamson", "Austin Reaves"];
+
 export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
   let [achados, atual, escolhido] = [[], 0, null];
   const foraSimples = fora.map((nome) => [nome, simples(nome)]);
@@ -30,10 +32,9 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
   };
 
   function procurar() {
-    const t = simples(campo.value.trim());
-    if (!t) return fechar();
+    const t = campo.value === escolhido?.nome ? "" : simples(campo.value.trim());
     const combina = (nome) => nome.startsWith(t) || nome.includes(` ${t}`);
-    achados = jogadores.filter((j) => combina(j.busca)).slice(0, 7);
+    achados = t ? jogadores.filter((j) => combina(j.busca)).slice(0, 7) : jogadores.filter((j) => CONHECIDOS.includes(j.nome));
     lista.replaceChildren(...achados.map((j, i) => {
       const li = elemento("li");
       li.id = `${lista.id}-${i}`;
@@ -54,8 +55,15 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
   }
 
   campo.addEventListener("input", procurar);
-  campo.addEventListener("focus", () => campo.select());
-  campo.addEventListener("click", () => campo.select());
+  campo.addEventListener("focus", () => {
+    campo.select();
+    procurar();
+  });
+  campo.addEventListener("click", () => {
+    if (!lista.hidden) return;
+    campo.select();
+    procurar();
+  });
   campo.addEventListener("blur", () => {
     fechar();
     if (escolhido) mostrar(escolhido);

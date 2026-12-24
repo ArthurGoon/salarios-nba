@@ -2,6 +2,10 @@
 import { animar, suave } from "./comum.js";
 import { limitar } from "./calculos.js";
 
+// Miolo, borda e halo da lâmpada acesa.
+export const AMBAR = ["#fff0b8", "#ffab14", "rgba(255,160,20,.30)"];
+export const BRANCO = ["#ffffff", "#dfe4ff", "rgba(214,222,255,.26)"];
+
 const DESENHO = {
   0: "01110 10001 10001 10001 10001 10001 01110", 1: "00100 01100 00100 00100 00100 00100 01110",
   2: "01110 10001 00001 00110 01000 10000 11111", 3: "01110 10001 00001 00110 00001 10001 01110",
@@ -9,7 +13,7 @@ const DESENHO = {
   6: "01110 10000 10000 11110 10001 10001 01110", 7: "11111 00001 00010 00100 00100 01000 01000",
   8: "01110 10001 10001 01110 10001 10001 01110", 9: "01110 10001 10001 01111 00001 00001 01110", " ": "",
 };
-const [COLUNAS, LINHAS] = [19, 7];
+const [COLUNAS, LINHAS] = [19, 8]; // a última linha é só da ponta da vírgula
 const INICIO = [0, 6, 14]; // coluna em que começa cada algarismo; a vírgula fica na 12
 
 function acesas(valor) {
@@ -18,7 +22,7 @@ function acesas(valor) {
   [...inteiro.padStart(2, " "), decimal].forEach((a, k) => DESENHO[a].split(" ").forEach((linha, y) => {
     [...linha].forEach((bit, x) => { if (bit === "1") mapa[y * COLUNAS + INICIO[k] + x] = 1; });
   }));
-  mapa[(LINHAS - 1) * COLUNAS + 12] = 1;
+  mapa[(LINHAS - 2) * COLUNAS + 12] = mapa[(LINHAS - 1) * COLUNAS + 11] = 1;
   return mapa;
 }
 
@@ -51,21 +55,22 @@ export class Letreiro {
   }
 
   medir() {
+    if (!this.tela.clientWidth) return; // escondido nesta largura
     const escala = Math.min(2, devicePixelRatio || 1);
     this.passo = (this.tela.clientWidth * escala) / COLUNAS;
     this.tela.width = Math.round(this.passo * COLUNAS);
     this.tela.height = Math.round(this.passo * LINHAS);
-    this.reflexo.width = Math.round(this.tela.width / 3);
-    this.reflexo.height = Math.round(this.tela.height / 3);
+    if (this.reflexo) [this.reflexo.width, this.reflexo.height] = [this.tela.width / 3, this.tela.height / 3].map(Math.round);
     const raio = this.passo * 0.41;
     this.acesa = lampada(raio, ...this.tons);
     this.apagada = lampada(raio, "#4a3040", "#33202e");
     this.pintar();
   }
 
-  mostrar(valor) {
+  // "de" força o valor inicial; sem ele, a contagem parte do que está aceso
+  mostrar(valor, de = this.valor * 1e6) {
     this.parar?.();
-    const de = this.valor;
+    de /= 1e6;
     const alvo = valor / 1e6;
     this.parar = animar(850, (t) => {
       this.valor = de + (alvo - de) * suave(limitar(t * 1.15, 0, 1));
@@ -77,6 +82,7 @@ export class Letreiro {
   }
 
   pintar() {
+    if (!this.acesa) return;
     const g = this.tela.getContext("2d");
     g.clearRect(0, 0, this.tela.width, this.tela.height);
     const canto = this.acesa.width / 2;
@@ -87,6 +93,7 @@ export class Letreiro {
       g.globalAlpha = this.brilho[i];
       if (this.brilho[i] > 0.02) g.drawImage(this.acesa, x, y);
     }
+    if (!this.reflexo) return;
     const r = this.reflexo.getContext("2d");
     r.clearRect(0, 0, this.reflexo.width, this.reflexo.height);
     r.fillStyle = this.tons[1];
