@@ -396,6 +396,7 @@ export function iniciar(dados, jogadores, ginasio) {
   $("fases").addEventListener("click", ({ target }) => {
     if (target.value === undefined) return;
     Object.assign(filtro, { fase: target.value, time: "" });
+    $("busca").value = "";
     realce = "";
     marcarFiltros();
     espalhar(600);
@@ -403,6 +404,7 @@ export function iniciar(dados, jogadores, ginasio) {
   });
   $("time").addEventListener("change", (ev) => {
     Object.assign(filtro, { time: ev.target.value, fase: "" });
+    $("busca").value = "";
     realce = "";
     marcarFiltros();
     espalhar(600);
