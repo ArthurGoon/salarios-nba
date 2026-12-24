@@ -50,7 +50,7 @@ export function criarPlacar(dados, aoEscolher) {
   function preencherBarra() {
     const mudou = depois && atual.seguinte !== null;
     $("barra-recebe").textContent = milhoes(mudou ? atual.seguinte : atual.salario);
-    $("barra-recebe").previousSibling.replaceChildren(...(mudou ? ["passou a", elemento("span", " receber", "largo"), " "] : ["recebe "]));
+    $("barra-recebe").previousSibling.replaceChildren(...(mudou ? [elemento("span", "passou a receber ", "largo"), elemento("span", "depois ", "curto")] : ["recebe "]));
     $("barra-sugere").textContent = milhoes(atual.sugerido);
     $("barra-veredito").textContent = mudou ? "Saiu da fila do draft" : veredito(atual);
   }
@@ -89,7 +89,7 @@ export function criarPlacar(dados, aoEscolher) {
     const [de, ate] = [j.menor, j.maior].map((v) => limitar(v / 1e6 / LAMPADAS, 0, 1) * 100);
     $("margem").style.left = `${de}%`;
     $("margem").style.width = `${ate - de}%`;
-    $("faixa-texto").textContent = `Margem: 8 em cada 10 contratos negociados ficam entre ${milhoes(j.menor)} e ${milhoes(j.maior)}`;
+    $("faixa-texto").textContent = `Margem da estimativa: de ${milhoes(j.menor)} a ${milhoes(j.maior)}. Acerta 8 em cada 10 já negociados.`;
     $("placar-lido").textContent = `${j.nome} recebe ${dolares(j.salario)} e o jogo sugere ${dolares(j.sugerido)}. ${veredito(j)}.`;
     botoes.forEach(([b, p]) => b.setAttribute("aria-pressed", p === j));
     $("barra").classList.remove("pisca");

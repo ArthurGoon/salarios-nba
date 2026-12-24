@@ -88,7 +88,7 @@ export function criarQuadra(jogadores, aoEscolher) {
     const caixas = [];
     if (m.salto) {
       const placar = cena.ocupa(campo);
-      caixas.push({ ...placar, h: placar.h + 22 });
+      caixas.push({ ...placar, h: placar.h + 34 });
     }
     if (m.eixo === "jogo") {
       const { corpo: alto, recuo, largura } = letreiroDoCanto();
@@ -230,23 +230,23 @@ export function criarQuadra(jogadores, aoEscolher) {
     const fonte = `${corpo}px Camisa`;
     if (MOMENTOS[momento].salto) {
       const { h } = cena.ocupa(campo);
-      texto("RECEBE MAIS", x + recuo, y + h + 14, { fonte: `${estreita() ? 16 : 26}px Camisa`, cor: FERRUGEM, contorno: true });
+      texto("RECEBE MAIS", x + recuo, y + h + (estreita() ? 14 : 26), { fonte: `${estreita() ? 16 : 26}px Camisa`, cor: FERRUGEM, contorno: true });
     } else texto("RECEBE MAIS", x + recuo, y + recuo + corpo * 0.72, { fonte, cor: FERRUGEM });
     texto("RECEBE MENOS", x + l - recuo, y + a - recuo, { fonte, lado: "right" });
   }
 
   function pintarIgualdade({ x, y, l, a }) {
     g.save();
-    g.translate(x + l * 0.02, y + a * 0.98);
+    g.translate(x + l * 0.055, y + a * 0.945);
     g.rotate(-Math.atan2(a, l));
-    texto("recebe = o jogo sugere", 0, -13, { fonte: "bold 15px Lato", contorno: true });
+    texto("recebe = o jogo sugere", 0, 24, { fonte: "bold 15px Lato", contorno: true });
     g.restore();
   }
 
   function pintarEixos() {
     const { x, y, l, a } = campo;
     pintarPiso(campo);
-    const titulo = !MOMENTOS[momento].salto ? "Recebe (US$ milhões)" : l < 580 ? "Passou a receber" : "Passou a receber (US$ milhões de 2022-23)";
+    const titulo = !MOMENTOS[momento].salto ? estreita() ? "Recebe (US$ mi)" : "Recebe (US$ milhões)" : l < 580 ? "Passou a receber" : "Passou a receber (US$ milhões de 2022-23)";
     texto(titulo, x - 2, y - 12);
     for (const v of MARCAS) {
       const [, py] = naQuadra(0, v);
@@ -348,7 +348,7 @@ export function criarQuadra(jogadores, aoEscolher) {
     const eleito = pontos.find((p) => p.j === escolhido);
     const fora = pontos.filter((p) => !p.joga && !p.sombra);
     const sentado = fora.includes(eleito) ? `, com ${estreita() ? sobrenome(eleito.j.nome) : eleito.j.nome}` : "";
-    texto(`No banco, fora desta conta: ${fora.length}${sentado}`, banco.x, banco.y - 9);
+    texto(`No banco, fora deste gráfico: ${fora.length}${sentado}`, banco.x, banco.y - 9);
     if (!estreita()) texto("Clique em um ponto para trocar o jogador", campo.x, campo.y + campo.a + 42, { fonte: "bold 15px Lato" });
     if (sobre && sobre.j !== escolhido) {
       g.strokeStyle = CAL;

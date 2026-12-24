@@ -33,11 +33,11 @@ def test_numeros_escritos_na_pagina():
         f"{100 * m['r2']:.0f}% das diferenças de salário se explicam por estatísticas",
         f"Estes {R['por_fase'][MERCADO]} são das turmas", f"os {R['por_fase'][MERCADO]} jogadores que já negociaram",
         f"Dos {c['com_salario_depois']} que seguiram na liga",
-        f"{virgula(turma['modelo'][0])} a do que o jogo sugere",
+        f"{virgula(turma['modelo'][0])} o que o jogo sugere",
         f"{sum(j['seguinte'] > j['sugerido'] for j in JOGADORES if j['seguinte'])} passaram a receber mais",
-        f"{virgula(turma['salario_de_novato'][0])} a dos salários de novato",
-        f"Outros {c['novatos'] - c['com_salario_depois']} não têm salário",
-        f"os números são {virgula(todos['salario_de_novato'][0])} e {virgula(todos['modelo'][0])}",
+        f"{virgula(turma['salario_de_novato'][0])} o salário de novato",
+        f"Outros {c['novatos'] - c['com_salario_depois']} novatos não têm salário",
+        f"os números vão a {virgula(todos['salario_de_novato'][0])} e {virgula(todos['modelo'][0])}",
         f"erro mediano é de {m['erro_mediano_pct']:.0f}%",
         f"Dos {R['jogadores_na_temporada']} que entraram em quadra, {len(DADOS['fora'])} não tinham"]
     assert not [e for e in esperado if e not in PAGINA]

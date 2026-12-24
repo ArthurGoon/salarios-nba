@@ -46,7 +46,7 @@ export function distancia(j) {
 export function explicacao(j) {
   const frases = [distancia(j)];
   if (j.fase === NOVATO) {
-    frases.push(`Foi a ${j.escolha}ª escolha do draft de ${j.draft}, e a liga fixa o salário de cada lugar da fila.`);
+    frases.push(`Foi o ${j.escolha}º escolhido no draft, a seleção de novatos, em ${j.draft}. A liga fixa o salário de cada lugar da fila.`);
   } else if (j.fase === INICIO) {
     const entrada = j.escolha ? `${j.escolha}ª escolha do draft` : "sem ser escolhido no draft";
     frases.push(`É da turma de ${j.draft}, ${entrada}. O sugerido é o que recebe quem joga parecido e já negociou contrato.`);
