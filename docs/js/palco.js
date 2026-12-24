@@ -5,7 +5,8 @@ import { animar, levar, suave } from "./comum.js";
 
 export const [LARANJA, CREME, AMEIXA] = [[0.93, 0.43, 0.11], [0.97, 0.92, 0.80], [0.52, 0.10, 0.22]];
 export const RAIO = 0.2;
-export const estreita = () => innerWidth < 760;
+// Janela deitada, mesmo estreita, usa o desenho largo. É o caso de um notebook com zoom de 200%.
+export const estreita = () => innerWidth < 640 || (innerWidth < 760 && innerWidth < 1.3 * innerHeight);
 const VERMELHO = [0.93, 0.27, 0.1];
 const GIZ = [0.99, 0.97, 0.9];
 
