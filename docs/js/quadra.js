@@ -110,7 +110,7 @@ export function criarQuadra(jogadores, aoEscolher) {
           const bate = (c) => caixa.x < c.x + c.w + 4 && c.x < caixa.x + w + 4 && caixa.y < c.y + c.h + 4 && c.y < caixa.y + h + 4;
           const cobertos = jogam.filter((q) => q !== p && bate({ x: q.fx - 5, y: q.fy - 5, w: 10, h: 10 }));
           const pesos = cobertos.reduce((s, q) => s + (comNome.includes(q) ? 40 : 6), 0);
-          const custo = (dentro ? 0 : 99) + caixas.filter(bate).length * 60 + pesos + raio / 8 + Math.abs(cy) * 2;
+          const custo = (dentro ? 0 : 9999) + caixas.filter(bate).length * 60 + pesos + raio / 8 + Math.abs(cy) * 2;
           if (!melhor || custo < melhor.custo) melhor = { ...caixa, custo };
         }
       }
@@ -348,7 +348,7 @@ export function criarQuadra(jogadores, aoEscolher) {
     const eleito = pontos.find((p) => p.j === escolhido);
     const fora = pontos.filter((p) => !p.joga && !p.sombra);
     const sentado = fora.includes(eleito) ? `, com ${estreita() ? sobrenome(eleito.j.nome) : eleito.j.nome}` : "";
-    texto(`No banco, fora deste gráfico: ${fora.length}${sentado}`, banco.x, banco.y - 9);
+    texto(`Fora deste gráfico: ${fora.length} jogadores${sentado}`, banco.x, banco.y - 9);
     if (!estreita()) texto("Clique em um ponto para trocar o jogador", campo.x, campo.y + campo.a + 42, { fonte: "bold 15px Lato" });
     if (sobre && sobre.j !== escolhido) {
       g.strokeStyle = CAL;

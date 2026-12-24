@@ -46,9 +46,11 @@ export function criarPlacar(dados, aoEscolher) {
   }).observe($("placar"));
 
   // Na cena final da quadra, a barra conta o salário que veio depois da tabela.
-  let depois = false;
-  function preencherBarra() {
-    const mudou = depois && atual.seguinte !== null;
+  let [depois, virada] = [false, 0];
+  function preencherBarra(noFim = false) {
+    clearTimeout(virada);
+    if (depois && !noFim) virada = setTimeout(preencherBarra, semMovimento() ? 0 : VIRADA, true); // junto com o placar da cena
+    const mudou = noFim && atual.seguinte !== null;
     $("barra-recebe").textContent = milhoes(mudou ? atual.seguinte : atual.salario);
     $("barra-recebe").previousSibling.replaceChildren(...(mudou ? [elemento("span", "passou a receber ", "largo"), elemento("span", "depois ", "curto")] : ["recebe "]));
     $("barra-sugere").textContent = milhoes(atual.sugerido);
@@ -57,7 +59,7 @@ export function criarPlacar(dados, aoEscolher) {
   document.addEventListener("momento", (e) => {
     if (depois === e.detail) return;
     depois = e.detail;
-    setTimeout(preencherBarra, depois && !semMovimento() ? VIRADA : 0);
+    preencherBarra();
   });
 
   // A resposta sai de cena e só volta quando os números param de rolar.
@@ -89,7 +91,7 @@ export function criarPlacar(dados, aoEscolher) {
     const [de, ate] = [j.menor, j.maior].map((v) => limitar(v / 1e6 / LAMPADAS, 0, 1) * 100);
     $("margem").style.left = `${de}%`;
     $("margem").style.width = `${ate - de}%`;
-    $("faixa-texto").textContent = `Margem da estimativa: de ${milhoes(j.menor)} a ${milhoes(j.maior)}. Acerta 8 em cada 10 já negociados.`;
+    $("faixa-texto").textContent = `Margem da estimativa: de ${milhoes(j.menor)} a ${milhoes(j.maior)}. Vale para 8 em cada 10 contratos negociados.`;
     $("placar-lido").textContent = `${j.nome} recebe ${dolares(j.salario)} e o jogo sugere ${dolares(j.sugerido)}. ${veredito(j)}.`;
     botoes.forEach(([b, p]) => b.setAttribute("aria-pressed", p === j));
     $("barra").classList.remove("pisca");

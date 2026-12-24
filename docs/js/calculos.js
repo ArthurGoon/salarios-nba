@@ -76,10 +76,15 @@ export function adversario(j, jogadores) {
 
 const regra = { [NOVATO]: "está na tabela do draft", [INICIO]: "está nos primeiros anos de liga", [MERCADO]: "já negociou contrato" };
 
+// Só o sobrenome, a não ser que os dois tenham o mesmo.
+export function nomesCurtos(a, b) {
+  const curtos = [sobrenome(a.nome), sobrenome(b.nome)];
+  return curtos[0] === curtos[1] ? [a.nome, b.nome] : curtos;
+}
+
 // Compara dois jogadores em uma frase. "Quase igual" quer dizer até 10% de distância.
 export function resumoDoDuelo(a, b) {
-  const xara = sobrenome(a.nome) === sobrenome(b.nome);
-  const [na, nb] = [a, b].map((j) => (xara ? j.nome : sobrenome(j.nome)));
+  const [na, nb] = nomesCurtos(a, b);
   if (a === b) return "Escolha dois jogadores diferentes.";
   const compara = (x, y) => {
     const [maior, vezes] = x >= y ? [na, x / y] : [nb, y / x];

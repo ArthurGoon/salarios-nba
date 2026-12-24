@@ -1,5 +1,5 @@
 // Um contra um: dinheiro em lâmpadas, estatística em barra lisa.
-import { adversario, milhoes, numero, resumoDoDuelo, sobrenome, POSICOES } from "./calculos.js";
+import { adversario, milhoes, nomesCurtos, numero, resumoDoDuelo, sobrenome, POSICOES } from "./calculos.js";
 import { $, acender, ajustarNome, elemento, fileira } from "./comum.js";
 import { criarBusca } from "./busca.js";
 
@@ -53,10 +53,11 @@ export function criarDuelo(dados) {
       nomes[k](j);
       $(`duelo-${k}-quem`).textContent = `${j.time}. ${POSICOES[j.posicao]}, ${j.idade} anos`;
     });
+    const curtos = nomesCurtos(...dupla);
     for (const { coluna, luz, maior, lados } of linhas) {
       const valores = dupla.map((j) => j[coluna]);
       lados.forEach(({ lado, quem, valor, barra }, k) => {
-        quem.textContent = sobrenome(dupla[k].nome);
+        quem.textContent = curtos[k];
         valor.textContent = luz ? milhoes(valores[k]) : numero(valores[k]);
         lado.classList.toggle("vence", valores[k] > valores[1 - k]);
         if (luz) acender(barra, 0, valores[k]);

@@ -36,8 +36,9 @@ def test_numeros_escritos_na_pagina():
         f"{virgula(turma['modelo'][0])} o que o jogo sugere",
         f"{sum(j['seguinte'] > j['sugerido'] for j in JOGADORES if j['seguinte'])} passaram a receber mais",
         f"{virgula(turma['salario_de_novato'][0])} o salário de novato",
-        f"Outros {c['novatos'] - c['com_salario_depois']} novatos não têm salário",
-        f"os números vão a {virgula(todos['salario_de_novato'][0])} e {virgula(todos['modelo'][0])}",
+        f"outros {c['novatos'] - c['com_salario_depois']} novatos não têm salário",
+        f"os números {virgula(turma['salario_de_novato'][0])} e {virgula(turma['modelo'][0])} "
+        f"vão a {virgula(todos['salario_de_novato'][0])} e {virgula(todos['modelo'][0])}",
         f"erro mediano é de {m['erro_mediano_pct']:.0f}%",
         f"Dos {R['jogadores_na_temporada']} que entraram em quadra, {len(DADOS['fora'])} não tinham"]
     assert not [e for e in esperado if e not in PAGINA]
