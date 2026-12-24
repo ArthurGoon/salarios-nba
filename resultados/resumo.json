@@ -8,7 +8,7 @@
   },
   "novatos": {
     "jogadores": 114,
-    "r2_draft": 0.967,
+    "r2_draft": 0.974,
     "r2_desempenho": 0.251
   },
   "mercado": {
@@ -35,36 +35,36 @@
     ]
   },
   "contrato_seguinte": {
-    "novatos": 55,
-    "com_salario_depois": 44,
+    "novatos": 54,
+    "com_salario_depois": 43,
     "turmas_2019_e_2020": {
-      "jogadores": 44,
+      "jogadores": 43,
       "modelo": [
-        0.86,
-        0.73,
+        0.87,
+        0.74,
         0.92
       ],
       "pontos": [
         0.88,
-        0.77,
-        0.93
+        0.76,
+        0.94
       ],
       "minutos": [
         0.89,
         0.8,
-        0.93
+        0.94
       ],
       "salario_de_novato": [
-        0.16,
+        0.15,
         -0.18,
         0.47
       ],
       "ordem_do_draft": [
         0.21,
-        -0.14,
-        0.51
+        -0.12,
+        0.52
       ],
-      "mediana_seguinte_sobre_sugerido": 1.402
+      "mediana_seguinte_sobre_sugerido": 1.404
     },
     "so_turma_2020": {
       "jogadores": 22,
@@ -96,33 +96,33 @@
       "mediana_seguinte_sobre_sugerido": 1.516
     },
     "quem_saiu_conta_como_ultimo": {
-      "jogadores": 55,
+      "jogadores": 54,
       "modelo": [
-        0.74,
-        0.54,
+        0.73,
+        0.51,
         0.87
       ],
       "pontos": [
         0.79,
         0.61,
-        0.9
+        0.91
       ],
       "minutos": [
-        0.77,
-        0.57,
+        0.76,
+        0.55,
         0.9
       ],
       "salario_de_novato": [
-        0.32,
+        0.3,
         0.02,
         0.57
       ],
       "ordem_do_draft": [
-        0.34,
-        0.05,
-        0.6
+        0.33,
+        0.06,
+        0.59
       ],
-      "mediana_seguinte_sobre_sugerido": 1.146
+      "mediana_seguinte_sobre_sugerido": 1.158
     }
   }
 }

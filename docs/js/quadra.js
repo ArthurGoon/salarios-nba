@@ -270,7 +270,7 @@ export function criarQuadra(jogadores, aoEscolher) {
 
   function pintarTurmas() {
     for (const ano of [2019, 2020, 2021, 2022]) {
-      const turma = pontos.filter((p) => p.joga && p.j.draft === ano).sort((a, b) => a.j.escolha - b.j.escolha);
+      const turma = pontos.filter((p) => p.joga && p.j.contrato === ano).sort((a, b) => a.j.escolha - b.j.escolha);
       g.strokeStyle = "rgba(43,17,49,.55)";
       g.lineWidth = 1.5;
       g.beginPath();

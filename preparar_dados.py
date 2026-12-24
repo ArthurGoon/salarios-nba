@@ -25,6 +25,9 @@ ESTATISTICAS = ["GP", "MP", "PTS", "USG%", "FG%", "3P%", "FT%", "AST", "TOV", "T
 APELIDOS = {"kj martin": "kenyon martin", "sviatoslav mykhailiuk": "svi mykhailiuk", "nate williams": "jeenathan williams"}
 # A ESPN repete para ele o valor de um contrato antigo; em 2022-23 ele só assinou com o Utah no fim de março.
 SEM_SALARIO_CONFIAVEL = ["luka samanic"]
+# A escala de quatro temporadas começa quando o novato assina. Estes foram escolhidos em um ano e assinaram em outro:
+# Okeke se recuperava de uma lesão e Bolmaro seguiu na Espanha.
+ASSINOU_DEPOIS = {"chuma okeke": 2020, "leandro bolmaro": 2021}
 NOVATO, INICIO, MERCADO = "Escala de novato", "Início de carreira", "Já negociou"
 
 
@@ -47,6 +50,17 @@ def salarios_espn(temporada):
     return d[d["temporada"] == temporada].drop_duplicates("chave").set_index("chave")["salario"]
 
 
+def acima_da_escala(d):
+    """Novatos que recebem mais do que dois ou mais colegas de turma escolhidos antes deles.
+
+    Na escala, quem é escolhido depois recebe menos. Quem foge disso soma outro pagamento, em geral uma rescisão.
+    """
+    n = d[(d["fase"] == NOVATO) & (d["salario"] >= MINIMO)]
+    passou = [((n["ano_contrato"] == ano) & (n["escolha"] < escolha) & (n["salario"] < salario)).sum()
+              for ano, escolha, salario in zip(n["ano_contrato"], n["escolha"], n["salario"], strict=True)]
+    return d.index.isin(n.index[np.array(passou) >= 2])
+
+
 def preparar():
     d = ler("estatisticas_2022_23.csv", "Player Name")
     d["hoopshype"] = d["chave"].map(ler("hoopshype_2022_23.csv", "Player Name").set_index("chave")["Salary"])
@@ -67,13 +81,16 @@ def preparar():
         d[coluna] = d["chave"].map(draft[coluna])
     recente = d["ano"] >= 2019
     d["fase"] = np.select([recente & (d["rodada"] == 1), recente], [NOVATO, INICIO], MERCADO)
+    d["ano_contrato"] = d["chave"].map(ASSINOU_DEPOIS).fillna(d["ano"]).where(d["fase"] == NOVATO)
+    # A comparação entre as fontes não alcança quem falta na ESPN. Entre os novatos, a própria escala mostra a diferença.
+    d["rescisao"] |= acima_da_escala(d)
     d["posicao"] = d["Position"].str.split("-").str[0]
     d["contrato_inteiro"] = d["salario"] >= MINIMO
 
     d = d.rename(columns={"Player Name": "jogador", "Team": "times", "Age": "idade", "ano": "ano_draft"})
-    colunas = ["jogador", "times", "posicao", "idade", "fase", "ano_draft", "rodada", "escolha", "salario",
+    colunas = ["jogador", "times", "posicao", "idade", "fase", "ano_draft", "ano_contrato", "rodada", "escolha", "salario",
                "fonte_salario", "rescisao", "contrato_inteiro", *ESTATISTICAS]
-    inteiros = {c: "Int64" for c in ("ano_draft", "rodada", "escolha", "salario")}
+    inteiros = {c: "Int64" for c in ("ano_draft", "ano_contrato", "rodada", "escolha", "salario")}
     return d.sort_values(["salario", "jogador"], ascending=[False, True])[colunas].astype(inteiros)
 
 

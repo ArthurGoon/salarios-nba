@@ -22,7 +22,7 @@ TIMES = {
     "UTA": "Utah Jazz", "WAS": "Washington Wizards",
 }
 COLUNAS = ["nome", "times", "posicao", "idade", "fase", "salario", "sugerido", "menor", "maior", "log", "teto", "rescisao",
-           "draft", "escolha", "jogos", "minutos", "pontos", "rebotes", "assistencias", "seguinte"]
+           "draft", "contrato", "escolha", "jogos", "minutos", "pontos", "rebotes", "assistencias", "seguinte"]
 
 
 def curva(final, d):
@@ -44,7 +44,8 @@ def montar():
             j["jogador"], [codigos.index(t) for t in j["times"].split("/")], j["posicao"], j["idade"], j["fase"],
             int(j["salario"]), *(int(round(prev.loc[i, c])) for c in ("sugerido", "menor", "maior")),
             round(prev.loc[i, "log_sugerido"], 4), int(teto[i]), int(j["rescisao"]),
-            int(j["ano_draft"]) if j["ano_draft"] > 0 else None, int(j["escolha"]) if novo else None,
+            int(j["ano_draft"]) if j["ano_draft"] > 0 else None,
+            int(j["ano_contrato"]) if j["ano_contrato"] > 0 else None, int(j["escolha"]) if novo else None,
             j["GP"], j["MP"], j["PTS"], j["TRB"], j["AST"],
             int(round(seguinte[i])) if i in seguinte.index and np.isfinite(seguinte[i]) else None])
     todos = pd.read_csv(RAIZ / "dados" / "jogadores.csv")

@@ -188,7 +188,7 @@ def regra_do_novato(d):
     y = np.log(n["salario"])
     regra = make_pipeline(ColumnTransformer([
         ("escolha", SplineTransformer(n_knots=4), ["escolha"]),
-        ("ano", OneHotEncoder(), ["ano_draft"])]), RidgeCV(alphas=np.logspace(-3, 2, 12)))
+        ("ano", OneHotEncoder(), ["ano_contrato"])]), RidgeCV(alphas=np.logspace(-3, 2, 12)))
     pela_regra, pelo_jogo = prever_fora(regra, n, y), prever_fora(ridge(), n, y)
     return {"jogadores": len(n), "r2_draft": r2_score(y, pela_regra), "r2_desempenho": r2_score(y, pelo_jogo)}
 
@@ -207,19 +207,19 @@ def temporada_anterior(X, y):
 
 
 def contrato_seguinte(d, prev):
-    """Para os novatos de 2019 e 2020, o salário do primeiro ano depois da escala, em valores de 2022-23.
+    """Para quem assinou em 2019 e 2020, o salário do primeiro ano depois da escala, em valores de 2022-23.
 
     Fica vazio para quem não tinha contrato de temporada inteira, pela mesma regra do mínimo da liga.
     """
     partes = []
     for ano, temporada in ((2019, "2023-24"), (2020, "2024-25")):
-        n = d[(d["fase"] == NOVATO) & (d["ano_draft"] == ano)]
+        n = d[(d["fase"] == NOVATO) & (d["ano_contrato"] == ano)]
         n = n.assign(sugerido=prev.loc[n.index, "sugerido"], temporada=temporada)
         depois = n["jogador"].map(chave).map(salarios_espn(temporada))
         depois = depois * TETO_DO_TIME["2022-23"] / TETO_DO_TIME[temporada]
         partes.append(n.assign(seguinte=depois.where(depois >= MINIMO)))
     t = pd.concat(partes)
-    return t[["jogador", "ano_draft", "escolha", "temporada", "salario", "PTS", "MP", "sugerido", "seguinte"]]
+    return t[["jogador", "ano_contrato", "escolha", "temporada", "salario", "PTS", "MP", "sugerido", "seguinte"]]
 
 
 def ordem(a, b, vezes=2000):
@@ -274,7 +274,7 @@ def main():
                     "r2_sem_rescisao": r2_em(~m["rescisao"]), "r2_so_hoopshype": r2_em(m["fonte_salario"] == "HoopsHype")},
         "temporada_anterior": temporada_anterior(m, y),
         "contrato_seguinte": {"novatos": len(seguinte), "com_salario_depois": len(s), "turmas_2019_e_2020": correlacoes(s),
-                              "so_turma_2020": correlacoes(s[s["ano_draft"] == 2020]),
+                              "so_turma_2020": correlacoes(s[s["ano_contrato"] == 2020]),
                               "quem_saiu_conta_como_ultimo": correlacoes(seguinte.fillna({"seguinte": 0}))},
     }
     tabelas = {"modelos": comparar_modelos(m, y), "grupos": comparar_grupos(m, y, completo), "idade": curva_idade(m, y)}
@@ -282,7 +282,7 @@ def main():
         t.to_csv(RESULTADOS / f"{nome}.csv", index=False)
         print(t.to_string(index=False), "\n")
     prev.round({"log_sugerido": 4, "sugerido": 0, "menor": 0, "maior": 0}).to_csv(RESULTADOS / "previsoes.csv", index=False)
-    seguinte.astype({"ano_draft": int, "escolha": int}).round({"sugerido": 0, "seguinte": 0}).to_csv(
+    seguinte.astype({"ano_contrato": int, "escolha": int}).round({"sugerido": 0, "seguinte": 0}).to_csv(
         RESULTADOS / "contrato_seguinte.csv", index=False)
     texto = json.dumps(arredondar(resumo), ensure_ascii=False, indent=2)
     (RESULTADOS / "resumo.json").write_text(texto + "\n", encoding="utf-8")

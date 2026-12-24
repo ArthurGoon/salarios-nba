@@ -22,7 +22,7 @@ Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um des
 
 ![Quanto cada grupo de informações explica sozinho e quanto faz falta](figuras/grupos.png)
 
-**4. O salário de novato diz pouco sobre o contrato seguinte. O desempenho diz muito.** Entre os novatos de 2019 e 2020 que seguiram na liga, comparei a ordem dos salários antes e depois do novo contrato. A correlação seria 1 se a ordem fosse a mesma e 0 se não houvesse relação. Ela é de 0,16 para o salário de novato e de 0,86 para o salário sugerido pelo modelo. Só os pontos por jogo já chegam a 0,88. O que o modelo acrescenta é um valor em dólares, que costuma ficar baixo: na mediana, o contrato seguinte foi 1,4 vez o sugerido.
+**4. O salário de novato diz pouco sobre o contrato seguinte. O desempenho diz muito.** Entre os novatos de 2019 e 2020 que seguiram na liga, comparei a ordem dos salários antes e depois do novo contrato. A correlação seria 1 se a ordem fosse a mesma e 0 se não houvesse relação. Ela é de 0,15 para o salário de novato e de 0,87 para o salário sugerido pelo modelo. Só os pontos por jogo já chegam a 0,88. O que o modelo acrescenta é um valor em dólares, que costuma ficar baixo: na mediana, o contrato seguinte foi 1,4 vez o sugerido.
 
 ![Contrato seguinte comparado com o salário de novato e com o sugerido](figuras/contrato_seguinte.png)
 
@@ -50,8 +50,8 @@ Modelos mais complexos não melhoram o resultado, então ficou o mais simples de
 - **Desempenho passado.** Com as estatísticas de 2021-22 no lugar das de 2022-23, o modelo explica 72% em vez de 67% nos 238 jogadores que atuaram nas duas. A diferença ainda cabe na margem de erro, mas combina com contratos assinados anos antes.
 - **Erro grande por jogador.** O erro mediano é de 34%, e a faixa em que caem 8 de cada 10 salários é larga. Serve para comparar jogadores, não para definir uma proposta.
 - **Fora da conta.** Lesões, prêmios, marketing e defesa que não aparece nas estatísticas.
-- **Rescisões.** Em 21 jogadores, parte do salário é paga por um time anterior. O painel avisa quem são.
-- **Contrato seguinte.** Dos 55 novatos de 2019 e 2020, 11 não tinham salário de temporada inteira na fonte e ficaram fora da comparação. Se eles entram como os últimos da fila, a correlação do modelo cai para 0,74 e a do salário de novato sobe para 0,32. Parte da turma de 2019 renovou antes da temporada 2022-23. Só com a turma de 2020, que renovou depois, o resultado se repete: 0,04 para o salário de novato e 0,87 para o modelo.
+- **Rescisões.** Em 22 jogadores, parte do salário é paga por um time anterior. O painel avisa quem são.
+- **Contrato seguinte.** Dos 54 novatos de 2019 e 2020, 11 não tinham salário de temporada inteira na fonte e ficaram fora da comparação. O ano é o da assinatura, que é quando começam as quatro temporadas da tabela. Se eles entram como os últimos da fila, a correlação do modelo cai para 0,73 e a do salário de novato sobe para 0,30. Parte da turma de 2019 renovou antes da temporada 2022-23. Só com a turma de 2020, que renovou depois, o resultado se repete: 0,04 para o salário de novato e 0,87 para o modelo.
 
 ## Rodar
 
@@ -78,7 +78,7 @@ Are NBA players paid for how they play or for the contract rule they are under? 
 - **Rookie deals follow draft order.** For 114 first-round picks, draft position and year explain 97% of the variation in log salary. On-court performance explains 25%.
 - **After that, performance and age matter.** For the 255 players who have already negotiated a contract, stats and age explain 68% (repeated 5-fold cross-validation).
 - **Minutes, points and rebounds are largely interchangeable.** Dropping any one of these groups costs at most 2.3 percentage points. Age explains nothing alone, but costs the most when removed.
-- **Rookie salary says little about the next contract; performance says a lot.** Rank correlation with the next salary is 0.16 for rookie pay, 0.86 for the model and 0.88 for points per game alone.
+- **Rookie salary says little about the next contract; performance says a lot.** Rank correlation with the next salary is 0.15 for rookie pay, 0.87 for the model and 0.88 for points per game alone.
 
 These are associations, not causal effects. The [dashboard](https://arthurgoon.github.io/salarios-nba/) (in Portuguese) compares each player's salary with the one suggested by the model.
 

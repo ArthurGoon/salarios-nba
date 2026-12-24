@@ -1,540 +1,540 @@
-jogador,times,posicao,idade,fase,ano_draft,rodada,escolha,salario,fonte_salario,rescisao,contrato_inteiro,GP,MP,PTS,USG%,FG%,3P%,FT%,AST,TOV,TRB,STL,BLK,BPM,VORP
-Stephen Curry,GSW,PG,34,Já negociou,,,,48070014,HoopsHype,False,True,56,34.7,29.4,31.0,0.493,0.427,0.915,6.3,3.2,6.1,0.9,0.4,7.5,4.7
-John Wall,LAC,PG,32,Já negociou,,,,47345760,HoopsHype,True,True,34,22.2,11.4,27.0,0.408,0.303,0.681,5.2,2.4,2.7,0.8,0.4,-1.2,0.1
-Russell Westbrook,LAL/LAC,PG,34,Já negociou,,,,47080179,HoopsHype,True,True,73,29.1,15.9,27.7,0.436,0.311,0.656,7.5,3.5,5.8,1.0,0.5,0.2,1.2
-LeBron James,LAL,PF,38,Já negociou,,,,44474988,HoopsHype,False,True,55,35.5,28.9,33.3,0.5,0.321,0.768,6.8,3.2,8.3,0.9,0.6,6.1,4.0
-Kevin Durant,BRK/PHO,PF,34,Já negociou,,,,44119845,HoopsHype,False,True,47,35.6,29.1,30.7,0.56,0.404,0.919,5.0,3.3,6.7,0.7,1.4,7.1,3.9
-Bradley Beal,WAS,SG,29,Já negociou,,,,43279250,HoopsHype,False,True,50,33.5,23.2,29.2,0.506,0.365,0.842,5.4,2.9,3.9,0.9,0.7,1.8,1.6
-Damian Lillard,POR,PG,32,Já negociou,,,,42492492,HoopsHype,False,True,58,36.3,32.2,33.8,0.463,0.371,0.914,7.3,3.3,4.8,0.9,0.3,7.1,4.9
-Giannis Antetokounmpo,MIL,PF,28,Já negociou,,,,42492492,HoopsHype,False,True,63,32.1,31.1,38.8,0.553,0.275,0.645,5.7,3.9,11.8,0.8,0.8,8.5,5.4
-Kawhi Leonard,LAC,SF,31,Já negociou,,,,42492492,HoopsHype,False,True,52,33.6,23.8,27.0,0.512,0.416,0.871,3.9,1.7,6.5,1.4,0.5,6.1,3.5
-Paul George,LAC,SF,32,Já negociou,,,,42492492,HoopsHype,False,True,56,34.6,23.8,29.5,0.457,0.371,0.871,5.1,3.1,6.1,1.5,0.4,2.8,2.3
-Klay Thompson,GSW,SF,32,Já negociou,,,,40600080,HoopsHype,False,True,69,33.0,21.9,26.4,0.436,0.412,0.879,2.4,1.8,4.1,0.7,0.4,-0.3,1.0
-Kyrie Irving,BRK/DAL,PG,30,Já negociou,,,,38917057,HoopsHype,False,True,60,37.4,27.1,28.9,0.494,0.379,0.905,5.5,2.1,5.1,1.1,0.8,4.1,3.5
-Rudy Gobert,MIN,C,30,Já negociou,,,,38172414,HoopsHype,False,True,70,30.7,13.4,16.3,0.659,0.0,0.644,1.2,1.7,11.6,0.8,1.4,0.7,1.4
-Khris Middleton,MIL,SF,31,Já negociou,,,,37984276,HoopsHype,False,True,33,24.3,15.1,27.4,0.436,0.315,0.902,4.9,2.2,4.2,0.7,0.2,0.8,0.6
-Anthony Davis,LAL,C,29,Já negociou,,,,37980720,HoopsHype,False,True,56,34.0,25.9,28.4,0.563,0.257,0.784,2.6,2.2,12.5,1.1,2.0,6.3,4.0
-Jimmy Butler,MIA,PF,33,Já negociou,,,,37653300,HoopsHype,False,True,64,33.4,22.9,25.6,0.539,0.35,0.85,5.3,1.6,5.9,1.8,0.3,8.7,5.8
-Tobias Harris,PHI,SF,30,Já negociou,,,,37633050,HoopsHype,False,True,74,32.9,14.7,18.2,0.501,0.389,0.876,2.5,1.2,5.7,0.9,0.5,0.7,1.7
-Kemba Walker,DAL,PG,32,Já negociou,,,,37281261,HoopsHype,True,True,9,16.0,8.0,22.1,0.421,0.25,0.81,2.1,0.4,1.8,0.2,0.2,-0.3,0.1
-Trae Young,ATL,PG,24,Já negociou,2018,1,5,37096500,HoopsHype,False,True,73,34.8,26.2,32.6,0.429,0.335,0.886,10.2,4.1,3.0,1.1,0.1,3.3,3.4
-Zach LaVine,CHI,SG,27,Já negociou,,,,37096500,HoopsHype,False,True,77,35.9,24.8,28.3,0.485,0.375,0.848,4.2,2.5,4.5,0.9,0.2,1.9,2.7
-Luka Dončić,DAL,PG,23,Já negociou,2018,1,3,37095000,ESPN,False,True,66,36.2,32.4,37.6,0.496,0.342,0.742,8.0,3.6,8.6,1.4,0.5,8.9,6.6
-Ben Simmons,BRK,PG,26,Já negociou,2016,1,1,35448672,HoopsHype,False,True,42,26.3,6.9,14.3,0.566,0.0,0.439,6.1,2.3,6.3,1.3,0.6,0.4,0.7
-Pascal Siakam,TOR,PF,28,Já negociou,2016,1,27,35448672,HoopsHype,False,True,71,37.4,24.2,27.2,0.48,0.324,0.774,5.8,2.4,7.8,0.9,0.5,3.1,3.4
-Myles Turner,IND,C,26,Já negociou,,,,35096500,HoopsHype,False,True,62,29.4,18.0,22.0,0.548,0.373,0.783,1.4,1.7,7.5,0.6,2.3,2.1,1.9
-Jrue Holiday,MIL,PG,32,Já negociou,,,,34319520,HoopsHype,False,True,67,32.6,19.3,25.0,0.479,0.384,0.859,7.4,2.9,5.1,1.2,0.4,3.1,2.8
-Devin Booker,PHO,SG,26,Já negociou,,,,33833400,HoopsHype,False,True,53,34.6,27.8,31.8,0.494,0.351,0.855,5.5,2.7,4.5,1.0,0.3,4.2,2.9
-Karl-Anthony Towns,MIN,PF,27,Já negociou,,,,33833400,HoopsHype,False,True,29,33.0,20.8,25.6,0.495,0.366,0.874,4.8,3.0,8.1,0.7,0.6,3.0,1.2
-Kristaps Porziņģis,WAS,C,27,Já negociou,,,,33833400,ESPN,False,True,65,32.6,23.2,27.4,0.498,0.385,0.851,2.7,2.1,8.4,0.9,1.5,4.3,3.4
-Andrew Wiggins,GSW,SF,27,Já negociou,,,,33616770,HoopsHype,False,True,37,32.2,17.1,21.5,0.473,0.396,0.611,2.3,1.3,5.0,1.2,0.8,-0.5,0.5
-Joel Embiid,PHI,C,28,Já negociou,,,,33616770,HoopsHype,False,True,66,34.6,33.1,37.0,0.548,0.33,0.857,4.2,3.4,10.2,1.0,1.7,9.2,6.4
-CJ McCollum,NOP,SG,31,Já negociou,,,,33333333,HoopsHype,False,True,75,35.3,20.9,26.4,0.437,0.389,0.769,5.7,2.4,4.4,0.9,0.5,0.8,1.9
-Nikola Jokić,DEN,C,27,Já negociou,,,,33047804,ESPN,False,True,69,33.7,24.5,27.2,0.632,0.383,0.822,9.8,3.6,11.8,1.3,0.7,13.0,8.8
-James Harden,PHI,PG,33,Já negociou,,,,33000000,HoopsHype,False,True,58,36.8,21.0,25.0,0.441,0.385,0.867,10.7,3.4,6.1,1.2,0.5,5.4,4.0
-Brandon Ingram,NOP,SF,25,Já negociou,2016,1,2,31650600,HoopsHype,False,True,45,34.2,24.7,30.8,0.484,0.39,0.882,5.8,3.3,5.5,0.7,0.4,1.7,1.4
-Jamal Murray,DEN,PG,25,Já negociou,2016,1,7,31650600,HoopsHype,False,True,65,32.8,20.0,26.1,0.454,0.398,0.833,6.2,2.2,4.0,1.0,0.2,1.3,1.8
-D'Angelo Russell,LAL/MIN,PG,26,Já negociou,,,,31377750,HoopsHype,False,True,71,32.5,17.8,22.7,0.469,0.396,0.829,6.2,2.6,3.0,1.0,0.4,1.5,2.0
-Deandre Ayton,PHO,C,24,Já negociou,2018,1,1,30913750,HoopsHype,False,True,67,30.4,18.0,22.9,0.589,0.292,0.76,1.7,1.8,10.0,0.6,0.8,0.9,1.5
-Donovan Mitchell,CLE,SG,26,Já negociou,2017,1,13,30913750,HoopsHype,False,True,68,35.8,28.3,32.1,0.484,0.386,0.867,4.4,2.6,4.3,1.5,0.4,6.3,5.0
-Michael Porter Jr.,DEN,SF,24,Já negociou,2018,1,14,30913750,ESPN,False,True,62,29.0,17.4,22.7,0.487,0.414,0.8,1.0,1.1,5.5,0.6,0.5,0.2,1.0
-Shai Gilgeous-Alexander,OKC,PG,24,Já negociou,2018,1,11,30913750,HoopsHype,False,True,68,35.5,31.4,32.8,0.51,0.345,0.905,5.5,2.8,4.8,1.6,1.0,7.3,5.6
-Kevin Love,CLE/MIA,PF,34,Já negociou,,,,30556968,HoopsHype,True,True,62,20.0,8.2,19.2,0.389,0.334,0.879,1.9,1.1,6.4,0.3,0.2,0.6,0.8
-Bam Adebayo,MIA,C,25,Já negociou,2017,1,14,30351780,HoopsHype,False,True,75,34.6,20.4,25.2,0.54,0.083,0.806,3.2,2.5,9.2,1.2,0.8,1.5,2.3
-De'Aaron Fox,SAC,PG,25,Já negociou,2017,1,5,30351780,HoopsHype,False,True,73,33.4,25.0,30.1,0.512,0.324,0.78,6.1,2.5,4.2,1.1,0.3,2.5,2.7
-Jayson Tatum,BOS,SF,24,Já negociou,2017,1,3,30351780,HoopsHype,False,True,74,36.9,30.1,32.7,0.466,0.35,0.854,4.6,2.9,8.8,1.1,0.7,5.5,5.1
-Gordon Hayward,CHO,SF,32,Já negociou,,,,30075000,HoopsHype,False,True,50,31.5,14.7,20.0,0.475,0.325,0.811,4.1,2.0,4.3,0.8,0.2,-1.4,0.2
-Jaylen Brown,BOS,SF,26,Já negociou,2016,1,3,29776785,HoopsHype,False,True,67,35.9,26.6,31.4,0.491,0.335,0.765,3.5,2.9,6.9,1.1,0.4,1.3,2.0
-Jaren Jackson Jr.,MEM,C,23,Já negociou,2018,1,4,28946605,ESPN,False,True,63,28.4,18.6,24.7,0.506,0.355,0.788,1.0,1.7,6.8,1.0,3.0,2.8,2.2
-Chris Paul,PHO,PG,37,Já negociou,,,,28400000,HoopsHype,False,True,59,32.0,13.9,19.2,0.44,0.375,0.831,8.9,1.9,4.3,1.5,0.4,3.2,2.5
-Kyle Lowry,MIA,PG,36,Já negociou,,,,28333334,HoopsHype,False,True,55,31.2,11.2,16.7,0.404,0.345,0.859,5.1,1.9,4.1,1.0,0.4,0.2,0.9
-Jalen Brunson,NYK,PG,26,Já negociou,2018,2,33,27733332,HoopsHype,False,True,68,35.0,24.0,27.2,0.491,0.416,0.829,6.2,2.1,3.5,0.9,0.2,3.9,3.5
-DeMar DeRozan,CHI,SF,33,Já negociou,,,,27300000,HoopsHype,False,True,74,36.2,24.5,27.8,0.504,0.324,0.872,5.1,2.1,4.6,1.1,0.5,2.0,2.6
-Al Horford,BOS,C,36,Já negociou,,,,26500000,HoopsHype,False,True,63,30.5,9.8,11.9,0.476,0.446,0.714,3.0,0.6,6.2,0.5,1.0,3.3,2.5
-Draymond Green,GSW,PF,32,Já negociou,,,,25806468,HoopsHype,False,True,73,31.5,8.5,13.2,0.527,0.305,0.713,6.8,2.8,7.2,1.0,0.8,0.8,1.6
-Julius Randle,NYK,PF,28,Já negociou,,,,23760000,HoopsHype,False,True,77,35.5,25.1,29.5,0.459,0.343,0.757,4.1,2.8,10.0,0.6,0.3,3.7,3.9
-John Collins,ATL,PF,25,Já negociou,2017,1,19,23500000,HoopsHype,False,True,71,30.0,13.1,17.1,0.508,0.292,0.803,1.2,1.1,6.5,0.6,1.0,-1.3,0.4
-Mike Conley,MIN/UTA,PG,35,Já negociou,,,,22680000,HoopsHype,False,True,67,30.3,11.9,16.3,0.428,0.385,0.834,6.7,1.5,2.7,1.1,0.2,0.9,1.5
-Malcolm Brogdon,BOS,PG,30,Já negociou,2016,2,36,22600000,HoopsHype,False,True,67,26.0,14.9,22.8,0.484,0.444,0.87,3.7,1.5,4.2,0.7,0.3,2.8,2.1
-Anfernee Simons,POR,SG,23,Já negociou,2018,1,24,22321429,HoopsHype,False,True,62,35.0,21.1,25.1,0.447,0.377,0.894,4.1,2.1,2.6,0.7,0.2,-1.1,0.5
-Nikola Vučević,CHI,C,32,Já negociou,,,,22000000,ESPN,False,True,82,33.5,17.6,21.9,0.52,0.349,0.835,3.2,1.7,11.0,0.7,0.7,2.7,3.2
-Terry Rozier,CHO,SG,28,Já negociou,,,,21486316,HoopsHype,False,True,63,35.3,21.1,26.9,0.415,0.327,0.809,5.1,2.1,4.1,1.2,0.3,-0.6,0.8
-Fred VanVleet,TOR,PG,28,Já negociou,2016,0,0,21250000,HoopsHype,False,True,69,36.7,19.3,23.2,0.393,0.342,0.898,7.2,2.0,4.1,1.8,0.6,2.5,2.9
-Buddy Hield,IND,SF,30,Já negociou,2016,1,6,21177750,HoopsHype,False,True,80,31.0,16.8,20.8,0.458,0.425,0.822,2.8,1.7,5.0,1.2,0.3,1.9,2.4
-Domantas Sabonis,SAC,C,26,Já negociou,2016,1,11,21100000,HoopsHype,False,True,79,34.6,19.1,21.3,0.615,0.373,0.742,7.3,2.9,12.3,0.8,0.5,5.8,5.4
-Jerami Grant,POR,PF,28,Já negociou,,,,20955000,HoopsHype,False,True,63,35.7,20.5,22.8,0.475,0.401,0.813,2.4,1.8,4.5,0.8,0.8,-0.2,1.0
-Aaron Gordon,DEN,PF,27,Já negociou,,,,20690909,HoopsHype,False,True,68,30.2,16.3,21.1,0.564,0.347,0.608,3.0,1.4,6.6,0.8,0.8,2.1,2.1
-Mikal Bridges,BRK/PHO,SF,26,Já negociou,2018,1,10,20100000,HoopsHype,False,True,83,35.7,20.1,22.6,0.468,0.382,0.895,3.3,1.5,4.4,1.1,0.7,1.7,2.8
-Jarrett Allen,CLE,C,24,Já negociou,2017,1,22,20000000,HoopsHype,False,True,68,32.6,14.3,16.4,0.644,0.1,0.733,1.7,1.4,9.8,0.8,1.2,2.4,2.4
-Nicolas Batum,LAC,PF,34,Já negociou,,,,19700319,HoopsHype,True,True,78,21.9,6.1,11.5,0.42,0.391,0.708,1.6,0.6,3.8,0.7,0.6,0.5,1.0
-Tim Hardaway Jr.,DAL,SF,30,Já negociou,,,,19602273,ESPN,False,True,71,30.3,14.4,20.6,0.401,0.385,0.77,1.8,0.8,3.5,0.7,0.2,-1.8,0.1
-Eric Gordon,HOU/LAC,SG,34,Já negociou,,,,19568360,HoopsHype,False,True,69,28.5,12.4,17.8,0.446,0.371,0.821,2.7,1.5,1.9,0.6,0.4,-1.9,0.1
-Bojan Bogdanović,DET,PF,33,Já negociou,,,,19550000,ESPN,False,True,59,32.1,21.6,25.9,0.488,0.411,0.884,2.6,2.3,3.8,0.6,0.1,0.8,1.4
-Spencer Dinwiddie,BRK/DAL,SG,29,Já negociou,,,,19500000,HoopsHype,False,True,79,34.5,17.3,22.1,0.438,0.369,0.812,6.5,1.8,3.4,0.8,0.3,0.7,1.8
-Caris LeVert,CLE,SG,28,Já negociou,2016,1,20,18796296,HoopsHype,False,True,74,30.2,12.1,18.7,0.431,0.392,0.722,3.9,1.6,3.8,1.0,0.3,-0.2,1.0
-Joe Harris,BRK,SF,31,Já negociou,,,,18642857,HoopsHype,False,True,74,20.6,7.6,14.3,0.457,0.426,0.643,1.4,0.6,2.2,0.5,0.2,-1.1,0.3
-Harrison Barnes,SAC,PF,30,Já negociou,,,,18352273,HoopsHype,False,True,82,32.5,15.0,17.1,0.473,0.374,0.847,1.6,1.0,4.5,0.7,0.1,-1.0,0.7
-Clint Capela,ATL,C,28,Já negociou,,,,18206896,HoopsHype,False,True,65,26.6,12.0,15.7,0.653,0.0,0.603,0.9,0.8,11.0,0.7,1.2,2.2,1.8
-Bogdan Bogdanović,ATL,SG,30,Já negociou,,,,18000000,ESPN,False,True,54,27.9,14.0,19.8,0.447,0.406,0.831,2.8,1.2,3.1,0.8,0.3,0.5,0.9
-Evan Fournier,NYK,SG,30,Já negociou,,,,18000000,HoopsHype,False,True,27,17.0,6.1,18.4,0.337,0.307,0.857,1.3,0.8,1.8,0.6,0.1,-4.0,-0.2
-Steven Adams,MEM,C,29,Já negociou,,,,17926829,HoopsHype,False,True,42,27.0,8.6,14.6,0.597,0.0,0.364,2.3,1.9,11.5,0.9,1.1,0.6,0.7
-Gary Trent Jr.,TOR,SG,24,Já negociou,2018,2,37,17505000,ESPN,False,True,66,32.1,17.4,21.7,0.433,0.369,0.839,1.6,0.8,2.6,1.6,0.2,0.2,1.2
-Jonathan Isaac,ORL,PF,25,Já negociou,2017,1,6,17400000,HoopsHype,False,True,11,11.3,5.0,21.1,0.415,0.4,0.556,0.5,0.4,4.0,1.3,0.4,4.0,0.2
-OG Anunoby,TOR,SF,25,Já negociou,2017,1,23,17357143,HoopsHype,False,True,67,35.6,16.8,19.5,0.476,0.387,0.838,2.0,2.0,5.0,1.9,0.7,0.4,1.5
-Marcus Smart,BOS,PG,28,Já negociou,,,,17207142,HoopsHype,False,True,61,32.1,11.5,17.8,0.415,0.336,0.746,6.3,2.3,3.1,1.5,0.4,-1.0,0.5
-Derrick White,BOS,SG,28,Já negociou,2017,1,29,17142857,HoopsHype,False,True,82,28.3,12.4,17.7,0.462,0.381,0.875,3.9,1.2,3.6,0.7,0.9,2.4,2.6
-Dejounte Murray,ATL,SG,26,Já negociou,2016,1,29,17071120,HoopsHype,False,True,74,36.4,20.5,24.4,0.464,0.344,0.832,6.1,2.2,5.3,1.5,0.3,1.0,2.1
-Mitchell Robinson,NYK,C,24,Já negociou,2018,2,36,17045454,HoopsHype,False,True,59,27.0,7.4,10.1,0.671,,0.484,0.9,0.7,9.4,0.9,1.8,2.4,1.7
-Duncan Robinson,MIA,SF,28,Já negociou,2018,0,0,16902000,HoopsHype,False,True,42,16.5,6.4,17.9,0.371,0.328,0.906,1.1,0.7,1.6,0.3,0.0,-5.0,-0.5
-Norman Powell,LAC,SG,29,Já negociou,,,,16758621,HoopsHype,False,True,60,26.1,17.0,26.0,0.479,0.397,0.812,1.8,1.7,2.9,0.8,0.3,0.3,0.9
-Collin Sexton,UTA,PG,24,Já negociou,2018,1,8,16700000,HoopsHype,False,True,48,23.9,14.3,23.4,0.506,0.393,0.819,2.9,1.8,2.2,0.6,0.1,-1.3,0.2
-Markelle Fultz,ORL,PG,24,Já negociou,2017,1,1,16500000,HoopsHype,False,True,60,29.6,14.0,21.3,0.514,0.31,0.783,5.7,2.3,3.9,1.5,0.4,0.5,1.2
-Lauri Markkanen,UTA,PF,25,Já negociou,2017,1,7,16475454,HoopsHype,False,True,66,34.4,25.6,26.6,0.499,0.391,0.875,1.9,1.9,8.6,0.6,0.6,3.8,3.3
-Marcus Morris,LAC,PF,33,Já negociou,,,,16372093,HoopsHype,False,True,65,28.1,11.2,17.6,0.426,0.364,0.782,1.8,0.9,4.0,0.6,0.3,-1.9,0.0
-Dāvis Bertāns,DAL,PF,30,Já negociou,,,,16000000,ESPN,False,True,45,10.9,4.6,16.2,0.431,0.39,0.867,0.5,0.2,1.2,0.2,0.2,-1.2,0.1
-Jusuf Nurkić,POR,C,28,Já negociou,,,,15625000,ESPN,False,True,52,26.8,13.3,22.1,0.519,0.361,0.661,2.9,2.3,9.1,0.8,0.8,0.1,0.7
-Malik Beasley,LAL/UTA,SG,26,Já negociou,2016,1,19,15558035,HoopsHype,False,True,81,25.8,12.7,21.1,0.395,0.357,0.769,1.5,1.1,3.5,0.8,0.1,-2.0,0.0
-Luguentz Dort,OKC,SF,23,Início de carreira,2019,0,0,15277778,HoopsHype,False,True,74,30.7,13.7,19.8,0.388,0.33,0.772,2.1,1.2,4.6,1.0,0.3,-3.0,-0.6
-Will Barton,WAS/TOR,SG,32,Já negociou,,,,15059712,HoopsHype,True,True,56,17.7,6.8,18.9,0.379,0.367,0.787,2.0,0.9,2.4,0.5,0.2,-2.6,-0.2
-Tyus Jones,MEM,PG,26,Já negociou,,,,15000000,HoopsHype,False,True,80,24.3,10.3,17.7,0.438,0.371,0.8,5.2,0.9,2.5,1.0,0.1,1.6,1.7
-Jonas Valančiūnas,NOP,C,30,Já negociou,,,,14700000,ESPN,False,True,79,24.9,14.1,23.4,0.547,0.349,0.826,1.8,2.0,10.2,0.3,0.7,-0.4,0.8
-Derrick Rose,NYK,PG,34,Já negociou,,,,14520730,HoopsHype,False,True,27,12.5,5.6,23.6,0.384,0.302,0.917,1.7,0.8,1.5,0.3,0.2,-3.7,-0.1
-Kevin Huerter,SAC,SG,24,Já negociou,2018,1,19,14508929,HoopsHype,False,True,75,29.4,15.2,19.9,0.485,0.402,0.725,2.9,1.3,3.3,1.1,0.3,1.0,1.7
-Christian Wood,DAL,C,27,Já negociou,,,,14317459,HoopsHype,False,True,67,25.9,16.6,26.4,0.515,0.376,0.772,1.8,1.8,7.3,0.4,1.1,1.7,1.6
-Wendell Carter Jr.,ORL,C,23,Já negociou,2018,1,7,14150000,ESPN,False,True,57,29.6,15.2,20.5,0.525,0.356,0.738,2.3,1.9,8.7,0.5,0.6,1.0,1.3
-Kentavious Caldwell-Pope,DEN,SG,29,Já negociou,,,,14004703,HoopsHype,False,True,76,31.3,10.8,14.1,0.462,0.423,0.824,2.4,1.1,2.7,1.5,0.5,-1.0,0.6
-Brook Lopez,MIL,C,34,Já negociou,,,,13906976,HoopsHype,False,True,78,30.4,15.9,19.3,0.531,0.374,0.784,1.3,1.4,6.7,0.5,2.5,2.1,2.5
-Patrick Beverley,LAL/CHI,SG,34,Já negociou,,,,13801614,HoopsHype,True,True,67,27.1,6.2,10.6,0.4,0.335,0.723,2.9,0.9,3.7,0.9,0.6,-1.2,0.3
-Doug McDermott,SAS,SF,31,Já negociou,,,,13750000,HoopsHype,False,True,64,20.5,10.2,19.2,0.457,0.413,0.757,1.4,0.9,2.2,0.2,0.1,-3.2,-0.4
-Luke Kennard,LAC/MEM,SG,26,Já negociou,2017,1,12,13745455,HoopsHype,False,True,59,22.3,9.3,14.5,0.492,0.494,0.949,1.5,0.8,2.7,0.5,0.1,0.5,0.8
-Zion Williamson,NOP,PF,22,Escala de novato,2019,1,1,13534817,HoopsHype,False,True,29,33.0,26.0,30.4,0.608,0.368,0.714,4.6,3.4,7.0,1.1,0.6,5.8,1.9
-Jordan Clarkson,UTA,SG,30,Já negociou,,,,13340000,HoopsHype,False,True,61,32.6,20.8,27.8,0.444,0.338,0.816,4.4,3.0,4.0,0.5,0.2,-1.4,0.3
-Gary Harris,ORL,SG,28,Já negociou,,,,13000000,HoopsHype,False,True,48,24.7,8.3,12.6,0.45,0.431,0.9,1.2,0.6,2.0,0.9,0.3,-0.7,0.4
-Kyle Kuzma,WAS,PF,27,Já negociou,2017,1,27,13000000,HoopsHype,False,True,64,35.0,21.2,27.9,0.448,0.333,0.73,3.7,3.0,7.2,0.6,0.5,-1.7,0.2
-Josh Hart,NYK/POR,SF,27,Já negociou,2017,1,30,12960000,HoopsHype,False,True,76,32.3,9.8,12.6,0.529,0.372,0.75,3.8,1.5,7.8,1.2,0.3,0.9,1.8
-Dorian Finney-Smith,BRK/DAL,PF,29,Já negociou,2016,0,0,12939848,HoopsHype,False,True,66,30.4,8.3,13.2,0.391,0.337,0.763,1.5,0.9,4.8,0.8,0.5,-2.0,0.0
-Kelly Olynyk,UTA,C,31,Já negociou,,,,12804878,HoopsHype,False,True,68,28.6,12.5,17.8,0.499,0.394,0.853,3.7,2.5,6.2,0.9,0.5,0.4,1.2
-Chris Boucher,TOR,PF,30,Já negociou,2017,0,0,12690000,HoopsHype,False,True,76,20.0,9.4,18.0,0.493,0.328,0.762,0.4,0.5,5.5,0.6,0.8,-0.1,0.7
-Kelly Oubre Jr.,CHO,SF,27,Já negociou,,,,12600000,ESPN,False,True,48,32.3,20.3,26.5,0.431,0.319,0.76,1.1,1.3,5.2,1.4,0.4,-1.1,0.3
-Marvin Bagley III,DET,C,23,Já negociou,2018,1,2,12500000,ESPN,False,True,42,23.6,12.0,20.4,0.529,0.288,0.75,0.9,1.1,6.4,0.5,0.7,-0.9,0.3
-Robert Covington,LAC,PF,32,Já negociou,,,,12307692,HoopsHype,False,True,48,16.2,6.0,15.6,0.445,0.397,0.75,1.2,0.7,3.5,0.8,0.7,1.7,0.7
-Josh Richardson,NOP/SAS,SG,29,Já negociou,,,,12196094,HoopsHype,False,True,65,23.5,10.1,18.4,0.431,0.365,0.852,2.7,1.3,2.7,1.1,0.3,-1.2,0.3
-Ja Morant,MEM,PG,23,Escala de novato,2019,1,2,12119440,HoopsHype,False,True,61,31.9,26.2,34.9,0.466,0.307,0.748,8.1,3.4,5.9,1.1,0.3,5.7,3.8
-Danny Green,CLE/MEM,SG,35,Já negociou,,,,11710528,HoopsHype,True,True,11,12.5,5.5,18.9,0.449,0.432,1.0,0.5,0.9,1.3,0.5,0.3,-1.9,0.0
-Devonte' Graham,NOP/SAS,PG,27,Já negociou,2018,2,34,11550000,ESPN,False,True,73,18.3,7.4,17.1,0.374,0.352,0.748,2.7,0.7,1.7,0.6,0.2,-0.1,0.6
-Terrence Ross,ORL/PHO,SG,31,Já negociou,,,,11500000,HoopsHype,True,True,63,21.1,8.3,16.8,0.43,0.368,0.794,1.5,0.7,2.4,0.6,0.2,-2.1,0.0
-Reggie Jackson,DEN/LAC,PG,32,Já negociou,,,,11457217,HoopsHype,True,True,68,24.4,10.2,20.8,0.411,0.333,0.91,3.4,1.7,2.1,0.7,0.1,-3.9,-0.8
-Dillon Brooks,MEM,SF,27,Já negociou,2017,2,45,11400000,HoopsHype,False,True,73,30.3,14.3,21.8,0.396,0.326,0.779,2.6,1.4,3.3,0.9,0.2,-3.9,-1.1
-Richaun Holmes,SAC,C,29,Já negociou,,,,11215260,HoopsHype,False,True,42,8.3,3.1,13.7,0.618,0.625,0.789,0.2,0.3,1.9,0.1,0.3,-2.9,-0.1
-Dwight Powell,DAL,C,31,Já negociou,,,,11080125,HoopsHype,False,True,76,19.2,6.7,12.6,0.732,0.0,0.667,0.9,0.9,4.1,0.6,0.3,-1.2,0.3
-Paolo Banchero,ORL,PF,20,Escala de novato,2022,1,1,11055120,HoopsHype,False,True,72,33.8,20.0,27.5,0.427,0.298,0.738,3.7,2.8,6.9,0.8,0.5,-1.5,0.3
-RJ Barrett,NYK,SG,22,Escala de novato,2019,1,3,10900634,HoopsHype,False,True,73,33.9,19.6,26.2,0.434,0.31,0.74,2.8,2.2,5.0,0.4,0.2,-3.1,-0.7
-Bobby Portis,MIL,PF,27,Já negociou,,,,10843350,HoopsHype,False,True,70,26.0,14.1,21.7,0.496,0.37,0.768,1.5,1.2,9.6,0.4,0.2,0.7,1.2
-DeAndre Jordan,DEN,C,34,Já negociou,,,,10733758,HoopsHype,True,True,39,15.0,5.1,13.7,0.765,1.0,0.458,0.9,1.2,5.2,0.3,0.6,-1.8,0.0
-Anthony Edwards,MIN,SG,21,Escala de novato,2020,1,1,10733400,HoopsHype,False,True,79,36.0,24.6,29.9,0.459,0.369,0.756,4.4,3.3,5.8,1.6,0.7,1.0,2.1
-Robert Williams,BOS,C,25,Já negociou,2018,1,27,10714287,HoopsHype,False,True,35,23.5,8.0,11.8,0.747,0.0,0.61,1.4,1.0,8.3,0.6,1.4,3.3,1.1
-Cade Cunningham,DET,PG,21,Escala de novato,2021,1,1,10552800,HoopsHype,False,True,12,33.3,19.9,30.0,0.415,0.279,0.837,6.0,3.3,6.2,0.8,0.6,-0.7,0.1
-P.J. Tucker,PHI,PF,37,Já negociou,,,,10490000,ESPN,False,True,75,25.6,3.5,6.5,0.427,0.393,0.826,0.8,0.6,3.9,0.5,0.2,-3.0,-0.5
-Mo Bamba,LAL/ORL,C,24,Já negociou,2018,1,6,10300000,HoopsHype,False,True,49,15.7,6.6,16.6,0.485,0.387,0.661,0.9,0.6,4.6,0.3,0.9,0.5,0.5
-Talen Horton-Tucker,UTA,SG,22,Início de carreira,2019,2,46,10260000,HoopsHype,False,True,65,20.2,10.7,25.9,0.419,0.286,0.75,3.8,1.9,3.2,0.6,0.4,-1.6,0.2
-Jae Crowder,MIL,PF,32,Já negociou,,,,10183800,HoopsHype,False,True,18,18.9,6.9,13.2,0.479,0.436,0.833,1.5,0.4,3.8,0.7,0.3,1.2,0.3
-Ivica Zubac,LAC,C,25,Já negociou,2016,2,32,10123457,HoopsHype,False,True,76,28.6,10.8,14.8,0.634,0.0,0.697,1.0,1.5,9.9,0.4,1.3,-0.9,0.6
-Alec Burks,DET,SG,31,Já negociou,,,,10012800,HoopsHype,False,True,51,22.0,12.8,22.8,0.436,0.414,0.814,2.2,1.1,3.1,0.7,0.2,1.2,0.9
-Reggie Bullock,DAL,SF,31,Já negociou,,,,10012800,HoopsHype,False,True,78,30.3,7.2,10.0,0.409,0.38,0.703,1.4,0.5,3.6,0.7,0.2,-2.6,-0.4
-De'Andre Hunter,ATL,SF,25,Escala de novato,2019,1,4,9835881,HoopsHype,False,True,67,31.7,15.4,19.7,0.461,0.35,0.826,1.4,1.2,4.2,0.5,0.3,-3.3,-0.7
-Larry Nance Jr.,NOP,C,30,Já negociou,,,,9672727,ESPN,False,True,65,21.2,6.8,11.9,0.61,0.333,0.696,1.8,0.6,5.4,0.9,0.6,2.0,1.4
-James Wiseman,GSW/DET,C,21,Escala de novato,2020,1,2,9603360,HoopsHype,False,True,45,19.3,10.0,21.2,0.558,0.2,0.701,0.7,1.1,5.9,0.2,0.6,-3.5,-0.3
-Landry Shamet,PHO,SG,25,Já negociou,2018,1,26,9500000,HoopsHype,False,True,40,20.2,8.7,18.9,0.377,0.377,0.882,2.3,0.9,1.7,0.7,0.1,-1.4,0.1
-Malik Monk,SAC,SG,24,Já negociou,2017,1,11,9472219,HoopsHype,False,True,77,22.3,13.5,25.8,0.448,0.359,0.889,3.9,1.9,2.6,0.6,0.3,0.3,1.0
-Jalen Green,HOU,SG,20,Escala de novato,2021,1,2,9441840,HoopsHype,False,True,76,34.2,22.1,28.1,0.416,0.338,0.786,3.7,2.6,3.7,0.8,0.2,-2.1,0.0
-Jakob Poeltl,SAS/TOR,C,27,Já negociou,,,,9398148,HoopsHype,False,True,72,26.5,12.5,18.2,0.629,0.0,0.592,2.7,1.7,9.1,0.9,1.2,1.9,1.9
-Nerlens Noel,BRK/DET,C,28,Já negociou,,,,9391069,HoopsHype,False,True,17,11.5,2.1,12.0,0.361,0.5,0.667,0.6,0.8,2.7,0.9,0.6,-3.8,-0.1
-Dario Šarić,PHO/OKC,PF,28,Já negociou,,,,9240000,ESPN,False,True,57,14.1,6.4,19.2,0.458,0.391,0.829,1.3,1.0,3.6,0.4,0.1,-1.4,0.1
-Royce O'Neale,BRK,SF,29,Já negociou,,,,9200000,HoopsHype,False,True,76,31.7,8.8,13.6,0.386,0.389,0.725,3.7,1.5,5.1,0.9,0.6,-1.1,0.5
-Monte Morris,WAS,PG,27,Já negociou,2017,2,51,9125000,HoopsHype,False,True,62,27.3,10.3,15.6,0.48,0.382,0.831,5.3,1.0,3.4,0.7,0.2,0.5,1.1
-Mason Plumlee,LAC/CHO,C,32,Já negociou,,,,9080417,HoopsHype,False,True,79,26.0,10.8,15.2,0.68,,0.636,3.1,1.5,8.9,0.6,0.6,2.2,2.2
-Alex Caruso,CHI,PG,28,Já negociou,2016,0,0,9030000,HoopsHype,False,True,67,23.5,5.6,11.1,0.455,0.364,0.808,2.9,1.1,2.9,1.5,0.7,1.1,1.2
-Maxi Kleber,DAL,PF,31,Já negociou,,,,9000000,HoopsHype,False,True,37,25.1,5.9,10.3,0.456,0.348,0.711,1.4,0.7,3.6,0.3,0.8,-2.2,0.0
-Grayson Allen,MIL,SG,27,Já negociou,2018,1,21,8925000,HoopsHype,False,True,72,27.4,10.4,14.6,0.44,0.399,0.905,2.3,1.0,3.3,0.9,0.2,0.1,1.0
-Darius Garland,CLE,PG,23,Escala de novato,2019,1,5,8920794,HoopsHype,False,True,69,35.5,21.6,26.9,0.462,0.41,0.863,7.8,2.9,2.7,1.2,0.1,2.4,2.7
-Jabari Smith Jr.,HOU,PF,19,Escala de novato,2022,1,3,8882640,ESPN,False,True,79,31.0,12.8,18.4,0.408,0.307,0.786,1.3,1.3,7.2,0.5,0.9,-3.7,-1.1
-Isaiah Hartenstein,NYK,C,24,Já negociou,2017,2,43,8854879,HoopsHype,False,True,82,19.8,5.0,11.2,0.535,0.216,0.676,1.2,0.8,6.5,0.6,0.8,-0.3,0.7
-Kyle Anderson,MIN,PF,29,Já negociou,,,,8780488,HoopsHype,False,True,69,28.4,9.4,14.4,0.509,0.41,0.735,4.9,1.5,5.3,1.1,0.9,2.5,2.2
-Victor Oladipo,MIA,SG,30,Já negociou,,,,8750000,HoopsHype,False,True,42,26.3,10.7,21.1,0.397,0.33,0.747,3.5,2.1,3.0,1.4,0.3,-2.1,0.0
-Daniel Theis,IND,C,30,Já negociou,,,,8694369,HoopsHype,False,True,7,15.6,7.0,20.1,0.477,0.182,0.417,1.3,0.4,3.1,0.3,0.9,-1.4,0.0
-LaMelo Ball,CHO,PG,21,Escala de novato,2020,1,3,8623920,HoopsHype,False,True,36,35.2,23.3,30.0,0.411,0.376,0.836,8.4,3.6,6.4,1.3,0.3,2.4,1.4
-Nic Claxton,BRK,C,23,Início de carreira,2019,2,31,8500000,ESPN,False,True,76,29.9,12.6,15.4,0.705,0.0,0.541,1.9,1.3,9.2,0.9,2.5,3.1,2.9
-Seth Curry,BRK,SG,32,Já negociou,,,,8496653,HoopsHype,False,True,61,19.9,9.2,19.2,0.463,0.405,0.927,1.6,0.8,1.6,0.6,0.1,-2.1,0.0
-Evan Mobley,CLE,PF,21,Escala de novato,2021,1,3,8478720,HoopsHype,False,True,79,34.4,16.2,20.2,0.554,0.216,0.674,2.8,1.8,9.0,0.8,1.5,1.7,2.5
-Gary Payton II,GSW/POR,SG,30,Já negociou,2016,0,0,8300000,HoopsHype,False,True,22,16.7,4.6,10.3,0.594,0.5,0.857,1.4,0.7,3.1,1.0,0.2,0.3,0.2
-Dewayne Dedmon,PHI/MIA,C,33,Já negociou,,,,8283688,HoopsHype,True,True,38,11.2,5.2,20.6,0.51,0.308,0.673,0.7,0.7,3.5,0.2,0.5,-1.6,0.0
-De'Anthony Melton,PHI,SG,24,Já negociou,2018,2,46,8250000,HoopsHype,False,True,77,27.9,10.1,16.4,0.425,0.39,0.793,2.6,1.3,4.1,1.6,0.5,0.9,1.6
-JaMychal Green,GSW,PF,32,Já negociou,,,,8200000,HoopsHype,True,True,57,14.0,6.4,17.5,0.54,0.378,0.776,0.9,0.9,3.6,0.4,0.4,-0.5,0.3
-T.J. McConnell,IND,PG,30,Já negociou,,,,8100000,ESPN,False,True,75,20.3,8.7,19.1,0.543,0.441,0.853,5.3,1.9,3.1,1.1,0.1,0.5,1.0
-Keegan Murray,SAC,SF,22,Escala de novato,2022,1,4,8008440,HoopsHype,False,True,80,29.8,12.2,15.8,0.453,0.411,0.765,1.2,0.8,4.6,0.8,0.5,-0.6,0.8
-Kevon Looney,GSW,C,26,Já negociou,,,,8000000,HoopsHype,False,True,82,23.9,7.0,10.6,0.63,0.0,0.606,2.5,0.5,9.3,0.6,0.6,2.1,2.0
-Thaddeus Young,TOR,PF,34,Já negociou,,,,8000000,HoopsHype,False,True,54,14.7,4.4,13.5,0.545,0.176,0.692,1.4,0.8,3.1,1.0,0.1,0.1,0.4
-Delon Wright,WAS,PG,30,Já negociou,,,,7804878,HoopsHype,False,True,50,24.4,7.4,12.9,0.474,0.345,0.867,3.9,0.9,3.6,1.8,0.3,3.4,1.7
-Patrick Williams,CHI,PF,21,Escala de novato,2020,1,4,7775400,HoopsHype,False,True,82,28.3,10.2,15.7,0.464,0.415,0.857,1.2,1.2,4.0,0.9,0.9,-1.3,0.4
-Scottie Barnes,TOR,SF,21,Escala de novato,2021,1,4,7644600,HoopsHype,False,True,77,34.8,15.3,20.3,0.456,0.281,0.772,4.8,2.0,6.6,1.1,0.8,0.4,1.6
-Cedi Osman,CLE,SF,27,Já negociou,,,,7426088,HoopsHype,False,True,77,20.1,8.7,18.2,0.451,0.372,0.694,1.5,0.7,2.3,0.5,0.1,-0.7,0.5
-Coby White,CHI,SG,22,Escala de novato,2019,1,7,7413955,HoopsHype,False,True,74,23.4,9.7,17.9,0.443,0.372,0.871,2.8,1.0,2.9,0.7,0.1,-0.8,0.5
-Zach Collins,SAS,C,25,Já negociou,2017,1,10,7350000,HoopsHype,False,True,63,22.9,11.6,21.2,0.518,0.374,0.761,2.9,2.0,6.4,0.6,0.8,-0.2,0.6
-Jaden Ivey,DET,SG,20,Escala de novato,2022,1,5,7252200,HoopsHype,False,True,74,31.1,16.3,25.4,0.416,0.343,0.747,5.2,3.2,3.9,0.8,0.2,-3.3,-0.7
-Taurean Prince,MIN,PF,28,Já negociou,2016,1,12,7100000,HoopsHype,False,True,54,22.1,9.1,17.3,0.467,0.381,0.844,1.6,1.3,2.4,0.5,0.3,-3.3,-0.4
-Jae'Sean Tate,HOU,SF,27,Já negociou,2018,0,0,7065217,HoopsHype,False,True,31,21.8,9.1,18.8,0.48,0.283,0.725,2.7,1.5,3.8,0.7,0.2,-3.5,-0.3
-Isaac Okoro,CLE,SF,22,Escala de novato,2020,1,5,7040880,HoopsHype,False,True,76,21.7,6.4,11.9,0.494,0.363,0.757,1.1,0.6,2.5,0.7,0.4,-0.3,0.7
-Cody Martin,CHO,SF,27,Início de carreira,2019,2,36,7000000,HoopsHype,False,True,7,19.1,5.0,12.9,0.389,0.214,0.571,1.6,0.3,3.4,0.6,0.1,-4.6,-0.1
-Jalen Suggs,ORL,SG,21,Escala de novato,2021,1,5,6922320,HoopsHype,False,True,53,23.5,9.9,20.3,0.419,0.327,0.723,2.9,1.8,3.0,1.3,0.5,-1.0,0.3
-Jaxson Hayes,NOP,C,22,Escala de novato,2019,1,8,6803012,HoopsHype,False,True,47,13.0,5.0,15.7,0.551,0.103,0.699,0.7,0.7,2.8,0.4,0.4,-1.2,0.1
-Khem Birch,TOR,C,30,Já negociou,,,,6667500,HoopsHype,False,True,20,8.1,2.2,11.1,0.594,0.5,0.8,0.4,0.4,1.3,0.3,0.3,-3.5,-0.1
-Bennedict Mathurin,IND,SG,20,Escala de novato,2022,1,6,6586800,HoopsHype,False,True,78,28.5,16.7,24.6,0.434,0.323,0.828,1.5,1.9,4.1,0.6,0.2,-3.7,-1.0
-Bruce Brown,DEN,SF,26,Já negociou,2018,2,42,6479000,HoopsHype,False,True,80,28.5,11.5,17.8,0.483,0.358,0.758,3.4,1.5,4.1,1.1,0.6,-0.5,0.9
-Caleb Martin,MIA,SF,27,Início de carreira,2019,0,0,6479000,HoopsHype,False,True,71,29.3,9.6,14.4,0.464,0.356,0.805,1.6,1.1,4.8,1.0,0.4,-1.2,0.4
-Joe Ingles,MIL,SF,35,Já negociou,,,,6479000,HoopsHype,False,True,46,22.7,6.9,12.6,0.435,0.409,0.857,3.3,1.2,2.8,0.7,0.1,-0.7,0.3
-Lonnie Walker IV,LAL,SG,24,Já negociou,2018,1,18,6479000,ESPN,False,True,56,23.2,11.7,20.2,0.448,0.365,0.858,1.1,0.8,1.9,0.5,0.3,-1.4,0.2
-Patty Mills,BRK,PG,34,Já negociou,,,,6479000,ESPN,False,True,40,14.2,6.2,19.7,0.411,0.366,0.833,1.4,0.8,1.1,0.4,0.1,-3.1,-0.2
-Onyeka Okongwu,ATL,C,22,Escala de novato,2020,1,6,6395160,HoopsHype,False,True,80,23.1,9.9,15.1,0.638,0.308,0.781,1.0,1.0,7.2,0.7,1.3,0.8,1.3
-Josh Giddey,OKC,PF,20,Escala de novato,2021,1,6,6287400,HoopsHype,False,True,76,31.1,16.6,24.6,0.482,0.325,0.731,6.2,2.8,7.9,0.8,0.4,1.2,1.9
-Rui Hachimura,LAL/WAS,PF,24,Escala de novato,2019,1,9,6263188,HoopsHype,False,True,63,23.3,11.2,20.2,0.486,0.319,0.739,0.9,0.8,4.5,0.3,0.4,-2.2,-0.1
-Rudy Gay,UTA,PF,36,Já negociou,,,,6184500,HoopsHype,False,True,56,14.6,5.2,17.7,0.38,0.254,0.857,1.0,0.7,2.9,0.3,0.3,-4.0,-0.4
-Jevon Carter,MIL,PG,27,Já negociou,2018,2,32,6025000,HoopsHype,True,True,81,22.3,8.0,15.3,0.423,0.421,0.816,2.4,1.0,2.5,0.8,0.4,-0.6,0.6
-Shaedon Sharpe,POR,SG,19,Escala de novato,2022,1,7,6012960,HoopsHype,False,True,80,22.2,9.9,19.0,0.472,0.36,0.714,1.2,1.0,3.0,0.5,0.3,-3.3,-0.6
-Cameron Payne,PHO,PG,28,Já negociou,,,,6000000,HoopsHype,False,True,48,20.2,10.3,24.8,0.415,0.368,0.766,4.5,1.7,2.2,0.7,0.2,-1.2,0.2
-Otto Porter Jr.,TOR,SF,29,Já negociou,,,,6000000,ESPN,False,True,8,18.3,5.5,11.0,0.5,0.353,1.0,1.0,0.5,2.4,1.4,0.0,0.7,0.1
-Justin Holiday,DAL/ATL,SF,33,Já negociou,,,,5987975,HoopsHype,True,True,46,15.3,4.5,14.1,0.377,0.322,0.625,0.9,0.5,1.2,0.4,0.4,-3.9,-0.3
-Cam Reddish,NYK/POR,SF,23,Escala de novato,2019,1,10,5954454,HoopsHype,False,True,40,24.8,9.7,17.1,0.446,0.313,0.853,1.4,1.2,2.2,1.0,0.4,-3.4,-0.4
-Cameron Johnson,BRK/PHO,PF,26,Escala de novato,2019,1,11,5887899,HoopsHype,False,True,42,28.5,15.5,20.6,0.47,0.404,0.842,1.9,0.9,4.4,1.2,0.3,2.6,1.4
-Ricky Rubio,CLE,PG,32,Já negociou,,,,5853659,HoopsHype,False,True,33,17.2,5.2,17.7,0.343,0.256,0.8,3.5,0.9,2.1,0.8,0.2,-2.8,-0.1
-Killian Hayes,DET,PG,21,Escala de novato,2020,1,7,5837760,HoopsHype,False,True,76,28.3,10.3,20.5,0.377,0.28,0.821,6.2,2.3,2.9,1.4,0.4,-3.8,-1.0
-P.J. Washington,CHO,PF,24,Escala de novato,2019,1,12,5808435,ESPN,False,True,73,32.6,15.7,20.6,0.444,0.348,0.73,2.4,1.5,4.9,0.9,1.1,-1.3,0.4
-Jonathan Kuminga,GSW,PF,20,Escala de novato,2021,1,7,5739840,HoopsHype,False,True,67,20.8,9.9,19.6,0.525,0.37,0.652,1.9,1.4,3.4,0.6,0.5,-1.7,0.1
-Pat Connaughton,MIL,SF,30,Já negociou,,,,5728393,HoopsHype,False,True,61,23.7,7.6,13.8,0.392,0.339,0.659,1.3,0.5,4.6,0.6,0.2,-1.0,0.3
-Tyler Herro,MIA,SG,23,Escala de novato,2019,1,13,5722116,HoopsHype,False,True,67,34.9,20.1,25.6,0.439,0.378,0.934,4.2,2.4,5.4,0.8,0.2,0.6,1.6
-Romeo Langford,SAS,SG,23,Escala de novato,2019,1,14,5634257,HoopsHype,False,True,43,19.6,6.9,15.4,0.467,0.262,0.696,1.2,0.7,2.7,0.6,0.3,-4.2,-0.5
-Dyson Daniels,NOP,PG,19,Escala de novato,2022,1,8,5508600,HoopsHype,False,True,59,17.7,3.8,11.6,0.418,0.314,0.65,2.3,1.0,3.2,0.7,0.2,-1.8,0.0
-JaVale McGee,DAL,C,35,Já negociou,,,,5461219,HoopsHype,False,True,42,8.5,4.4,22.8,0.64,0.4,0.585,0.3,0.9,2.5,0.1,0.6,-3.7,-0.1
-Goga Bitadze,ORL/IND,C,23,Escala de novato,2019,1,18,5377520,HoopsHype,True,True,38,12.0,4.4,15.4,0.552,0.231,0.548,1.0,0.6,3.6,0.4,0.7,0.3,0.3
-Obi Toppin,NYK,PF,24,Escala de novato,2020,1,8,5348280,HoopsHype,False,True,67,15.7,7.4,19.5,0.446,0.344,0.809,1.0,0.6,2.8,0.3,0.2,-0.5,0.4
-Franz Wagner,ORL,SF,21,Escala de novato,2021,1,8,5258280,HoopsHype,False,True,80,32.6,18.6,23.5,0.485,0.361,0.842,3.5,2.1,4.1,1.0,0.2,-0.1,1.3
-Kendrick Nunn,LAL/WAS,SG,27,Já negociou,2018,0,0,5250000,HoopsHype,False,True,70,13.8,7.1,23.7,0.424,0.354,0.854,1.3,0.9,1.6,0.4,0.1,-3.5,-0.4
-Hamidou Diallo,DET,SF,24,Já negociou,2018,2,45,5200000,HoopsHype,False,True,56,17.8,9.3,21.8,0.573,0.238,0.588,1.0,1.3,3.5,0.9,0.3,-1.4,0.1
-Cory Joseph,DET,PG,31,Já negociou,,,,5155500,HoopsHype,False,True,62,19.8,6.9,15.2,0.427,0.389,0.792,3.5,0.9,1.7,0.5,0.1,-1.5,0.2
-Garrett Temple,NOP,SG,36,Já negociou,,,,5155500,HoopsHype,False,True,25,6.5,2.0,13.4,0.4,0.423,0.75,0.5,0.2,0.7,0.4,0.1,-1.0,0.0
-Torrey Craig,PHO,PF,32,Já negociou,,,,5121951,HoopsHype,False,True,79,24.7,7.4,13.0,0.456,0.395,0.711,1.5,0.9,5.4,0.6,0.8,-0.6,0.7
-Jeremy Sochan,SAS,PF,19,Escala de novato,2022,1,9,5063520,HoopsHype,False,True,56,26.0,11.0,19.8,0.453,0.246,0.698,2.5,1.7,5.3,0.8,0.4,-4.0,-0.7
-Nickeil Alexander-Walker,MIN/UTA,SG,24,Escala de novato,2019,1,17,5009633,HoopsHype,False,True,59,15.0,6.2,17.9,0.444,0.384,0.667,1.8,0.9,1.7,0.5,0.4,-0.9,0.2
-Furkan Korkmaz,PHI,SG,25,Já negociou,2016,1,26,5000000,HoopsHype,False,True,37,9.5,3.8,19.1,0.432,0.391,0.722,0.6,0.6,1.1,0.3,0.1,-4.4,-0.2
-Deni Avdija,WAS,SF,22,Escala de novato,2020,1,9,4916160,HoopsHype,False,True,76,26.6,9.2,16.7,0.437,0.297,0.739,2.8,1.6,6.4,0.9,0.4,-2.3,-0.1
-Davion Mitchell,SAC,PG,24,Escala de novato,2021,1,9,4833600,HoopsHype,False,True,80,18.1,5.6,14.1,0.454,0.32,0.806,2.3,0.8,1.3,0.6,0.2,-2.8,-0.3
-Johnny Davis,WAS,SG,20,Escala de novato,2022,1,10,4810320,HoopsHype,False,True,28,15.1,5.8,20.5,0.386,0.243,0.519,1.0,0.6,2.3,0.4,0.3,-7.4,-0.6
-Ish Smith,DEN,PG,34,Já negociou,,,,4750000,ESPN,False,True,43,9.3,2.5,19.3,0.397,0.167,0.5,2.3,1.0,1.3,0.2,0.2,-6.6,-0.5
-Ty Jerome,GSW,SG,25,Escala de novato,2019,1,24,4728948,HoopsHype,False,True,45,18.1,6.9,14.9,0.488,0.389,0.927,3.0,0.7,1.7,0.5,0.1,-0.8,0.3
-Jalen Smith,IND,C,22,Escala de novato,2020,1,10,4670160,HoopsHype,False,True,68,18.8,9.4,21.0,0.476,0.283,0.759,1.0,1.1,5.8,0.3,0.9,-2.1,0.0
-Ziaire Williams,MEM,SF,21,Escala de novato,2021,1,10,4591680,HoopsHype,False,True,37,15.2,5.7,18.0,0.429,0.258,0.773,0.9,1.0,2.1,0.4,0.2,-5.6,-0.5
-Ousmane Dieng,OKC,PF,19,Escala de novato,2022,1,11,4569840,HoopsHype,False,True,39,14.6,4.9,15.9,0.42,0.265,0.652,1.2,0.7,2.7,0.4,0.2,-3.6,-0.2
-Donte DiVincenzo,GSW,SG,26,Já negociou,2018,1,17,4500000,HoopsHype,False,True,72,26.3,9.4,15.1,0.435,0.397,0.817,3.5,1.6,4.5,1.3,0.1,0.7,1.3
-Jeff Green,DEN,PF,36,Já negociou,,,,4500000,HoopsHype,False,True,56,19.5,7.8,17.0,0.488,0.288,0.744,1.2,0.8,2.6,0.3,0.3,-3.4,-0.4
-Devin Vassell,SAS,SG,22,Escala de novato,2020,1,11,4437000,HoopsHype,False,True,38,31.0,18.5,24.4,0.439,0.387,0.78,3.6,1.5,3.9,1.1,0.4,0.4,0.7
-Matisse Thybulle,PHI/POR,SF,25,Escala de novato,2019,1,20,4379526,HoopsHype,False,True,71,16.9,4.1,10.6,0.435,0.365,0.679,0.7,0.3,2.0,1.2,0.5,-0.5,0.4
-Jarred Vanderbilt,LAL/UTA,PF,23,Já negociou,2018,2,41,4374000,HoopsHype,False,True,78,24.1,7.9,13.6,0.548,0.322,0.691,2.4,1.2,7.5,1.1,0.3,1.1,1.5
-James Bouknight,CHO,SG,22,Escala de novato,2021,1,11,4362240,HoopsHype,False,True,34,15.1,5.6,19.5,0.358,0.303,0.667,1.2,0.9,2.1,0.4,0.1,-6.5,-0.6
-Brandon Clarke,MEM,PF,26,Escala de novato,2019,1,21,4343919,HoopsHype,False,True,56,19.5,10.0,17.7,0.656,0.167,0.723,1.3,1.0,5.5,0.6,0.7,2.5,1.3
-Jalen Williams,OKC,SG,21,Escala de novato,2022,1,12,4341480,HoopsHype,False,True,75,30.3,14.1,18.4,0.521,0.356,0.812,3.3,1.6,4.5,1.4,0.5,0.3,1.3
-Grant Williams,BOS,PF,24,Escala de novato,2019,1,22,4306281,HoopsHype,False,True,79,25.9,8.1,13.1,0.454,0.395,0.77,1.7,1.0,4.6,0.5,0.4,-1.1,0.5
-Darius Bazley,OKC/PHO,C,22,Escala de novato,2019,1,23,4264628,HoopsHype,False,True,43,14.3,5.2,16.4,0.454,0.377,0.543,0.9,0.6,3.2,0.5,0.8,-1.0,0.2
-Tyrese Haliburton,IND,PG,22,Escala de novato,2020,1,12,4215120,HoopsHype,False,True,56,33.6,20.7,23.8,0.49,0.4,0.871,10.4,2.5,3.7,1.6,0.4,7.2,4.4
-Nassir Little,POR,SF,22,Escala de novato,2019,1,25,4171548,HoopsHype,False,True,54,18.1,6.6,16.0,0.442,0.367,0.717,0.9,0.7,2.6,0.4,0.4,-3.0,-0.3
-Joshua Primo,SAS,SG,20,Escala de novato,2021,1,12,4144320,ESPN,False,True,4,23.3,7.0,18.2,0.346,0.25,0.778,4.5,2.8,3.3,0.3,0.5,-6.3,-0.1
-Jalen Duren,DET,C,19,Escala de novato,2022,1,13,4124280,HoopsHype,False,True,67,24.9,9.1,14.3,0.648,0.0,0.611,1.1,1.4,8.9,0.7,0.9,-0.8,0.5
-Gorgui Dieng,SAS,C,33,Já negociou,,,,4105236,HoopsHype,True,True,31,11.5,3.9,17.9,0.385,0.28,0.769,1.7,1.0,3.5,0.1,0.5,-3.9,-0.2
-Danuel House Jr.,PHI,SF,29,Já negociou,2016,0,0,4105000,ESPN,False,True,56,14.4,4.8,13.8,0.472,0.336,0.75,0.8,0.5,1.7,0.3,0.2,-3.0,-0.2
-Justise Winslow,POR,PF,26,Já negociou,,,,4097561,HoopsHype,False,True,29,26.8,6.8,14.2,0.409,0.311,0.714,3.4,1.5,5.0,1.0,0.4,-2.8,-0.2
-Dylan Windler,CLE,SF,26,Escala de novato,2019,1,26,4037277,HoopsHype,False,True,3,3.3,1.7,17.9,0.667,0.5,,0.3,0.3,0.0,0.3,0.0,6.7,0.0
-Stanley Johnson,SAS,SF,26,Já negociou,,,,4022164,HoopsHype,True,True,30,15.6,5.8,15.2,0.533,0.45,0.667,2.2,1.1,3.2,0.5,0.2,-1.0,0.1
-Kira Lewis Jr.,NOP,PG,21,Escala de novato,2020,1,13,4004280,ESPN,False,True,25,9.4,4.6,19.7,0.455,0.441,0.864,0.9,0.4,1.3,0.4,0.1,-0.3,0.1
-George Hill,MIL/IND,PG,36,Já negociou,,,,4000000,HoopsHype,False,True,46,18.1,5.0,11.3,0.47,0.358,0.764,2.4,0.7,1.8,0.6,0.1,-1.5,0.1
-Terence Davis,SAC,SG,25,Início de carreira,2019,0,0,4000000,HoopsHype,False,True,64,13.1,6.7,22.2,0.423,0.366,0.791,1.0,0.8,2.2,0.7,0.2,-1.5,0.1
-Chris Duarte,IND,SF,25,Escala de novato,2021,1,13,3936960,HoopsHype,False,True,46,19.5,7.9,19.0,0.369,0.316,0.847,1.4,0.9,2.5,0.5,0.2,-4.5,-0.6
-Alex Len,SAC,C,29,Já negociou,,,,3918600,HoopsHype,False,True,26,6.2,1.7,14.1,0.533,0.0,0.688,0.5,0.6,2.3,0.2,0.4,-4.0,-0.1
-Ochai Agbaji,UTA,SG,22,Escala de novato,2022,1,14,3918360,HoopsHype,False,True,59,20.5,7.9,15.8,0.427,0.355,0.812,1.1,0.7,2.1,0.3,0.3,-3.0,-0.3
-Jordan Poole,GSW,PG,23,Escala de novato,2019,1,28,3901399,HoopsHype,False,True,82,30.0,20.4,29.2,0.43,0.336,0.87,4.5,3.1,2.7,0.8,0.3,-1.9,0.1
-Keldon Johnson,SAS,SF,23,Escala de novato,2019,1,29,3873024,HoopsHype,False,True,63,32.7,22.0,27.9,0.452,0.329,0.749,2.9,2.1,5.0,0.7,0.2,-1.8,0.1
-James Johnson,IND,PF,35,Já negociou,,,,3841067,HoopsHype,True,True,18,9.0,2.8,15.7,0.449,0.2,0.5,0.8,0.4,1.7,0.4,0.3,-4.4,-0.1
-Aaron Nesmith,IND,SF,23,Escala de novato,2020,1,14,3804360,HoopsHype,False,True,73,24.9,10.1,16.8,0.427,0.366,0.838,1.3,1.0,3.8,0.8,0.5,-3.0,-0.4
-Moses Moody,GSW,SG,20,Escala de novato,2021,1,14,3740160,HoopsHype,False,True,63,13.0,4.8,14.6,0.476,0.363,0.698,0.8,0.5,1.7,0.3,0.1,-2.6,-0.1
-Mark Williams,CHO,C,21,Escala de novato,2022,1,15,3722040,HoopsHype,False,True,43,19.3,9.0,17.0,0.637,,0.691,0.4,0.9,7.1,0.7,1.0,0.1,0.4
-Cole Anthony,ORL,PG,22,Escala de novato,2020,1,15,3613680,HoopsHype,False,True,60,25.9,13.0,21.5,0.454,0.364,0.894,3.9,1.5,4.8,0.6,0.5,1.3,1.3
-Corey Kispert,WAS,SF,23,Escala de novato,2021,1,15,3552840,HoopsHype,False,True,74,28.3,11.1,14.1,0.497,0.424,0.852,1.2,0.7,2.8,0.4,0.1,-1.5,0.2
-AJ Griffin,ATL,SF,19,Escala de novato,2022,1,16,3536160,HoopsHype,False,True,72,19.5,8.9,17.9,0.465,0.39,0.894,1.0,0.6,2.1,0.6,0.2,-0.8,0.4
-Mike Muscala,BOS/OKC,C,31,Já negociou,,,,3500000,HoopsHype,False,True,63,15.0,6.1,15.1,0.449,0.391,0.769,0.8,0.4,3.2,0.2,0.4,-0.4,0.4
-Georges Niang,PHI,PF,29,Já negociou,2016,2,50,3465000,HoopsHype,False,True,78,19.4,8.2,17.0,0.442,0.401,0.867,1.0,0.7,2.4,0.4,0.2,-1.4,0.2
-Chuma Okeke,ORL,SF,24,Escala de novato,2019,1,16,3433320,HoopsHype,False,True,27,19.2,4.7,12.3,0.352,0.302,0.762,1.4,0.6,3.6,0.7,0.4,-1.6,0.1
-Isaiah Stewart,DET,C,21,Escala de novato,2020,1,16,3433320,HoopsHype,False,True,50,28.3,11.3,17.3,0.442,0.327,0.738,1.4,1.4,8.1,0.4,0.7,-2.1,0.0
-Amir Coffey,LAC,SF,25,Início de carreira,2019,0,0,3395062,HoopsHype,False,True,50,12.5,3.4,13.5,0.386,0.275,0.778,1.1,0.4,1.1,0.1,0.1,-5.0,-0.5
-Alperen Şengün,HOU,C,20,Escala de novato,2021,1,16,3375480,ESPN,False,True,75,28.9,14.8,21.4,0.553,0.333,0.715,3.9,2.6,9.0,0.9,0.9,1.4,1.9
-Tari Eason,HOU,PF,21,Escala de novato,2022,1,17,3359160,HoopsHype,False,True,82,21.5,9.3,19.3,0.448,0.343,0.752,1.1,1.2,6.0,1.2,0.6,-1.7,0.1
-Aleksej Pokusevski,OKC,PF,21,Escala de novato,2020,1,17,3261480,HoopsHype,False,True,34,20.6,8.1,18.3,0.434,0.365,0.629,1.9,1.3,4.7,0.6,1.3,0.0,0.3
-Kevin Porter Jr.,HOU,PG,22,Escala de novato,2019,1,30,3217631,ESPN,False,True,59,34.3,19.2,24.3,0.442,0.366,0.784,5.7,3.2,5.3,1.4,0.3,0.6,1.3
-Trey Murphy III,NOP,SF,22,Escala de novato,2021,1,17,3206640,ESPN,False,True,79,31.0,14.5,16.6,0.484,0.406,0.905,1.4,0.8,3.6,1.1,0.5,1.8,2.3
-Simone Fontecchio,UTA,SF,27,Já negociou,2017,0,0,3205128,HoopsHype,False,True,52,14.7,6.3,20.2,0.369,0.33,0.795,0.8,0.8,1.7,0.3,0.2,-5.2,-0.6
-Andre Drummond,CHI,C,29,Já negociou,,,,3200000,HoopsHype,False,True,67,12.7,6.0,21.0,0.606,0.0,0.536,0.5,1.1,6.6,0.7,0.4,-0.8,0.3
-Derrick Jones Jr.,CHI,PF,25,Já negociou,2016,0,0,3200000,ESPN,False,True,64,14.0,5.0,14.5,0.5,0.338,0.738,0.5,0.4,2.4,0.5,0.6,-0.4,0.3
-Dalen Terry,CHI,SG,20,Escala de novato,2022,1,18,3191400,HoopsHype,False,True,38,5.6,2.2,18.4,0.444,0.259,0.667,0.6,0.2,1.0,0.3,0.1,0.0,0.1
-Sterling Brown,LAL,SF,27,Já negociou,2017,2,46,3122602,HoopsHype,False,True,4,6.0,0.0,7.0,0.0,0.0,,0.5,0.0,2.0,0.8,0.0,-3.3,0.0
-Josh Green,DAL,SG,22,Escala de novato,2020,1,18,3098400,HoopsHype,False,True,60,25.7,9.1,14.6,0.537,0.402,0.723,1.7,1.2,3.0,0.7,0.1,-2.4,-0.2
-Jake LaRavia,MEM,PF,21,Escala de novato,2022,1,19,3047640,HoopsHype,False,True,35,11.8,3.0,11.7,0.389,0.338,0.778,0.6,0.5,1.8,0.3,0.1,-3.5,-0.2
-Tre Mann,OKC,PG,21,Escala de novato,2021,1,18,3046200,HoopsHype,False,True,67,17.7,7.7,20.7,0.393,0.315,0.764,1.8,0.9,2.3,0.6,0.2,-3.9,-0.6
-Kevin Knox,DET/POR,SF,23,Já negociou,2018,1,9,3000000,HoopsHype,False,True,63,15.1,6.6,18.4,0.458,0.349,0.767,0.5,0.8,2.8,0.4,0.2,-3.5,-0.4
-Saddiq Bey,DET/ATL,SF,23,Escala de novato,2020,1,19,2959080,HoopsHype,False,True,77,27.6,13.8,20.2,0.422,0.361,0.861,1.5,0.9,4.7,0.9,0.2,-0.3,0.9
-Malaki Branham,SAS,SG,19,Escala de novato,2022,1,20,2925600,HoopsHype,False,True,66,23.5,10.2,19.1,0.44,0.302,0.829,1.9,1.2,2.7,0.5,0.1,-5.2,-1.3
-Joe Wieskamp,TOR,SF,23,Início de carreira,2021,2,41,2909261,HoopsHype,True,True,9,5.6,1.0,12.8,0.214,0.25,,0.3,0.1,0.4,0.0,0.0,-10.6,-0.1
-Kai Jones,CHO,C,22,Escala de novato,2021,1,19,2909040,HoopsHype,False,True,46,12.0,3.4,12.4,0.558,0.211,0.731,0.3,0.7,2.7,0.4,0.7,-4.0,-0.3
-Andre Iguodala,GSW,PF,39,Já negociou,,,,2905851,HoopsHype,False,True,8,14.1,2.1,9.4,0.467,0.111,0.667,2.4,1.1,2.1,0.5,0.4,-2.5,0.0
-Austin Rivers,MIN,SG,30,Já negociou,,,,2905851,HoopsHype,False,True,52,19.5,4.9,10.5,0.435,0.35,0.769,1.4,0.4,1.6,0.5,0.1,-2.8,-0.2
-Bismack Biyombo,PHO,C,30,Já negociou,,,,2905851,HoopsHype,False,True,61,14.3,4.3,14.0,0.578,,0.357,0.9,0.8,4.3,0.3,1.4,-0.9,0.2
-Blake Griffin,BOS,C,33,Já negociou,,,,2905851,HoopsHype,False,True,41,13.9,4.1,12.7,0.485,0.348,0.656,1.5,0.5,3.8,0.3,0.2,0.1,0.3
-Markieff Morris,BRK/DAL,PF,33,Já negociou,,,,2905851,HoopsHype,False,True,35,10.1,3.8,17.2,0.409,0.394,1.0,0.9,0.5,2.0,0.3,0.1,-2.7,-0.1
-Robin Lopez,CLE,C,34,Já negociou,,,,2905851,HoopsHype,False,True,37,8.1,3.0,16.1,0.64,0.5,0.778,0.5,0.7,1.4,0.1,0.2,-3.0,-0.1
-Serge Ibaka,MIL,C,33,Já negociou,,,,2905851,HoopsHype,False,True,16,11.6,4.1,16.1,0.481,0.333,0.615,0.3,0.7,2.8,0.1,0.4,-4.5,-0.1
-Taj Gibson,WAS,C,37,Já negociou,,,,2905851,HoopsHype,False,True,49,9.8,3.4,15.3,0.52,0.333,0.714,0.7,0.5,1.9,0.3,0.2,-3.2,-0.1
-Udonis Haslem,MIA,C,42,Já negociou,,,,2905851,HoopsHype,False,True,7,10.1,3.9,20.1,0.345,0.333,0.8,0.0,0.1,1.6,0.1,0.3,-12.1,-0.2
-Wesley Matthews,MIL,SF,36,Já negociou,,,,2905851,HoopsHype,False,True,52,15.8,3.4,9.8,0.363,0.315,0.857,0.7,0.3,2.2,0.4,0.3,-2.7,-0.1
-Precious Achiuwa,TOR,C,23,Escala de novato,2020,1,20,2840160,HoopsHype,False,True,55,20.7,9.2,19.4,0.485,0.269,0.702,0.9,1.1,6.0,0.6,0.5,-2.3,-0.1
-Christian Braun,DEN,SG,21,Escala de novato,2022,1,21,2808600,HoopsHype,False,True,76,15.5,4.7,13.0,0.495,0.354,0.625,0.8,0.5,2.4,0.5,0.2,-2.4,-0.1
-Jordan Nwora,MIL/IND,SF,24,Início de carreira,2020,2,45,2800000,HoopsHype,False,True,62,19.2,8.7,19.4,0.436,0.408,0.791,1.4,1.1,3.7,0.4,0.2,-2.1,0.0
-Jalen Johnson,ATL,SF,21,Escala de novato,2021,1,20,2792640,HoopsHype,False,True,70,14.9,5.6,16.0,0.491,0.288,0.628,1.2,0.6,4.0,0.5,0.5,0.3,0.6
-Tyrese Maxey,PHI,SG,22,Escala de novato,2020,1,21,2726880,HoopsHype,False,True,60,33.6,20.3,24.1,0.481,0.434,0.845,3.5,1.3,2.9,0.8,0.1,0.6,1.3
-Bruno Fernando,HOU/ATL,C,24,Início de carreira,2019,2,34,2717391,HoopsHype,False,True,39,10.4,3.9,16.3,0.527,0.0,0.7,0.8,0.6,3.5,0.2,0.9,-2.0,0.0
-Walker Kessler,UTA,C,21,Escala de novato,2022,1,22,2696400,HoopsHype,False,True,74,23.0,9.2,13.3,0.72,0.333,0.516,0.9,0.8,8.4,0.4,2.3,2.9,2.1
-Keon Johnson,POR,SG,20,Escala de novato,2021,1,21,2681040,HoopsHype,False,True,40,10.4,4.7,25.0,0.376,0.346,0.659,1.5,1.1,1.1,0.5,0.2,-5.4,-0.4
-Charles Bassey,SAS,C,22,Início de carreira,2021,2,53,2674742,HoopsHype,False,True,35,14.5,5.7,15.6,0.644,0.375,0.595,1.3,1.2,5.5,0.5,0.9,0.6,0.3
-Matthew Dellavedova,SAC,PG,32,Já negociou,,,,2628597,HoopsHype,False,True,32,6.7,1.5,12.7,0.34,0.333,0.571,1.3,0.3,0.4,0.2,0.0,-5.2,-0.2
-Trey Lyles,SAC,PF,27,Já negociou,,,,2625000,HoopsHype,False,True,74,16.9,7.6,18.1,0.458,0.363,0.815,0.9,0.9,4.1,0.4,0.4,-1.0,0.3
-Zeke Nnaji,DEN,PF,22,Escala de novato,2020,1,22,2617800,HoopsHype,False,True,53,13.7,5.2,15.2,0.561,0.262,0.645,0.3,0.6,2.6,0.3,0.4,-3.7,-0.3
-David Roddy,MEM,PF,21,Escala de novato,2022,1,23,2588640,HoopsHype,False,True,70,18.0,6.7,16.7,0.429,0.307,0.631,0.8,0.8,2.8,0.4,0.3,-3.9,-0.6
-Isaiah Jackson,IND,C,21,Escala de novato,2021,1,22,2573760,HoopsHype,False,True,63,16.5,7.2,17.4,0.563,0.143,0.651,0.8,0.8,4.5,0.5,1.5,-0.8,0.3
-MarJon Beauchamp,MIL,SF,22,Escala de novato,2022,1,24,2485200,HoopsHype,False,True,52,13.5,5.1,18.3,0.395,0.331,0.73,0.7,0.9,2.2,0.4,0.1,-4.8,-0.5
-Usman Garuba,HOU,C,20,Escala de novato,2021,1,23,2471160,HoopsHype,False,True,75,12.9,3.0,10.5,0.486,0.407,0.617,0.9,0.6,4.1,0.6,0.4,-1.4,0.2
-Frank Kaminsky,HOU/ATL,C,29,Já negociou,,,,2463490,HoopsHype,False,True,36,6.5,2.5,14.1,0.492,0.394,0.875,0.9,0.3,1.4,0.2,0.1,2.8,0.3
-Montrezl Harrell,PHI,C,29,Já negociou,,,,2463490,HoopsHype,False,True,57,11.9,5.6,18.9,0.598,0.0,0.693,0.6,0.6,2.8,0.3,0.4,-1.3,0.1
-Raul Neto,CLE,PG,30,Já negociou,,,,2463490,HoopsHype,False,True,48,10.5,3.3,13.2,0.518,0.286,0.912,1.6,0.5,1.0,0.4,0.1,-0.2,0.2
-Willy Hernangómez,NOP,C,28,Já negociou,,,,2443581,ESPN,False,True,38,12.1,6.9,23.8,0.527,0.273,0.779,0.9,1.0,4.7,0.4,0.3,0.3,0.3
-Blake Wesley,SAS,SG,19,Escala de novato,2022,1,25,2385480,HoopsHype,False,True,37,18.1,5.0,18.5,0.321,0.385,0.591,2.7,1.8,2.2,0.7,0.1,-9.6,-1.3
-Josh Christopher,HOU,SG,21,Escala de novato,2021,1,24,2372160,HoopsHype,False,True,64,12.3,5.8,21.9,0.465,0.236,0.75,1.1,0.9,1.1,0.5,0.2,-4.3,-0.5
-Isaiah Roby,SAS,PF,24,Início de carreira,2019,2,45,2330681,HoopsHype,True,True,42,11.3,4.1,17.8,0.432,0.3,0.488,0.9,0.7,2.5,0.4,0.2,-4.6,-0.3
-Lindy Waters III,OKC,SG,25,Início de carreira,2020,0,0,2316876,HoopsHype,False,True,41,13.0,5.2,15.5,0.393,0.358,0.8,0.7,0.2,1.8,0.3,0.3,0.1,0.3
-Immanuel Quickley,NYK,SG,23,Escala de novato,2020,1,25,2316240,HoopsHype,False,True,81,28.9,14.9,20.9,0.448,0.37,0.819,3.4,1.2,4.2,1.0,0.2,1.7,2.1
-Wendell Moore Jr.,MIN,SG,21,Escala de novato,2022,1,26,2306520,ESPN,False,True,29,5.3,1.4,14.9,0.419,0.118,0.8,0.6,0.3,0.6,0.3,0.2,-2.4,0.0
-John Konchar,MEM,SF,26,Início de carreira,2019,0,0,2300000,HoopsHype,False,True,72,20.8,5.1,10.4,0.431,0.339,0.778,1.4,0.5,4.3,1.1,0.3,0.5,0.9
-Bryn Forbes,MIN,SG,29,Já negociou,2016,0,0,2298385,HoopsHype,False,True,25,10.7,3.6,16.2,0.361,0.304,1.0,0.7,0.5,0.6,0.3,0.1,-6.3,-0.3
-Damian Jones,LAL/UTA,C,27,Já negociou,2016,1,30,2298385,HoopsHype,False,True,41,11.6,3.5,10.7,0.64,0.588,0.759,0.4,0.6,3.0,0.2,0.5,-1.7,0.0
-Rodney McGruder,DET,SG,31,Já negociou,,,,2298385,HoopsHype,False,True,32,16.4,5.7,14.0,0.408,0.423,0.818,0.9,0.3,2.3,0.5,0.0,-1.5,0.1
-Quentin Grimes,NYK,SG,22,Escala de novato,2021,1,25,2277000,HoopsHype,False,True,71,29.9,11.3,14.4,0.468,0.386,0.796,2.1,1.0,3.2,0.7,0.4,-0.1,1.0
-Saben Lee,PHI/PHO,PG,23,Início de carreira,2020,2,38,2266640,HoopsHype,False,True,25,14.9,6.0,19.5,0.405,0.367,0.737,2.7,1.0,1.8,0.8,0.0,-1.8,0.0
-Andrew Nembhard,IND,SG,23,Início de carreira,2022,2,31,2244111,HoopsHype,False,True,75,27.6,9.5,16.1,0.441,0.35,0.79,4.5,1.7,2.7,0.9,0.2,-3.2,-0.6
-Nikola Jović,MIA,PF,19,Escala de novato,2022,1,27,2239920,ESPN,False,True,15,13.6,5.5,19.0,0.406,0.229,0.947,0.7,0.7,2.1,0.5,0.1,-3.4,-0.1
-Payton Pritchard,BOS,PG,25,Escala de novato,2020,1,26,2239200,HoopsHype,False,True,48,13.4,5.6,19.8,0.412,0.364,0.75,1.3,0.8,1.8,0.3,0.0,-3.4,-0.2
-Vlatko Čančar,DEN,PF,25,Já negociou,2017,2,49,2234359,ESPN,False,True,60,14.8,5.0,13.8,0.476,0.374,0.927,1.3,0.6,2.1,0.4,0.2,-1.8,0.0
-Patrick Baldwin Jr.,GSW,SF,20,Escala de novato,2022,1,28,2226000,ESPN,False,True,31,7.3,3.9,22.8,0.394,0.381,0.667,0.4,0.4,1.3,0.2,0.1,-2.1,0.0
-TyTy Washington Jr.,HOU,PG,21,Escala de novato,2022,1,29,2210040,ESPN,False,True,31,14.0,4.7,17.4,0.363,0.238,0.556,1.5,0.5,1.5,0.5,0.1,-6.3,-0.5
-Bones Hyland,DEN/LAC,PG,22,Escala de novato,2021,1,26,2201520,HoopsHype,False,True,56,19.4,11.8,28.0,0.399,0.371,0.843,3.1,1.5,2.4,0.7,0.3,-0.8,0.3
-Bol Bol,ORL,PF,23,Início de carreira,2019,2,44,2200000,HoopsHype,False,True,70,21.5,9.1,18.2,0.546,0.265,0.759,1.0,1.6,5.8,0.4,1.2,-0.9,0.4
-Peyton Watson,DEN,SG,20,Escala de novato,2022,1,30,2193960,HoopsHype,False,True,23,8.1,3.3,17.7,0.492,0.429,0.55,0.5,0.3,1.6,0.1,0.5,-2.8,0.0
-Udoka Azubuike,UTA,C,23,Escala de novato,2020,1,27,2174880,HoopsHype,False,True,36,10.0,3.5,11.5,0.819,,0.35,0.3,0.5,3.3,0.2,0.4,-0.6,0.1
-Jaden McDaniels,MIN,SF,22,Escala de novato,2020,1,28,2161440,HoopsHype,False,True,79,30.6,12.1,15.8,0.517,0.398,0.736,1.9,1.4,3.9,0.9,1.0,-1.2,0.5
-Jordan McLaughlin,MIN,PG,26,Já negociou,2018,0,0,2160000,HoopsHype,False,True,43,15.8,3.7,11.7,0.421,0.308,0.833,3.4,0.8,1.4,0.7,0.1,-0.7,0.2
-Malachi Flynn,TOR,PG,24,Escala de novato,2020,1,29,2145720,HoopsHype,False,True,53,13.0,4.6,17.4,0.36,0.353,0.758,1.3,0.5,1.4,0.4,0.1,-4.1,-0.4
-Cam Thomas,BRK,SG,21,Escala de novato,2021,1,27,2138160,HoopsHype,False,True,57,16.6,10.6,27.8,0.441,0.383,0.868,1.4,1.1,1.7,0.4,0.1,-2.7,-0.2
-Damion Lee,PHO,SG,30,Já negociou,2016,0,0,2133278,HoopsHype,False,True,74,20.4,8.2,16.3,0.442,0.445,0.904,1.3,1.1,3.0,0.4,0.1,-1.7,0.1
-Juan Toscano-Anderson,LAL/UTA,SF,29,Já negociou,,,,2133278,HoopsHype,False,True,52,13.5,3.0,11.3,0.448,0.186,0.792,1.3,0.7,2.4,0.3,0.2,-3.8,-0.3
-Luke Kornet,BOS,C,27,Já negociou,2017,0,0,2133278,HoopsHype,False,True,69,11.7,3.8,11.5,0.665,0.231,0.821,0.8,0.4,2.9,0.2,0.7,1.0,0.6
-Desmond Bane,MEM,SG,24,Escala de novato,2020,1,30,2130240,HoopsHype,False,True,58,31.7,21.5,26.1,0.479,0.408,0.883,4.4,2.2,5.0,1.0,0.4,3.5,2.5
-Jaden Springer,PHI,SG,20,Escala de novato,2021,1,28,2125200,HoopsHype,False,True,16,5.6,2.6,20.8,0.486,0.4,0.75,0.5,0.2,0.9,0.4,0.2,0.3,0.1
-Day'Ron Sharpe,BRK,C,21,Escala de novato,2021,1,29,2109480,HoopsHype,False,True,48,11.5,4.7,19.0,0.544,0.545,0.636,0.8,0.9,4.2,0.3,0.7,-2.3,0.0
-Santi Aldama,MEM,PF,22,Escala de novato,2021,1,30,2094240,ESPN,False,True,77,21.8,9.0,16.0,0.47,0.353,0.75,1.3,0.8,4.8,0.6,0.6,0.5,1.1
-Frank Ntilikina,DAL,SG,24,Já negociou,2017,1,8,2036318,HoopsHype,False,True,47,12.9,2.9,13.1,0.364,0.254,0.667,1.2,0.6,1.3,0.3,0.1,-6.7,-0.7
-Tony Bradley,CHI,C,25,Já negociou,2017,1,28,2036318,HoopsHype,False,True,12,2.8,1.6,19.8,0.5,0.6,1.0,0.1,0.1,0.9,0.1,0.1,4.9,0.1
-Caleb Houstan,ORL,SF,20,Início de carreira,2022,2,32,2000000,HoopsHype,False,True,51,15.9,3.8,11.0,0.363,0.338,0.833,0.6,0.4,1.9,0.2,0.1,-4.0,-0.4
-Garrison Mathews,HOU/ATL,SG,26,Início de carreira,2019,0,0,2000000,HoopsHype,False,True,54,12.7,4.8,14.7,0.363,0.35,0.906,0.5,0.4,1.4,0.4,0.1,-2.4,-0.1
-Jaylin Williams,OKC,C,20,Início de carreira,2022,2,34,2000000,HoopsHype,False,True,49,18.7,5.9,13.5,0.436,0.407,0.704,1.6,0.8,4.9,0.6,0.2,-1.7,0.1
-Jeremiah Robinson-Earl,OKC,PF,22,Início de carreira,2021,2,32,2000000,HoopsHype,False,True,43,18.9,6.8,14.6,0.444,0.333,0.833,1.0,0.4,4.2,0.6,0.3,-1.5,0.1
-Kenrich Williams,OKC,PF,28,Já negociou,2018,0,0,2000000,HoopsHype,False,True,53,22.8,8.0,13.7,0.517,0.373,0.436,2.0,0.6,4.9,0.8,0.3,0.5,0.8
-Shake Milton,PHI,SG,26,Já negociou,2018,2,54,1997718,HoopsHype,False,True,76,20.6,8.4,18.5,0.479,0.378,0.853,3.2,1.2,2.5,0.3,0.2,-2.0,0.0
-Aaron Holiday,ATL,PG,26,Já negociou,2018,1,23,1968175,HoopsHype,False,True,63,13.4,3.9,13.4,0.418,0.409,0.844,1.4,0.6,1.2,0.6,0.2,-2.0,0.0
-Drew Eubanks,POR,C,25,Já negociou,2018,0,0,1968175,HoopsHype,False,True,78,20.3,6.6,12.5,0.641,0.389,0.664,1.3,0.9,5.4,0.5,1.3,0.1,0.8
-Edmond Sumner,BRK,SG,27,Já negociou,2017,2,52,1968175,HoopsHype,False,True,53,13.9,7.1,22.1,0.461,0.356,0.917,1.3,0.9,1.5,0.6,0.2,-2.6,-0.1
-Josh Okogie,PHO,SG,24,Já negociou,2018,1,20,1968175,HoopsHype,False,True,72,18.8,7.3,17.7,0.391,0.335,0.724,1.5,0.9,3.5,0.8,0.5,-0.2,0.6
-Theo Pinson,DAL,SG,27,Já negociou,2018,0,0,1968175,HoopsHype,False,True,40,8.1,2.4,14.7,0.356,0.355,0.846,1.2,0.3,1.6,0.2,0.0,-3.4,-0.1
-Thomas Bryant,DEN/LAL,C,25,Já negociou,2017,2,42,1968175,HoopsHype,False,True,59,18.3,9.8,18.2,0.623,0.441,0.738,0.5,0.6,5.7,0.3,0.5,0.6,0.7
-Yuta Watanabe,BRK,SF,28,Já negociou,2018,0,0,1968175,HoopsHype,False,True,58,16.0,5.6,13.1,0.491,0.444,0.723,0.8,0.4,2.4,0.4,0.3,-0.6,0.3
-Daniel Gafford,WAS,C,24,Início de carreira,2019,2,38,1930681,HoopsHype,False,True,78,20.6,9.0,15.2,0.732,,0.679,1.1,1.1,5.6,0.4,1.3,1.0,1.2
-Dean Wade,CLE,PF,26,Início de carreira,2019,0,0,1930681,HoopsHype,False,True,44,20.3,4.7,10.2,0.412,0.354,0.652,0.8,0.4,3.4,0.6,0.5,-0.7,0.3
-Jalen McDaniels,PHI/CHO,SF,25,Início de carreira,2019,2,52,1930681,HoopsHype,False,True,80,23.9,9.4,17.2,0.455,0.332,0.841,1.6,1.2,4.3,1.0,0.4,-2.1,-0.1
-Jaylen Nowell,MIN,SG,23,Início de carreira,2019,2,43,1930681,HoopsHype,False,True,65,19.3,10.8,25.0,0.448,0.289,0.778,2.0,1.0,2.6,0.6,0.1,-2.5,-0.2
-Naz Reid,MIN,C,23,Início de carreira,2019,0,0,1930681,HoopsHype,False,True,68,18.4,11.5,24.8,0.537,0.346,0.677,1.1,1.4,4.9,0.6,0.8,1.0,1.0
-Terance Mann,LAC,SG,26,Início de carreira,2019,2,48,1930681,HoopsHype,False,True,81,23.1,8.8,15.3,0.519,0.389,0.78,2.3,1.0,3.4,0.5,0.3,-0.2,0.8
-Chimezie Metu,SAC,PF,25,Já negociou,2018,2,49,1910860,HoopsHype,False,True,66,10.4,4.9,17.6,0.589,0.237,0.74,0.6,0.5,3.0,0.3,0.3,-0.1,0.3
-Davon Reed,DEN/LAL,SG,27,Já negociou,2017,2,32,1902133,HoopsHype,False,True,43,8.0,2.1,14.5,0.333,0.37,0.667,0.5,0.5,1.4,0.3,0.1,-5.3,-0.3
-KZ Okpala,SAC,PF,23,Início de carreira,2019,2,32,1902133,HoopsHype,False,True,35,7.1,1.3,8.4,0.421,0.333,0.875,0.4,0.2,1.0,0.2,0.2,-3.2,-0.1
-Xavier Tillman Sr.,MEM,C,24,Início de carreira,2020,2,35,1901625,ESPN,False,True,61,19.3,7.0,13.7,0.614,0.267,0.551,1.6,0.7,5.0,1.0,0.5,1.9,1.2
-Théo Maledon,CHO,PG,21,Início de carreira,2020,2,34,1900000,ESPN,False,True,44,19.4,6.7,17.0,0.402,0.295,0.851,3.5,1.3,2.8,0.8,0.3,-2.5,-0.1
-Keita Bates-Diop,SAS,PF,27,Já negociou,2018,2,48,1878720,HoopsHype,False,True,67,21.7,9.7,16.7,0.508,0.394,0.793,1.5,0.8,3.7,0.7,0.3,-0.6,0.5
-Moritz Wagner,ORL,C,25,Já negociou,2018,1,25,1878720,HoopsHype,False,True,57,19.5,10.5,21.1,0.5,0.313,0.841,1.5,1.2,4.5,0.6,0.2,0.6,0.7
-Thanasis Antetokounmpo,MIL,PF,30,Já negociou,,,,1878720,HoopsHype,False,True,37,5.6,1.4,13.8,0.435,0.0,0.5,0.4,0.3,1.2,0.1,0.1,-7.6,-0.3
-Wenyen Gabriel,LAL,C,25,Já negociou,2018,0,0,1878720,HoopsHype,False,True,68,15.1,5.5,14.1,0.596,0.278,0.619,0.5,0.7,4.2,0.4,0.5,-2.2,-0.1
-Oshae Brissett,IND,PF,24,Início de carreira,2019,0,0,1846738,HoopsHype,False,True,65,16.7,6.1,16.1,0.386,0.31,0.717,0.7,0.5,3.4,0.5,0.2,-3.2,-0.3
-Anthony Gill,WAS,PF,30,Já negociou,2016,0,0,1836090,HoopsHype,False,True,59,10.6,3.3,12.3,0.538,0.138,0.731,0.6,0.3,1.7,0.1,0.2,-3.3,-0.2
-Dennis Schröder,LAL,PG,29,Já negociou,,,,1836090,ESPN,False,True,66,30.1,12.6,18.6,0.415,0.329,0.857,4.5,1.7,2.5,0.8,0.2,-2.9,-0.4
-Dennis Smith Jr.,CHO,PG,25,Já negociou,2017,1,9,1836090,ESPN,False,True,54,25.7,8.8,17.6,0.412,0.216,0.736,4.8,1.5,3.1,1.4,0.5,-2.2,-0.1
-Isaiah Joe,OKC,SG,23,Início de carreira,2020,2,49,1836090,HoopsHype,False,True,73,19.1,9.5,17.7,0.441,0.409,0.82,1.2,0.5,2.4,0.7,0.1,0.9,1.0
-Juancho Hernangómez,TOR,PF,27,Já negociou,2016,1,15,1836090,ESPN,False,True,42,14.6,2.9,9.4,0.421,0.254,0.563,0.6,0.4,2.9,0.4,0.1,-3.3,-0.2
-Justin Jackson,BOS,SF,27,Já negociou,2017,1,15,1836090,HoopsHype,False,True,23,4.7,0.9,12.2,0.259,0.25,0.5,0.4,0.1,0.7,0.2,0.2,-2.6,0.0
-Nathan Knight,MIN,C,25,Início de carreira,2020,0,0,1836090,HoopsHype,False,True,38,7.7,3.7,18.7,0.568,0.364,0.684,0.3,0.6,1.5,0.3,0.2,-3.2,-0.1
-Ryan Arcidiacono,NYK/POR,PG,28,Já negociou,2016,0,0,1836090,HoopsHype,False,True,20,8.6,1.3,11.1,0.243,0.348,,1.2,0.4,0.8,0.3,0.0,-8.8,-0.3
-Svi Mykhailiuk,NYK/CHO,SF,25,Já negociou,2018,2,47,1836090,ESPN,False,True,32,14.6,6.9,19.3,0.445,0.424,0.667,1.7,0.8,1.7,0.5,0.1,-0.1,0.2
-T.J. Warren,BRK/PHO,PF,29,Já negociou,,,,1836090,ESPN,False,True,42,16.4,7.5,19.5,0.489,0.328,0.8,1.0,0.5,2.9,0.5,0.3,-2.0,0.0
-Troy Brown Jr.,LAL,SF,23,Já negociou,2018,1,15,1836090,ESPN,False,True,76,24.5,7.1,12.1,0.43,0.381,0.872,1.3,0.6,4.1,0.8,0.2,-1.0,0.5
-Gabe Vincent,MIA,PG,26,Já negociou,2018,0,0,1815677,HoopsHype,False,True,68,25.9,9.4,17.5,0.402,0.334,0.872,2.5,1.4,2.1,0.9,0.1,-3.4,-0.6
-Javonte Green,CHI,SF,29,Já negociou,,,,1815677,HoopsHype,False,True,32,15.0,5.2,13.6,0.565,0.371,0.667,0.7,0.6,2.8,0.8,0.7,1.4,0.4
-Max Strus,MIA,SF,26,Início de carreira,2019,0,0,1815677,HoopsHype,False,True,80,28.4,11.5,17.6,0.41,0.35,0.876,2.1,0.9,3.2,0.5,0.2,-1.7,0.2
-Herbert Jones,NOP,PF,24,Início de carreira,2021,2,35,1785000,ESPN,False,True,66,29.6,9.8,14.5,0.469,0.335,0.764,2.5,1.3,4.1,1.6,0.6,-0.3,0.8
-Kenyon Martin Jr.,HOU,SF,22,Início de carreira,2020,2,52,1782621,ESPN,False,True,82,28.0,12.7,16.4,0.569,0.315,0.68,1.5,1.1,5.5,0.5,0.4,-0.7,0.7
-Lamar Stevens,CLE,SF,25,Início de carreira,2020,0,0,1782621,HoopsHype,False,True,62,18.1,5.3,13.6,0.448,0.316,0.702,0.5,0.4,3.3,0.4,0.3,-2.8,-0.2
-Naji Marshall,NOP,SF,25,Início de carreira,2020,0,0,1782621,HoopsHype,False,True,77,23.3,9.1,17.8,0.433,0.303,0.789,2.5,1.3,3.6,0.7,0.2,-1.9,0.1
-Nick Richards,CHO,C,25,Início de carreira,2020,2,42,1782621,HoopsHype,False,True,65,18.7,8.2,15.6,0.629,1.0,0.749,0.6,0.9,6.4,0.2,1.1,-1.3,0.2
-Paul Reed,PHI,C,23,Início de carreira,2020,2,58,1782621,HoopsHype,False,True,69,10.9,4.2,16.4,0.593,0.167,0.745,0.4,0.7,3.8,0.7,0.7,-0.1,0.4
-Tre Jones,SAS,PG,23,Início de carreira,2020,2,41,1782621,HoopsHype,False,True,68,29.2,12.9,19.3,0.459,0.285,0.86,6.6,1.6,3.6,1.3,0.1,-1.0,0.5
-Vernon Carey Jr.,WAS,C,21,Início de carreira,2020,2,32,1782621,ESPN,False,True,11,2.5,0.5,16.9,0.25,,1.0,0.3,0.2,1.0,0.2,0.2,-5.0,0.0
-Haywood Highsmith,MIA,PF,26,Já negociou,2018,0,0,1752638,HoopsHype,False,True,54,17.9,4.4,12.5,0.431,0.339,0.464,0.8,0.8,3.5,0.7,0.3,-3.1,-0.3
-Omer Yurtseven,MIA,C,24,Início de carreira,2020,0,0,1752638,HoopsHype,False,True,9,9.2,4.4,18.0,0.593,0.429,0.833,0.2,0.4,2.6,0.2,0.2,-3.9,0.0
-Leandro Bolmaro,UTA,SF,22,Escala de novato,2020,1,23,1709300,HoopsHype,False,True,14,4.9,0.4,16.6,0.15,0.0,,0.5,0.5,0.5,0.2,0.1,-14.7,-0.2
-Terry Taylor,CHI/IND,PF,23,Início de carreira,2021,0,0,1703902,HoopsHype,False,True,31,8.5,2.9,14.2,0.52,0.263,0.545,0.3,0.3,1.5,0.1,0.2,-4.1,-0.1
-Jared Butler,OKC,PG,22,Início de carreira,2021,2,40,1674655,HoopsHype,False,True,6,12.8,6.2,20.1,0.469,0.5,,1.3,0.8,0.7,0.8,0.0,-2.6,0.0
-Jericho Sims,NYK,C,24,Início de carreira,2021,2,58,1639842,HoopsHype,False,True,52,15.6,3.4,7.4,0.776,0.0,0.75,0.5,0.5,4.7,0.3,0.5,-0.5,0.3
-Kessler Edwards,BRK/SAC,SF,22,Início de carreira,2021,2,44,1637966,HoopsHype,False,True,36,10.7,2.8,12.7,0.387,0.309,0.733,0.6,0.4,1.7,0.4,0.2,-3.9,-0.2
-Sam Hauser,BOS,SF,25,Início de carreira,2021,0,0,1637966,HoopsHype,False,True,80,16.1,6.4,14.7,0.455,0.418,0.706,0.9,0.4,2.6,0.4,0.3,1.0,1.0
-Isaiah Todd,WAS,PF,21,Início de carreira,2021,2,31,1575000,HoopsHype,False,True,6,10.2,1.5,15.6,0.158,0.1,1.0,0.7,0.3,2.0,0.2,0.0,-14.2,-0.2
-Aaron Wiggins,OKC,SG,24,Início de carreira,2021,2,55,1563518,HoopsHype,False,True,70,18.5,6.8,14.5,0.512,0.393,0.831,1.1,0.8,3.0,0.6,0.2,-2.1,0.0
-Austin Reaves,LAL,SG,24,Início de carreira,2021,0,0,1563518,HoopsHype,False,True,64,28.8,13.0,16.2,0.529,0.398,0.864,3.4,1.5,3.0,0.5,0.3,0.7,1.2
-Ayo Dosunmu,CHI,SG,23,Início de carreira,2021,2,38,1563518,HoopsHype,False,True,80,26.2,8.6,14.9,0.493,0.312,0.805,2.6,1.2,2.8,0.8,0.3,-2.5,-0.2
-Brandon Boston Jr.,LAC,SF,21,Início de carreira,2021,2,51,1563518,ESPN,False,True,22,11.3,6.5,26.5,0.418,0.414,0.763,0.9,0.5,1.4,0.4,0.0,-2.2,0.0
-Daishen Nix,HOU,PG,20,Início de carreira,2021,0,0,1563518,HoopsHype,False,True,57,16.0,4.0,15.4,0.342,0.286,0.667,2.3,1.5,1.7,0.5,0.1,-6.5,-1.0
-Dalano Banton,TOR,PG,23,Início de carreira,2021,2,46,1563518,HoopsHype,False,True,31,9.0,4.6,24.2,0.423,0.294,0.708,1.2,0.6,1.5,0.4,0.4,-0.5,0.1
-Duane Washington Jr.,PHO,SG,22,Início de carreira,2021,0,0,1563518,ESPN,False,True,31,12.7,7.9,32.5,0.367,0.36,0.667,2.0,1.1,1.2,0.2,0.1,-4.6,-0.3
-Greg Brown III,POR,PF,21,Início de carreira,2021,2,43,1563518,ESPN,False,True,16,5.8,1.8,18.4,0.393,0.143,0.417,0.2,0.4,1.2,0.3,0.3,-8.5,-0.2
-Isaiah Livers,DET,PF,24,Início de carreira,2021,2,42,1563518,HoopsHype,False,True,52,23.1,6.7,11.9,0.417,0.365,0.821,0.8,0.6,2.8,0.5,0.5,-2.4,-0.1
-JT Thor,CHO,PF,20,Início de carreira,2021,2,37,1563518,HoopsHype,False,True,69,14.0,3.8,13.1,0.399,0.317,0.702,0.5,0.6,2.2,0.3,0.3,-4.7,-0.7
-Jason Preston,LAC,PG,23,Início de carreira,2021,2,33,1563518,HoopsHype,False,True,14,8.9,2.9,18.3,0.439,0.278,0.0,1.9,0.7,1.6,0.1,0.0,-2.6,0.0
-Jock Landale,PHO,C,27,Já negociou,2018,0,0,1563518,HoopsHype,False,True,69,14.2,6.6,19.3,0.528,0.25,0.752,1.0,0.9,4.1,0.2,0.4,-1.1,0.2
-Jose Alvarado,NOP,PG,24,Início de carreira,2021,0,0,1563518,HoopsHype,False,True,61,21.5,9.0,19.8,0.411,0.336,0.813,3.0,1.3,2.3,1.1,0.2,-1.2,0.3
-Marko Simonovic,CHI,C,23,Início de carreira,2020,2,44,1563518,HoopsHype,False,True,7,2.9,0.9,17.4,0.286,0.25,0.5,0.0,0.0,0.3,0.0,0.0,-14.4,-0.1
-Miles McBride,NYK,PG,22,Início de carreira,2021,2,36,1563518,HoopsHype,False,True,64,11.9,3.5,14.6,0.358,0.299,0.667,1.1,0.4,0.8,0.6,0.1,-2.3,-0.1
-Trendon Watford,POR,PF,22,Início de carreira,2021,0,0,1563518,HoopsHype,False,True,62,19.1,7.4,16.1,0.56,0.391,0.72,2.1,1.1,3.8,0.5,0.2,-1.8,0.1
-Vit Krejci,ATL,PG,22,Início de carreira,2020,2,37,1563518,HoopsHype,False,True,29,5.7,1.2,10.9,0.405,0.238,0.5,0.6,0.2,0.9,0.2,0.0,-3.6,-0.1
-Christian Koloko,TOR,C,22,Início de carreira,2022,2,33,1500000,HoopsHype,False,True,58,13.8,3.1,10.4,0.48,0.083,0.627,0.5,0.3,2.9,0.4,1.0,-3.5,-0.3
-Bryce McGowens,CHO,SG,20,Início de carreira,2022,2,40,1461055,HoopsHype,False,True,46,17.1,5.3,15.0,0.396,0.325,0.75,1.2,0.9,2.0,0.3,0.1,-6.0,-0.8
-Jordan Goodwin,WAS,PG,24,Início de carreira,2021,0,0,1280206,HoopsHype,False,True,62,17.8,6.6,17.3,0.448,0.322,0.768,2.7,0.9,3.3,0.9,0.4,0.7,0.8
-Kennedy Chandler,MEM,PG,20,Início de carreira,2022,2,38,1200000,HoopsHype,False,True,36,7.8,2.2,15.8,0.422,0.133,0.462,1.6,0.5,1.1,0.3,0.1,-2.7,0.0
-Noah Vonleh,BOS,C,27,Já negociou,,,,1160955,HoopsHype,False,True,23,7.4,1.1,9.2,0.458,0.25,1.0,0.3,0.5,2.1,0.1,0.3,-6.3,-0.2
-Sandro Mamukelashvili,SAS/MIL,C,23,Início de carreira,2021,2,54,1116112,HoopsHype,False,True,43,15.3,6.1,18.2,0.422,0.303,0.684,1.4,0.8,4.3,0.3,0.3,-2.4,-0.1
-Sam Merrill,CLE,SG,26,Início de carreira,2020,2,60,1105522,HoopsHype,False,True,5,11.8,5.0,17.3,0.409,0.278,1.0,1.0,0.0,1.8,0.8,0.0,1.2,0.0
-Jabari Walker,POR,SF,20,Início de carreira,2022,2,57,1017781,HoopsHype,False,True,56,11.1,3.9,17.3,0.419,0.286,0.756,0.6,0.5,2.3,0.2,0.2,-6.1,-0.6
-Jaden Hardy,DAL,SG,20,Início de carreira,2022,2,37,1017781,HoopsHype,False,True,48,14.8,8.8,26.4,0.438,0.404,0.823,1.4,1.0,1.9,0.4,0.1,-2.3,0.0
-Josh Minott,MIN,SF,20,Início de carreira,2022,2,45,1017781,HoopsHype,False,True,15,6.4,3.1,18.9,0.5,0.333,1.0,0.3,0.2,1.7,0.3,0.4,-1.6,0.0
-Max Christie,LAL,SG,19,Início de carreira,2022,2,35,1017781,HoopsHype,False,True,41,12.5,3.1,10.4,0.415,0.419,0.875,0.5,0.3,1.8,0.2,0.2,-3.1,-0.1
-Ryan Rollins,GSW,PG,20,Início de carreira,2022,2,44,1017781,HoopsHype,False,True,12,5.2,1.9,26.1,0.35,0.333,1.0,0.5,1.3,1.0,0.1,0.1,-15.0,-0.2
-Tyrese Martin,ATL,SG,23,Início de carreira,2022,2,51,1017781,HoopsHype,False,True,16,4.1,1.3,16.5,0.391,0.143,1.0,0.1,0.1,0.8,0.1,0.0,-7.4,-0.1
-Eugene Omoruyi,DET/OKC,SF,25,Início de carreira,2021,0,0,1013119,HoopsHype,False,False,40,16.1,7.0,19.3,0.443,0.281,0.68,0.7,0.9,2.8,0.7,0.1,-4.4,-0.4
-Kris Dunn,UTA,PG,28,Já negociou,2016,1,5,1000001,HoopsHype,False,False,22,25.8,13.2,20.2,0.537,0.472,0.774,5.6,1.6,4.5,1.1,0.5,2.4,0.6
-Kenneth Lofton Jr.,MEM,PF,20,Início de carreira,2022,0,0,1000000,ESPN,False,False,24,7.3,5.0,27.6,0.527,0.353,0.593,0.8,0.5,2.1,0.2,0.1,-0.4,0.1
-Admiral Schofield,ORL,PF,25,Início de carreira,2019,2,42,877940,HoopsHype,False,False,37,12.2,4.2,14.1,0.451,0.324,0.913,0.8,0.4,1.7,0.2,0.1,-2.9,-0.1
-Justin Champagnie,BOS/TOR,SF,21,Início de carreira,2021,0,0,853241,HoopsHype,False,False,5,6.8,2.2,19.2,0.333,0.2,,0.8,0.0,1.6,0.2,0.0,-7.9,-0.1
-Trevelin Queen,IND,SG,25,Início de carreira,2020,0,0,838891,HoopsHype,False,False,7,10.0,3.0,22.9,0.241,0.133,1.0,0.9,1.0,2.4,0.3,0.7,-7.2,-0.1
-Moses Brown,BRK/LAC,C,23,Início de carreira,2019,0,0,824041,HoopsHype,False,False,36,8.2,4.3,21.2,0.635,,0.458,0.1,0.4,3.9,0.1,0.4,-0.6,0.1
-Matt Ryan,LAL/MIN,SF,25,Início de carreira,2020,0,0,806097,HoopsHype,False,False,34,9.1,3.6,16.5,0.37,0.381,0.833,0.5,0.2,0.8,0.1,0.0,-3.4,-0.1
-PJ Dozier,SAC,SF,26,Já negociou,2017,0,0,784654,HoopsHype,False,False,16,4.9,1.4,20.6,0.303,0.125,,0.6,0.3,0.9,0.4,0.1,-7.8,-0.1
-Cody Zeller,MIA,C,30,Já negociou,,,,743922,HoopsHype,False,False,15,14.5,6.5,18.1,0.627,0.0,0.686,0.7,0.9,4.3,0.2,0.3,-2.8,0.0
-Meyers Leonard,MIL,C,30,Já negociou,,,,713558,HoopsHype,False,False,9,12.7,4.8,14.4,0.483,0.389,0.889,0.1,0.7,3.8,0.2,0.0,-5.0,-0.1
-Anthony Lamb,GSW,SF,25,Início de carreira,2020,0,0,694878,HoopsHype,False,False,62,19.3,6.7,13.8,0.471,0.367,0.767,1.5,0.9,3.5,0.5,0.3,-1.1,0.3
-Michael Carter-Williams,ORL,PG,31,Já negociou,,,,652829,HoopsHype,False,False,4,11.0,4.3,20.6,0.429,0.333,0.571,1.8,1.0,1.3,0.3,0.3,-6.3,0.0
-Carlik Jones,CHI,PG,25,Início de carreira,2021,0,0,612162,HoopsHype,False,False,7,8.0,2.9,16.2,0.4,0.5,0.625,0.9,0.3,0.7,0.3,0.0,-2.5,0.0
-Boban Marjanović,HOU,C,34,Já negociou,,,,601478,ESPN,False,False,31,5.5,3.3,20.8,0.683,0.0,0.741,0.3,0.5,1.9,0.2,0.1,1.6,0.2
-Trevor Keels,NYK,SG,19,Início de carreira,2022,2,42,520589,HoopsHype,False,False,3,2.7,1.0,21.4,0.25,0.25,,0.0,0.0,0.7,0.0,0.0,-13.0,0.0
-Dereon Seabron,NOP,SG,22,Início de carreira,2022,0,0,511816,HoopsHype,False,False,5,2.4,0.8,17.9,0.4,,,0.0,0.0,0.2,0.0,0.0,-11.3,0.0
-Buddy Boeheim,DET,SF,23,Início de carreira,2022,0,0,508891,HoopsHype,False,False,10,9.0,1.6,13.2,0.185,0.16,1.0,0.4,0.0,0.6,0.2,0.0,-9.5,-0.2
-Cole Swider,LAL,SF,23,Início de carreira,2022,0,0,508891,HoopsHype,False,False,7,5.9,1.3,9.3,0.333,0.375,,0.6,0.0,1.0,0.0,0.0,-3.4,0.0
-Darius Days,HOU,SF,23,Início de carreira,2022,0,0,508891,HoopsHype,False,False,4,6.3,3.8,21.4,0.417,0.3,1.0,0.3,0.0,1.5,0.0,0.3,3.5,0.0
-Dominick Barlow,SAS,PF,19,Início de carreira,2022,0,0,508891,HoopsHype,False,False,28,14.6,3.9,11.3,0.535,0.0,0.72,0.9,0.5,3.6,0.4,0.7,-4.6,-0.3
-Isaiah Mobley,CLE,PF,23,Início de carreira,2022,2,49,508891,HoopsHype,False,False,12,7.0,2.6,16.4,0.429,0.375,1.0,0.3,0.1,1.7,0.3,0.3,-1.4,0.0
-JD Davison,BOS,SG,20,Início de carreira,2022,2,53,508891,HoopsHype,False,False,12,5.5,1.6,15.8,0.421,0.286,0.5,0.9,0.3,0.8,0.2,0.2,-4.2,0.0
-Jack White,DEN,SF,25,Início de carreira,2020,0,0,508891,HoopsHype,False,False,17,3.9,1.2,14.7,0.421,0.333,0.667,0.2,0.1,1.0,0.2,0.1,-1.9,0.0
-Jamal Cain,MIA,PF,23,Início de carreira,2022,0,0,508891,HoopsHype,False,False,18,13.3,5.4,15.1,0.561,0.35,0.773,0.7,0.3,2.9,0.6,0.1,0.8,0.2
-Jeff Dowtin,TOR,PG,25,Início de carreira,2020,0,0,508891,HoopsHype,False,False,25,10.4,2.4,10.9,0.439,0.313,0.667,1.2,0.2,0.9,0.4,0.1,-1.9,0.0
-Johnny Juzang,UTA,SG,21,Início de carreira,2022,0,0,508891,HoopsHype,False,False,18,12.9,4.8,19.6,0.337,0.238,0.5,0.4,0.2,2.2,0.2,0.2,-6.5,-0.3
-Julian Champagnie,SAS/PHI,SF,21,Início de carreira,2022,0,0,508891,HoopsHype,False,False,17,18.8,9.7,19.2,0.454,0.402,0.824,0.6,0.6,3.5,0.4,0.3,-3.3,-0.1
-Kendall Brown,IND,SG,19,Início de carreira,2022,2,48,508891,HoopsHype,False,False,6,6.7,1.5,10.4,0.571,0.0,0.5,0.5,0.3,1.0,0.7,0.0,-2.9,0.0
-Keon Ellis,SAC,SG,23,Início de carreira,2022,0,0,508891,HoopsHype,False,False,16,4.4,1.5,12.1,0.438,0.5,0.571,0.4,0.1,0.5,0.3,0.1,1.3,0.1
-Kevon Harris,ORL,SG,25,Início de carreira,2020,0,0,508891,HoopsHype,False,False,34,13.4,4.1,13.7,0.439,0.372,0.756,0.5,0.6,2.1,0.5,0.1,-3.6,-0.2
-Luka Garza,MIN,C,24,Início de carreira,2021,2,52,508891,HoopsHype,False,False,28,8.7,6.5,26.9,0.543,0.359,0.788,0.6,0.5,2.3,0.1,0.1,-0.4,0.1
-Malcolm Hill,CHI,SF,27,Já negociou,2017,0,0,508891,HoopsHype,False,False,5,1.8,1.0,19.7,0.5,0.333,,0.0,0.0,0.6,0.0,0.0,2.4,0.0
-Mamadi Diakite,CLE,C,26,Início de carreira,2020,0,0,508891,HoopsHype,False,False,22,8.0,2.6,16.0,0.48,0.333,1.0,0.4,0.5,1.4,0.2,0.4,-3.4,-0.1
-Mfiondu Kabengele,BOS,PF,25,Escala de novato,2019,1,27,508891,HoopsHype,False,False,4,9.0,1.5,10.8,0.286,0.0,1.0,0.0,0.3,2.5,0.5,0.0,-8.9,-0.1
-Micah Potter,UTA,PF,24,Início de carreira,2021,0,0,508891,HoopsHype,False,False,7,7.4,3.4,13.7,0.667,0.571,,0.6,0.3,2.3,0.1,0.0,3.5,0.1
-Neemias Queta,SAC,C,23,Início de carreira,2021,2,39,508891,HoopsHype,False,False,5,5.8,2.4,16.1,0.667,,0.0,0.2,0.2,2.2,0.0,0.4,-3.4,0.0
-Trent Forrest,ATL,SG,24,Início de carreira,2020,0,0,508891,HoopsHype,False,False,23,12.0,2.3,11.6,0.417,0.0,0.667,1.7,0.7,1.6,0.3,0.1,-5.1,-0.2
-Trevor Hudgins,HOU,PG,23,Início de carreira,2022,0,0,508891,HoopsHype,False,False,5,5.6,1.8,16.8,0.222,0.25,1.0,0.6,0.2,0.0,0.0,0.0,-8.4,0.0
-John Butler,POR,C,20,Início de carreira,2022,0,0,503041,HoopsHype,False,False,19,11.6,2.4,11.0,0.321,0.229,0.75,0.6,0.1,0.9,0.4,0.5,-6.2,-0.2
-Chima Moneke,SAC,SF,27,Já negociou,2018,0,0,500000,HoopsHype,False,False,2,4.0,1.0,26.2,0.5,,0.0,0.5,1.0,1.0,0.0,0.0,-20.7,0.0
-R.J. Hampton,DET/ORL,SG,21,Escala de novato,2020,1,24,485403,ESPN,False,False,47,16.0,6.4,17.8,0.43,0.353,0.75,1.1,0.9,1.9,0.6,0.2,-2.9,-0.2
-Ish Wainright,PHO,SF,28,Já negociou,2017,0,0,474851,ESPN,False,False,60,15.3,4.2,12.2,0.37,0.329,0.839,0.9,0.4,2.3,0.6,0.4,-1.2,0.2
-Facundo Campazzo,DAL,PG,31,Já negociou,,,,464299,HoopsHype,False,False,8,6.5,1.3,14.7,0.231,0.273,0.5,1.1,0.4,0.3,0.8,0.0,-1.2,0.0
-Goran Dragić,MIL/CHI,PG,36,Já negociou,,,,390433,ESPN,False,False,58,15.0,6.3,21.1,0.421,0.359,0.689,2.6,1.1,1.4,0.2,0.1,-3.9,-0.4
-Orlando Robinson,MIA,C,22,Início de carreira,2022,0,0,386055,HoopsHype,False,False,31,13.7,3.7,12.4,0.528,0.0,0.71,0.8,0.5,4.1,0.4,0.4,-2.1,0.0
-Dru Smith,BRK/MIA,SG,25,Início de carreira,2021,0,0,374357,HoopsHype,False,False,15,10.5,2.9,13.8,0.4,0.263,1.0,1.5,0.2,1.6,0.7,0.3,-0.9,0.0
-Jared Rhoden,DET,SG,23,Início de carreira,2022,0,0,307089,HoopsHype,False,False,14,14.1,3.2,10.7,0.386,0.25,1.0,0.3,0.2,2.6,0.3,0.1,-6.1,-0.2
-Louis King,PHI,PF,23,Início de carreira,2019,0,0,307089,HoopsHype,False,False,1,29.0,20.0,23.8,0.615,0.5,0.0,2.0,2.0,4.0,1.0,0.0,2.3,0.0
-Jarrett Culver,ATL,SF,23,Escala de novato,2019,1,6,260295,HoopsHype,False,False,10,13.7,4.4,17.1,0.395,0.083,0.692,0.6,0.7,3.8,0.6,0.2,-4.2,-0.1
-Olivier Sarr,OKC,C,23,Início de carreira,2021,0,0,257371,HoopsHype,False,False,9,12.7,4.0,13.6,0.5,0.125,0.714,0.4,0.4,3.4,0.1,0.6,-4.9,-0.1
-Alondes Williams,BRK,SG,23,Início de carreira,2022,0,0,254446,HoopsHype,False,False,1,5.0,0.0,17.7,,,,0.0,2.0,1.0,0.0,0.0,-26.5,0.0
-Donovan Williams,ATL,SG,21,Início de carreira,2022,0,0,239822,HoopsHype,False,False,2,2.0,2.0,52.5,0.4,0.0,,0.0,0.0,1.0,0.0,0.0,-15.2,0.0
-Quenton Jackson,WAS,PG,24,Início de carreira,2022,0,0,219630,HoopsHype,False,False,9,15.0,6.2,17.9,0.452,0.083,0.773,1.7,0.4,0.9,0.4,0.1,-5.1,-0.1
-Chris Silva,DAL,PF,26,Início de carreira,2019,0,0,211045,HoopsHype,False,False,1,3.0,2.0,30.1,1.0,,,0.0,1.0,0.0,0.0,0.0,-22.6,0.0
-Braxton Key,DET,SF,25,Início de carreira,2020,0,0,201802,HoopsHype,False,False,3,3.0,1.3,8.9,1.0,,1.0,0.0,0.0,0.3,0.0,0.0,2.9,0.0
-Tyler Dorsey,DAL,SF,26,Já negociou,2017,2,41,201802,HoopsHype,False,False,3,2.7,3.0,28.3,0.8,0.5,,0.0,0.0,0.7,0.0,0.0,17.8,0.0
-Jordan Hall,SAS,SF,21,Início de carreira,2022,0,0,193027,HoopsHype,False,False,9,9.2,3.1,19.4,0.321,0.2,0.778,1.2,0.8,1.3,0.1,0.0,-7.6,-0.1
-Alize Johnson,SAS,PF,26,Já negociou,2018,2,50,192293,HoopsHype,False,False,4,7.5,1.8,15.0,0.5,0.0,0.5,0.3,1.0,2.5,0.3,0.0,-9.1,-0.1
-Devon Dotson,WAS,PG,23,Início de carreira,2020,0,0,169630,HoopsHype,False,False,6,8.8,0.5,10.7,0.1,0.25,,1.3,0.5,1.7,0.8,0.0,-5.3,0.0
-Mac McClung,PHI,SG,24,Início de carreira,2021,0,0,160856,HoopsHype,False,False,2,20.5,12.5,27.5,0.45,0.364,0.6,4.5,1.5,5.0,0.0,0.0,0.5,0.0
-Xavier Cooks,WAS,PF,27,Já negociou,2018,0,0,140384,HoopsHype,False,False,10,12.6,3.8,13.9,0.607,0.0,0.4,0.6,0.8,3.8,0.6,0.4,-3.6,-0.1
-Shaquille Harrison,POR,SG,29,Já negociou,2016,0,0,134862,HoopsHype,False,False,5,24.0,8.8,17.6,0.417,0.3,0.733,6.0,1.2,4.4,2.2,0.4,0.1,0.1
-Lester Quinones,GSW,SG,22,Início de carreira,2022,0,0,129405,HoopsHype,False,False,4,4.5,2.5,29.4,0.4,0.5,0.667,0.5,1.3,0.8,0.3,0.0,-10.2,0.0
-Jamaree Bouyea,MIA/WAS,PG,23,Início de carreira,2022,0,0,116986,HoopsHype,False,False,5,14.2,3.0,11.8,0.429,0.333,0.5,0.8,0.8,1.2,0.8,0.4,-4.2,0.0
-Jay Huff,WAS,C,24,Início de carreira,2021,0,0,116986,HoopsHype,False,False,7,13.6,7.3,16.9,0.6,0.5,0.938,1.4,0.7,3.0,0.4,0.6,4.0,0.1
-Xavier Moon,LAC,SG,28,Já negociou,2017,0,0,116986,HoopsHype,False,False,4,5.0,1.8,21.8,0.333,0.333,,1.3,0.3,0.8,0.0,0.0,-5.1,0.0
-Skylar Mays,POR,PG,25,Início de carreira,2020,2,50,116574,HoopsHype,False,False,6,31.5,15.3,19.3,0.5,0.462,0.923,8.3,1.7,3.2,1.0,0.2,0.0,0.1
-Frank Jackson,UTA,PG,24,Já negociou,2017,2,31,113114,HoopsHype,False,False,1,5.0,0.0,25.1,0.0,0.0,,1.0,0.0,2.0,0.0,0.0,-22.2,0.0
-Deonte Burton,SAC,PF,29,Já negociou,2017,0,0,105522,HoopsHype,False,False,2,3.0,0.0,14.3,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,-24.2,0.0
-Jarrell Brantley,UTA,PF,26,Início de carreira,2019,2,50,105522,HoopsHype,False,False,4,9.8,5.5,18.1,0.571,0.444,1.0,0.8,0.5,1.5,0.0,0.5,3.5,0.1
-Xavier Sneed,CHO,SF,25,Início de carreira,2020,0,0,102910,HoopsHype,False,False,4,12.0,4.3,12.9,0.5,0.5,1.0,1.3,0.8,1.3,0.0,0.3,-3.6,0.0
-Lindell Wigginton,MIL,PG,24,Início de carreira,2019,0,0,99438,HoopsHype,False,False,7,12.4,7.1,25.6,0.486,0.333,0.889,2.0,1.7,1.0,0.0,0.3,-6.7,-0.1
-Jordan Schakel,WAS,SF,24,Início de carreira,2021,0,0,96514,HoopsHype,False,False,2,3.0,1.5,14.5,0.5,1.0,,0.5,0.0,0.0,0.5,0.0,17.0,0.0
-Stanley Umude,DET,SG,23,Início de carreira,2022,0,0,58493,HoopsHype,False,False,1,2.0,2.0,40.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1.0,48.6,0.0
-Jeenathan Williams,POR,SG,23,Início de carreira,2022,0,0,52644,HoopsHype,False,False,5,25.4,10.6,15.2,0.615,0.375,0.667,2.0,0.8,3.0,0.6,0.4,-3.0,0.0
-Jay Scrubb,ORL,SG,22,Início de carreira,2020,2,55,49719,HoopsHype,False,False,2,15.0,6.5,15.6,0.714,1.0,0.5,0.5,1.5,3.0,1.0,0.0,-1.9,0.0
-Justin Minaya,POR,SF,23,Início de carreira,2022,0,0,35096,HoopsHype,False,False,4,22.3,4.3,13.4,0.304,0.25,0.0,1.0,1.0,3.8,0.5,1.3,-9.0,-0.2
-Kobi Simmons,CHO,SG,25,Já negociou,2017,0,0,32795,HoopsHype,False,False,5,5.6,1.0,11.8,0.167,0.2,1.0,1.0,0.2,0.8,0.0,0.4,-0.9,0.0
-Gabe York,IND,SG,29,Já negociou,2016,0,0,32171,HoopsHype,False,False,3,18.7,8.0,16.4,0.381,0.333,1.0,1.7,0.0,2.0,0.7,0.0,-3.5,0.0
-David Duke Jr.,BRK,SG,23,Início de carreira,2021,0,0,28241,ESPN,False,False,23,9.9,3.7,20.1,0.462,0.083,0.706,0.9,0.8,1.3,0.4,0.0,-7.3,-0.3
-Jacob Gilyard,MEM,PG,24,Início de carreira,2022,0,0,5849,HoopsHype,False,False,1,41.0,3.0,5.1,0.333,0.333,,7.0,2.0,4.0,3.0,0.0,-6.1,0.0
-RaiQuan Gray,BRK,PF,23,Início de carreira,2021,2,59,5849,HoopsHype,False,False,1,35.0,16.0,21.4,0.5,0.4,1.0,7.0,4.0,9.0,0.0,1.0,-2.0,0.0
-A.J. Green,MIL,SG,23,Início de carreira,2022,0,0,,,False,False,35,9.9,4.4,16.6,0.424,0.419,1.0,0.6,0.3,1.3,0.2,0.0,-0.9,0.1
-A.J. Lawson,DAL/MIN,SG,22,Início de carreira,2021,0,0,,,False,False,15,7.2,3.7,21.1,0.5,0.4,0.25,0.1,0.2,1.4,0.1,0.0,-4.4,-0.1
-Chance Comanche,POR,C,26,Já negociou,2017,0,0,,,False,False,1,21.0,7.0,14.0,0.6,,0.25,0.0,0.0,3.0,0.0,1.0,-7.5,0.0
-Luka Šamanić,UTA,PF,23,Escala de novato,2019,1,19,,,False,False,7,23.0,9.9,18.9,0.456,0.258,0.692,2.1,1.4,4.3,0.9,0.3,-2.1,0.0
-McKinley Wright IV,DAL,PG,24,Início de carreira,2021,0,0,,,False,False,27,12.4,4.2,16.9,0.469,0.321,0.684,2.1,0.7,1.7,0.3,0.2,-2.7,-0.1
-Michael Foster Jr.,PHI,PF,20,Início de carreira,2022,0,0,,,False,False,1,1.0,0.0,0.0,,,,0.0,0.0,0.0,0.0,0.0,-9.2,0.0
-Moussa Diabaté,LAC,C,21,Início de carreira,2022,2,43,,,False,False,22,8.9,2.7,14.1,0.511,0.5,0.625,0.2,0.4,2.3,0.3,0.4,-2.8,0.0
-Ron Harper Jr.,TOR,PF,22,Início de carreira,2022,0,0,,,False,False,9,5.3,2.2,14.6,0.5,0.333,1.0,0.4,0.0,0.8,0.0,0.1,1.2,0.0
-Scotty Pippen Jr.,LAL,PG,22,Início de carreira,2022,0,0,,,False,False,6,5.3,2.3,23.7,0.333,0.333,0.556,0.3,0.3,0.7,0.3,0.2,-5.9,0.0
-Vince Williams Jr.,MEM,SG,22,Início de carreira,2022,2,47,,,False,False,15,7.0,2.0,18.1,0.3,0.143,1.0,0.3,0.3,1.0,0.4,0.1,-8.5,-0.2
+jogador,times,posicao,idade,fase,ano_draft,ano_contrato,rodada,escolha,salario,fonte_salario,rescisao,contrato_inteiro,GP,MP,PTS,USG%,FG%,3P%,FT%,AST,TOV,TRB,STL,BLK,BPM,VORP
+Stephen Curry,GSW,PG,34,Já negociou,,,,,48070014,HoopsHype,False,True,56,34.7,29.4,31.0,0.493,0.427,0.915,6.3,3.2,6.1,0.9,0.4,7.5,4.7
+John Wall,LAC,PG,32,Já negociou,,,,,47345760,HoopsHype,True,True,34,22.2,11.4,27.0,0.408,0.303,0.681,5.2,2.4,2.7,0.8,0.4,-1.2,0.1
+Russell Westbrook,LAL/LAC,PG,34,Já negociou,,,,,47080179,HoopsHype,True,True,73,29.1,15.9,27.7,0.436,0.311,0.656,7.5,3.5,5.8,1.0,0.5,0.2,1.2
+LeBron James,LAL,PF,38,Já negociou,,,,,44474988,HoopsHype,False,True,55,35.5,28.9,33.3,0.5,0.321,0.768,6.8,3.2,8.3,0.9,0.6,6.1,4.0
+Kevin Durant,BRK/PHO,PF,34,Já negociou,,,,,44119845,HoopsHype,False,True,47,35.6,29.1,30.7,0.56,0.404,0.919,5.0,3.3,6.7,0.7,1.4,7.1,3.9
+Bradley Beal,WAS,SG,29,Já negociou,,,,,43279250,HoopsHype,False,True,50,33.5,23.2,29.2,0.506,0.365,0.842,5.4,2.9,3.9,0.9,0.7,1.8,1.6
+Damian Lillard,POR,PG,32,Já negociou,,,,,42492492,HoopsHype,False,True,58,36.3,32.2,33.8,0.463,0.371,0.914,7.3,3.3,4.8,0.9,0.3,7.1,4.9
+Giannis Antetokounmpo,MIL,PF,28,Já negociou,,,,,42492492,HoopsHype,False,True,63,32.1,31.1,38.8,0.553,0.275,0.645,5.7,3.9,11.8,0.8,0.8,8.5,5.4
+Kawhi Leonard,LAC,SF,31,Já negociou,,,,,42492492,HoopsHype,False,True,52,33.6,23.8,27.0,0.512,0.416,0.871,3.9,1.7,6.5,1.4,0.5,6.1,3.5
+Paul George,LAC,SF,32,Já negociou,,,,,42492492,HoopsHype,False,True,56,34.6,23.8,29.5,0.457,0.371,0.871,5.1,3.1,6.1,1.5,0.4,2.8,2.3
+Klay Thompson,GSW,SF,32,Já negociou,,,,,40600080,HoopsHype,False,True,69,33.0,21.9,26.4,0.436,0.412,0.879,2.4,1.8,4.1,0.7,0.4,-0.3,1.0
+Kyrie Irving,BRK/DAL,PG,30,Já negociou,,,,,38917057,HoopsHype,False,True,60,37.4,27.1,28.9,0.494,0.379,0.905,5.5,2.1,5.1,1.1,0.8,4.1,3.5
+Rudy Gobert,MIN,C,30,Já negociou,,,,,38172414,HoopsHype,False,True,70,30.7,13.4,16.3,0.659,0.0,0.644,1.2,1.7,11.6,0.8,1.4,0.7,1.4
+Khris Middleton,MIL,SF,31,Já negociou,,,,,37984276,HoopsHype,False,True,33,24.3,15.1,27.4,0.436,0.315,0.902,4.9,2.2,4.2,0.7,0.2,0.8,0.6
+Anthony Davis,LAL,C,29,Já negociou,,,,,37980720,HoopsHype,False,True,56,34.0,25.9,28.4,0.563,0.257,0.784,2.6,2.2,12.5,1.1,2.0,6.3,4.0
+Jimmy Butler,MIA,PF,33,Já negociou,,,,,37653300,HoopsHype,False,True,64,33.4,22.9,25.6,0.539,0.35,0.85,5.3,1.6,5.9,1.8,0.3,8.7,5.8
+Tobias Harris,PHI,SF,30,Já negociou,,,,,37633050,HoopsHype,False,True,74,32.9,14.7,18.2,0.501,0.389,0.876,2.5,1.2,5.7,0.9,0.5,0.7,1.7
+Kemba Walker,DAL,PG,32,Já negociou,,,,,37281261,HoopsHype,True,True,9,16.0,8.0,22.1,0.421,0.25,0.81,2.1,0.4,1.8,0.2,0.2,-0.3,0.1
+Trae Young,ATL,PG,24,Já negociou,2018,,1,5,37096500,HoopsHype,False,True,73,34.8,26.2,32.6,0.429,0.335,0.886,10.2,4.1,3.0,1.1,0.1,3.3,3.4
+Zach LaVine,CHI,SG,27,Já negociou,,,,,37096500,HoopsHype,False,True,77,35.9,24.8,28.3,0.485,0.375,0.848,4.2,2.5,4.5,0.9,0.2,1.9,2.7
+Luka Dončić,DAL,PG,23,Já negociou,2018,,1,3,37095000,ESPN,False,True,66,36.2,32.4,37.6,0.496,0.342,0.742,8.0,3.6,8.6,1.4,0.5,8.9,6.6
+Ben Simmons,BRK,PG,26,Já negociou,2016,,1,1,35448672,HoopsHype,False,True,42,26.3,6.9,14.3,0.566,0.0,0.439,6.1,2.3,6.3,1.3,0.6,0.4,0.7
+Pascal Siakam,TOR,PF,28,Já negociou,2016,,1,27,35448672,HoopsHype,False,True,71,37.4,24.2,27.2,0.48,0.324,0.774,5.8,2.4,7.8,0.9,0.5,3.1,3.4
+Myles Turner,IND,C,26,Já negociou,,,,,35096500,HoopsHype,False,True,62,29.4,18.0,22.0,0.548,0.373,0.783,1.4,1.7,7.5,0.6,2.3,2.1,1.9
+Jrue Holiday,MIL,PG,32,Já negociou,,,,,34319520,HoopsHype,False,True,67,32.6,19.3,25.0,0.479,0.384,0.859,7.4,2.9,5.1,1.2,0.4,3.1,2.8
+Devin Booker,PHO,SG,26,Já negociou,,,,,33833400,HoopsHype,False,True,53,34.6,27.8,31.8,0.494,0.351,0.855,5.5,2.7,4.5,1.0,0.3,4.2,2.9
+Karl-Anthony Towns,MIN,PF,27,Já negociou,,,,,33833400,HoopsHype,False,True,29,33.0,20.8,25.6,0.495,0.366,0.874,4.8,3.0,8.1,0.7,0.6,3.0,1.2
+Kristaps Porziņģis,WAS,C,27,Já negociou,,,,,33833400,ESPN,False,True,65,32.6,23.2,27.4,0.498,0.385,0.851,2.7,2.1,8.4,0.9,1.5,4.3,3.4
+Andrew Wiggins,GSW,SF,27,Já negociou,,,,,33616770,HoopsHype,False,True,37,32.2,17.1,21.5,0.473,0.396,0.611,2.3,1.3,5.0,1.2,0.8,-0.5,0.5
+Joel Embiid,PHI,C,28,Já negociou,,,,,33616770,HoopsHype,False,True,66,34.6,33.1,37.0,0.548,0.33,0.857,4.2,3.4,10.2,1.0,1.7,9.2,6.4
+CJ McCollum,NOP,SG,31,Já negociou,,,,,33333333,HoopsHype,False,True,75,35.3,20.9,26.4,0.437,0.389,0.769,5.7,2.4,4.4,0.9,0.5,0.8,1.9
+Nikola Jokić,DEN,C,27,Já negociou,,,,,33047804,ESPN,False,True,69,33.7,24.5,27.2,0.632,0.383,0.822,9.8,3.6,11.8,1.3,0.7,13.0,8.8
+James Harden,PHI,PG,33,Já negociou,,,,,33000000,HoopsHype,False,True,58,36.8,21.0,25.0,0.441,0.385,0.867,10.7,3.4,6.1,1.2,0.5,5.4,4.0
+Brandon Ingram,NOP,SF,25,Já negociou,2016,,1,2,31650600,HoopsHype,False,True,45,34.2,24.7,30.8,0.484,0.39,0.882,5.8,3.3,5.5,0.7,0.4,1.7,1.4
+Jamal Murray,DEN,PG,25,Já negociou,2016,,1,7,31650600,HoopsHype,False,True,65,32.8,20.0,26.1,0.454,0.398,0.833,6.2,2.2,4.0,1.0,0.2,1.3,1.8
+D'Angelo Russell,LAL/MIN,PG,26,Já negociou,,,,,31377750,HoopsHype,False,True,71,32.5,17.8,22.7,0.469,0.396,0.829,6.2,2.6,3.0,1.0,0.4,1.5,2.0
+Deandre Ayton,PHO,C,24,Já negociou,2018,,1,1,30913750,HoopsHype,False,True,67,30.4,18.0,22.9,0.589,0.292,0.76,1.7,1.8,10.0,0.6,0.8,0.9,1.5
+Donovan Mitchell,CLE,SG,26,Já negociou,2017,,1,13,30913750,HoopsHype,False,True,68,35.8,28.3,32.1,0.484,0.386,0.867,4.4,2.6,4.3,1.5,0.4,6.3,5.0
+Michael Porter Jr.,DEN,SF,24,Já negociou,2018,,1,14,30913750,ESPN,False,True,62,29.0,17.4,22.7,0.487,0.414,0.8,1.0,1.1,5.5,0.6,0.5,0.2,1.0
+Shai Gilgeous-Alexander,OKC,PG,24,Já negociou,2018,,1,11,30913750,HoopsHype,False,True,68,35.5,31.4,32.8,0.51,0.345,0.905,5.5,2.8,4.8,1.6,1.0,7.3,5.6
+Kevin Love,CLE/MIA,PF,34,Já negociou,,,,,30556968,HoopsHype,True,True,62,20.0,8.2,19.2,0.389,0.334,0.879,1.9,1.1,6.4,0.3,0.2,0.6,0.8
+Bam Adebayo,MIA,C,25,Já negociou,2017,,1,14,30351780,HoopsHype,False,True,75,34.6,20.4,25.2,0.54,0.083,0.806,3.2,2.5,9.2,1.2,0.8,1.5,2.3
+De'Aaron Fox,SAC,PG,25,Já negociou,2017,,1,5,30351780,HoopsHype,False,True,73,33.4,25.0,30.1,0.512,0.324,0.78,6.1,2.5,4.2,1.1,0.3,2.5,2.7
+Jayson Tatum,BOS,SF,24,Já negociou,2017,,1,3,30351780,HoopsHype,False,True,74,36.9,30.1,32.7,0.466,0.35,0.854,4.6,2.9,8.8,1.1,0.7,5.5,5.1
+Gordon Hayward,CHO,SF,32,Já negociou,,,,,30075000,HoopsHype,False,True,50,31.5,14.7,20.0,0.475,0.325,0.811,4.1,2.0,4.3,0.8,0.2,-1.4,0.2
+Jaylen Brown,BOS,SF,26,Já negociou,2016,,1,3,29776785,HoopsHype,False,True,67,35.9,26.6,31.4,0.491,0.335,0.765,3.5,2.9,6.9,1.1,0.4,1.3,2.0
+Jaren Jackson Jr.,MEM,C,23,Já negociou,2018,,1,4,28946605,ESPN,False,True,63,28.4,18.6,24.7,0.506,0.355,0.788,1.0,1.7,6.8,1.0,3.0,2.8,2.2
+Chris Paul,PHO,PG,37,Já negociou,,,,,28400000,HoopsHype,False,True,59,32.0,13.9,19.2,0.44,0.375,0.831,8.9,1.9,4.3,1.5,0.4,3.2,2.5
+Kyle Lowry,MIA,PG,36,Já negociou,,,,,28333334,HoopsHype,False,True,55,31.2,11.2,16.7,0.404,0.345,0.859,5.1,1.9,4.1,1.0,0.4,0.2,0.9
+Jalen Brunson,NYK,PG,26,Já negociou,2018,,2,33,27733332,HoopsHype,False,True,68,35.0,24.0,27.2,0.491,0.416,0.829,6.2,2.1,3.5,0.9,0.2,3.9,3.5
+DeMar DeRozan,CHI,SF,33,Já negociou,,,,,27300000,HoopsHype,False,True,74,36.2,24.5,27.8,0.504,0.324,0.872,5.1,2.1,4.6,1.1,0.5,2.0,2.6
+Al Horford,BOS,C,36,Já negociou,,,,,26500000,HoopsHype,False,True,63,30.5,9.8,11.9,0.476,0.446,0.714,3.0,0.6,6.2,0.5,1.0,3.3,2.5
+Draymond Green,GSW,PF,32,Já negociou,,,,,25806468,HoopsHype,False,True,73,31.5,8.5,13.2,0.527,0.305,0.713,6.8,2.8,7.2,1.0,0.8,0.8,1.6
+Julius Randle,NYK,PF,28,Já negociou,,,,,23760000,HoopsHype,False,True,77,35.5,25.1,29.5,0.459,0.343,0.757,4.1,2.8,10.0,0.6,0.3,3.7,3.9
+John Collins,ATL,PF,25,Já negociou,2017,,1,19,23500000,HoopsHype,False,True,71,30.0,13.1,17.1,0.508,0.292,0.803,1.2,1.1,6.5,0.6,1.0,-1.3,0.4
+Mike Conley,MIN/UTA,PG,35,Já negociou,,,,,22680000,HoopsHype,False,True,67,30.3,11.9,16.3,0.428,0.385,0.834,6.7,1.5,2.7,1.1,0.2,0.9,1.5
+Malcolm Brogdon,BOS,PG,30,Já negociou,2016,,2,36,22600000,HoopsHype,False,True,67,26.0,14.9,22.8,0.484,0.444,0.87,3.7,1.5,4.2,0.7,0.3,2.8,2.1
+Anfernee Simons,POR,SG,23,Já negociou,2018,,1,24,22321429,HoopsHype,False,True,62,35.0,21.1,25.1,0.447,0.377,0.894,4.1,2.1,2.6,0.7,0.2,-1.1,0.5
+Nikola Vučević,CHI,C,32,Já negociou,,,,,22000000,ESPN,False,True,82,33.5,17.6,21.9,0.52,0.349,0.835,3.2,1.7,11.0,0.7,0.7,2.7,3.2
+Terry Rozier,CHO,SG,28,Já negociou,,,,,21486316,HoopsHype,False,True,63,35.3,21.1,26.9,0.415,0.327,0.809,5.1,2.1,4.1,1.2,0.3,-0.6,0.8
+Fred VanVleet,TOR,PG,28,Já negociou,2016,,0,0,21250000,HoopsHype,False,True,69,36.7,19.3,23.2,0.393,0.342,0.898,7.2,2.0,4.1,1.8,0.6,2.5,2.9
+Buddy Hield,IND,SF,30,Já negociou,2016,,1,6,21177750,HoopsHype,False,True,80,31.0,16.8,20.8,0.458,0.425,0.822,2.8,1.7,5.0,1.2,0.3,1.9,2.4
+Domantas Sabonis,SAC,C,26,Já negociou,2016,,1,11,21100000,HoopsHype,False,True,79,34.6,19.1,21.3,0.615,0.373,0.742,7.3,2.9,12.3,0.8,0.5,5.8,5.4
+Jerami Grant,POR,PF,28,Já negociou,,,,,20955000,HoopsHype,False,True,63,35.7,20.5,22.8,0.475,0.401,0.813,2.4,1.8,4.5,0.8,0.8,-0.2,1.0
+Aaron Gordon,DEN,PF,27,Já negociou,,,,,20690909,HoopsHype,False,True,68,30.2,16.3,21.1,0.564,0.347,0.608,3.0,1.4,6.6,0.8,0.8,2.1,2.1
+Mikal Bridges,BRK/PHO,SF,26,Já negociou,2018,,1,10,20100000,HoopsHype,False,True,83,35.7,20.1,22.6,0.468,0.382,0.895,3.3,1.5,4.4,1.1,0.7,1.7,2.8
+Jarrett Allen,CLE,C,24,Já negociou,2017,,1,22,20000000,HoopsHype,False,True,68,32.6,14.3,16.4,0.644,0.1,0.733,1.7,1.4,9.8,0.8,1.2,2.4,2.4
+Nicolas Batum,LAC,PF,34,Já negociou,,,,,19700319,HoopsHype,True,True,78,21.9,6.1,11.5,0.42,0.391,0.708,1.6,0.6,3.8,0.7,0.6,0.5,1.0
+Tim Hardaway Jr.,DAL,SF,30,Já negociou,,,,,19602273,ESPN,False,True,71,30.3,14.4,20.6,0.401,0.385,0.77,1.8,0.8,3.5,0.7,0.2,-1.8,0.1
+Eric Gordon,HOU/LAC,SG,34,Já negociou,,,,,19568360,HoopsHype,False,True,69,28.5,12.4,17.8,0.446,0.371,0.821,2.7,1.5,1.9,0.6,0.4,-1.9,0.1
+Bojan Bogdanović,DET,PF,33,Já negociou,,,,,19550000,ESPN,False,True,59,32.1,21.6,25.9,0.488,0.411,0.884,2.6,2.3,3.8,0.6,0.1,0.8,1.4
+Spencer Dinwiddie,BRK/DAL,SG,29,Já negociou,,,,,19500000,HoopsHype,False,True,79,34.5,17.3,22.1,0.438,0.369,0.812,6.5,1.8,3.4,0.8,0.3,0.7,1.8
+Caris LeVert,CLE,SG,28,Já negociou,2016,,1,20,18796296,HoopsHype,False,True,74,30.2,12.1,18.7,0.431,0.392,0.722,3.9,1.6,3.8,1.0,0.3,-0.2,1.0
+Joe Harris,BRK,SF,31,Já negociou,,,,,18642857,HoopsHype,False,True,74,20.6,7.6,14.3,0.457,0.426,0.643,1.4,0.6,2.2,0.5,0.2,-1.1,0.3
+Harrison Barnes,SAC,PF,30,Já negociou,,,,,18352273,HoopsHype,False,True,82,32.5,15.0,17.1,0.473,0.374,0.847,1.6,1.0,4.5,0.7,0.1,-1.0,0.7
+Clint Capela,ATL,C,28,Já negociou,,,,,18206896,HoopsHype,False,True,65,26.6,12.0,15.7,0.653,0.0,0.603,0.9,0.8,11.0,0.7,1.2,2.2,1.8
+Bogdan Bogdanović,ATL,SG,30,Já negociou,,,,,18000000,ESPN,False,True,54,27.9,14.0,19.8,0.447,0.406,0.831,2.8,1.2,3.1,0.8,0.3,0.5,0.9
+Evan Fournier,NYK,SG,30,Já negociou,,,,,18000000,HoopsHype,False,True,27,17.0,6.1,18.4,0.337,0.307,0.857,1.3,0.8,1.8,0.6,0.1,-4.0,-0.2
+Steven Adams,MEM,C,29,Já negociou,,,,,17926829,HoopsHype,False,True,42,27.0,8.6,14.6,0.597,0.0,0.364,2.3,1.9,11.5,0.9,1.1,0.6,0.7
+Gary Trent Jr.,TOR,SG,24,Já negociou,2018,,2,37,17505000,ESPN,False,True,66,32.1,17.4,21.7,0.433,0.369,0.839,1.6,0.8,2.6,1.6,0.2,0.2,1.2
+Jonathan Isaac,ORL,PF,25,Já negociou,2017,,1,6,17400000,HoopsHype,False,True,11,11.3,5.0,21.1,0.415,0.4,0.556,0.5,0.4,4.0,1.3,0.4,4.0,0.2
+OG Anunoby,TOR,SF,25,Já negociou,2017,,1,23,17357143,HoopsHype,False,True,67,35.6,16.8,19.5,0.476,0.387,0.838,2.0,2.0,5.0,1.9,0.7,0.4,1.5
+Marcus Smart,BOS,PG,28,Já negociou,,,,,17207142,HoopsHype,False,True,61,32.1,11.5,17.8,0.415,0.336,0.746,6.3,2.3,3.1,1.5,0.4,-1.0,0.5
+Derrick White,BOS,SG,28,Já negociou,2017,,1,29,17142857,HoopsHype,False,True,82,28.3,12.4,17.7,0.462,0.381,0.875,3.9,1.2,3.6,0.7,0.9,2.4,2.6
+Dejounte Murray,ATL,SG,26,Já negociou,2016,,1,29,17071120,HoopsHype,False,True,74,36.4,20.5,24.4,0.464,0.344,0.832,6.1,2.2,5.3,1.5,0.3,1.0,2.1
+Mitchell Robinson,NYK,C,24,Já negociou,2018,,2,36,17045454,HoopsHype,False,True,59,27.0,7.4,10.1,0.671,,0.484,0.9,0.7,9.4,0.9,1.8,2.4,1.7
+Duncan Robinson,MIA,SF,28,Já negociou,2018,,0,0,16902000,HoopsHype,False,True,42,16.5,6.4,17.9,0.371,0.328,0.906,1.1,0.7,1.6,0.3,0.0,-5.0,-0.5
+Norman Powell,LAC,SG,29,Já negociou,,,,,16758621,HoopsHype,False,True,60,26.1,17.0,26.0,0.479,0.397,0.812,1.8,1.7,2.9,0.8,0.3,0.3,0.9
+Collin Sexton,UTA,PG,24,Já negociou,2018,,1,8,16700000,HoopsHype,False,True,48,23.9,14.3,23.4,0.506,0.393,0.819,2.9,1.8,2.2,0.6,0.1,-1.3,0.2
+Markelle Fultz,ORL,PG,24,Já negociou,2017,,1,1,16500000,HoopsHype,False,True,60,29.6,14.0,21.3,0.514,0.31,0.783,5.7,2.3,3.9,1.5,0.4,0.5,1.2
+Lauri Markkanen,UTA,PF,25,Já negociou,2017,,1,7,16475454,HoopsHype,False,True,66,34.4,25.6,26.6,0.499,0.391,0.875,1.9,1.9,8.6,0.6,0.6,3.8,3.3
+Marcus Morris,LAC,PF,33,Já negociou,,,,,16372093,HoopsHype,False,True,65,28.1,11.2,17.6,0.426,0.364,0.782,1.8,0.9,4.0,0.6,0.3,-1.9,0.0
+Dāvis Bertāns,DAL,PF,30,Já negociou,,,,,16000000,ESPN,False,True,45,10.9,4.6,16.2,0.431,0.39,0.867,0.5,0.2,1.2,0.2,0.2,-1.2,0.1
+Jusuf Nurkić,POR,C,28,Já negociou,,,,,15625000,ESPN,False,True,52,26.8,13.3,22.1,0.519,0.361,0.661,2.9,2.3,9.1,0.8,0.8,0.1,0.7
+Malik Beasley,LAL/UTA,SG,26,Já negociou,2016,,1,19,15558035,HoopsHype,False,True,81,25.8,12.7,21.1,0.395,0.357,0.769,1.5,1.1,3.5,0.8,0.1,-2.0,0.0
+Luguentz Dort,OKC,SF,23,Início de carreira,2019,,0,0,15277778,HoopsHype,False,True,74,30.7,13.7,19.8,0.388,0.33,0.772,2.1,1.2,4.6,1.0,0.3,-3.0,-0.6
+Will Barton,WAS/TOR,SG,32,Já negociou,,,,,15059712,HoopsHype,True,True,56,17.7,6.8,18.9,0.379,0.367,0.787,2.0,0.9,2.4,0.5,0.2,-2.6,-0.2
+Tyus Jones,MEM,PG,26,Já negociou,,,,,15000000,HoopsHype,False,True,80,24.3,10.3,17.7,0.438,0.371,0.8,5.2,0.9,2.5,1.0,0.1,1.6,1.7
+Jonas Valančiūnas,NOP,C,30,Já negociou,,,,,14700000,ESPN,False,True,79,24.9,14.1,23.4,0.547,0.349,0.826,1.8,2.0,10.2,0.3,0.7,-0.4,0.8
+Derrick Rose,NYK,PG,34,Já negociou,,,,,14520730,HoopsHype,False,True,27,12.5,5.6,23.6,0.384,0.302,0.917,1.7,0.8,1.5,0.3,0.2,-3.7,-0.1
+Kevin Huerter,SAC,SG,24,Já negociou,2018,,1,19,14508929,HoopsHype,False,True,75,29.4,15.2,19.9,0.485,0.402,0.725,2.9,1.3,3.3,1.1,0.3,1.0,1.7
+Christian Wood,DAL,C,27,Já negociou,,,,,14317459,HoopsHype,False,True,67,25.9,16.6,26.4,0.515,0.376,0.772,1.8,1.8,7.3,0.4,1.1,1.7,1.6
+Wendell Carter Jr.,ORL,C,23,Já negociou,2018,,1,7,14150000,ESPN,False,True,57,29.6,15.2,20.5,0.525,0.356,0.738,2.3,1.9,8.7,0.5,0.6,1.0,1.3
+Kentavious Caldwell-Pope,DEN,SG,29,Já negociou,,,,,14004703,HoopsHype,False,True,76,31.3,10.8,14.1,0.462,0.423,0.824,2.4,1.1,2.7,1.5,0.5,-1.0,0.6
+Brook Lopez,MIL,C,34,Já negociou,,,,,13906976,HoopsHype,False,True,78,30.4,15.9,19.3,0.531,0.374,0.784,1.3,1.4,6.7,0.5,2.5,2.1,2.5
+Patrick Beverley,LAL/CHI,SG,34,Já negociou,,,,,13801614,HoopsHype,True,True,67,27.1,6.2,10.6,0.4,0.335,0.723,2.9,0.9,3.7,0.9,0.6,-1.2,0.3
+Doug McDermott,SAS,SF,31,Já negociou,,,,,13750000,HoopsHype,False,True,64,20.5,10.2,19.2,0.457,0.413,0.757,1.4,0.9,2.2,0.2,0.1,-3.2,-0.4
+Luke Kennard,LAC/MEM,SG,26,Já negociou,2017,,1,12,13745455,HoopsHype,False,True,59,22.3,9.3,14.5,0.492,0.494,0.949,1.5,0.8,2.7,0.5,0.1,0.5,0.8
+Zion Williamson,NOP,PF,22,Escala de novato,2019,2019,1,1,13534817,HoopsHype,False,True,29,33.0,26.0,30.4,0.608,0.368,0.714,4.6,3.4,7.0,1.1,0.6,5.8,1.9
+Jordan Clarkson,UTA,SG,30,Já negociou,,,,,13340000,HoopsHype,False,True,61,32.6,20.8,27.8,0.444,0.338,0.816,4.4,3.0,4.0,0.5,0.2,-1.4,0.3
+Gary Harris,ORL,SG,28,Já negociou,,,,,13000000,HoopsHype,False,True,48,24.7,8.3,12.6,0.45,0.431,0.9,1.2,0.6,2.0,0.9,0.3,-0.7,0.4
+Kyle Kuzma,WAS,PF,27,Já negociou,2017,,1,27,13000000,HoopsHype,False,True,64,35.0,21.2,27.9,0.448,0.333,0.73,3.7,3.0,7.2,0.6,0.5,-1.7,0.2
+Josh Hart,NYK/POR,SF,27,Já negociou,2017,,1,30,12960000,HoopsHype,False,True,76,32.3,9.8,12.6,0.529,0.372,0.75,3.8,1.5,7.8,1.2,0.3,0.9,1.8
+Dorian Finney-Smith,BRK/DAL,PF,29,Já negociou,2016,,0,0,12939848,HoopsHype,False,True,66,30.4,8.3,13.2,0.391,0.337,0.763,1.5,0.9,4.8,0.8,0.5,-2.0,0.0
+Kelly Olynyk,UTA,C,31,Já negociou,,,,,12804878,HoopsHype,False,True,68,28.6,12.5,17.8,0.499,0.394,0.853,3.7,2.5,6.2,0.9,0.5,0.4,1.2
+Chris Boucher,TOR,PF,30,Já negociou,2017,,0,0,12690000,HoopsHype,False,True,76,20.0,9.4,18.0,0.493,0.328,0.762,0.4,0.5,5.5,0.6,0.8,-0.1,0.7
+Kelly Oubre Jr.,CHO,SF,27,Já negociou,,,,,12600000,ESPN,False,True,48,32.3,20.3,26.5,0.431,0.319,0.76,1.1,1.3,5.2,1.4,0.4,-1.1,0.3
+Marvin Bagley III,DET,C,23,Já negociou,2018,,1,2,12500000,ESPN,False,True,42,23.6,12.0,20.4,0.529,0.288,0.75,0.9,1.1,6.4,0.5,0.7,-0.9,0.3
+Robert Covington,LAC,PF,32,Já negociou,,,,,12307692,HoopsHype,False,True,48,16.2,6.0,15.6,0.445,0.397,0.75,1.2,0.7,3.5,0.8,0.7,1.7,0.7
+Josh Richardson,NOP/SAS,SG,29,Já negociou,,,,,12196094,HoopsHype,False,True,65,23.5,10.1,18.4,0.431,0.365,0.852,2.7,1.3,2.7,1.1,0.3,-1.2,0.3
+Ja Morant,MEM,PG,23,Escala de novato,2019,2019,1,2,12119440,HoopsHype,False,True,61,31.9,26.2,34.9,0.466,0.307,0.748,8.1,3.4,5.9,1.1,0.3,5.7,3.8
+Danny Green,CLE/MEM,SG,35,Já negociou,,,,,11710528,HoopsHype,True,True,11,12.5,5.5,18.9,0.449,0.432,1.0,0.5,0.9,1.3,0.5,0.3,-1.9,0.0
+Devonte' Graham,NOP/SAS,PG,27,Já negociou,2018,,2,34,11550000,ESPN,False,True,73,18.3,7.4,17.1,0.374,0.352,0.748,2.7,0.7,1.7,0.6,0.2,-0.1,0.6
+Terrence Ross,ORL/PHO,SG,31,Já negociou,,,,,11500000,HoopsHype,True,True,63,21.1,8.3,16.8,0.43,0.368,0.794,1.5,0.7,2.4,0.6,0.2,-2.1,0.0
+Reggie Jackson,DEN/LAC,PG,32,Já negociou,,,,,11457217,HoopsHype,True,True,68,24.4,10.2,20.8,0.411,0.333,0.91,3.4,1.7,2.1,0.7,0.1,-3.9,-0.8
+Dillon Brooks,MEM,SF,27,Já negociou,2017,,2,45,11400000,HoopsHype,False,True,73,30.3,14.3,21.8,0.396,0.326,0.779,2.6,1.4,3.3,0.9,0.2,-3.9,-1.1
+Richaun Holmes,SAC,C,29,Já negociou,,,,,11215260,HoopsHype,False,True,42,8.3,3.1,13.7,0.618,0.625,0.789,0.2,0.3,1.9,0.1,0.3,-2.9,-0.1
+Dwight Powell,DAL,C,31,Já negociou,,,,,11080125,HoopsHype,False,True,76,19.2,6.7,12.6,0.732,0.0,0.667,0.9,0.9,4.1,0.6,0.3,-1.2,0.3
+Paolo Banchero,ORL,PF,20,Escala de novato,2022,2022,1,1,11055120,HoopsHype,False,True,72,33.8,20.0,27.5,0.427,0.298,0.738,3.7,2.8,6.9,0.8,0.5,-1.5,0.3
+RJ Barrett,NYK,SG,22,Escala de novato,2019,2019,1,3,10900634,HoopsHype,False,True,73,33.9,19.6,26.2,0.434,0.31,0.74,2.8,2.2,5.0,0.4,0.2,-3.1,-0.7
+Bobby Portis,MIL,PF,27,Já negociou,,,,,10843350,HoopsHype,False,True,70,26.0,14.1,21.7,0.496,0.37,0.768,1.5,1.2,9.6,0.4,0.2,0.7,1.2
+DeAndre Jordan,DEN,C,34,Já negociou,,,,,10733758,HoopsHype,True,True,39,15.0,5.1,13.7,0.765,1.0,0.458,0.9,1.2,5.2,0.3,0.6,-1.8,0.0
+Anthony Edwards,MIN,SG,21,Escala de novato,2020,2020,1,1,10733400,HoopsHype,False,True,79,36.0,24.6,29.9,0.459,0.369,0.756,4.4,3.3,5.8,1.6,0.7,1.0,2.1
+Robert Williams,BOS,C,25,Já negociou,2018,,1,27,10714287,HoopsHype,False,True,35,23.5,8.0,11.8,0.747,0.0,0.61,1.4,1.0,8.3,0.6,1.4,3.3,1.1
+Cade Cunningham,DET,PG,21,Escala de novato,2021,2021,1,1,10552800,HoopsHype,False,True,12,33.3,19.9,30.0,0.415,0.279,0.837,6.0,3.3,6.2,0.8,0.6,-0.7,0.1
+P.J. Tucker,PHI,PF,37,Já negociou,,,,,10490000,ESPN,False,True,75,25.6,3.5,6.5,0.427,0.393,0.826,0.8,0.6,3.9,0.5,0.2,-3.0,-0.5
+Mo Bamba,LAL/ORL,C,24,Já negociou,2018,,1,6,10300000,HoopsHype,False,True,49,15.7,6.6,16.6,0.485,0.387,0.661,0.9,0.6,4.6,0.3,0.9,0.5,0.5
+Talen Horton-Tucker,UTA,SG,22,Início de carreira,2019,,2,46,10260000,HoopsHype,False,True,65,20.2,10.7,25.9,0.419,0.286,0.75,3.8,1.9,3.2,0.6,0.4,-1.6,0.2
+Jae Crowder,MIL,PF,32,Já negociou,,,,,10183800,HoopsHype,False,True,18,18.9,6.9,13.2,0.479,0.436,0.833,1.5,0.4,3.8,0.7,0.3,1.2,0.3
+Ivica Zubac,LAC,C,25,Já negociou,2016,,2,32,10123457,HoopsHype,False,True,76,28.6,10.8,14.8,0.634,0.0,0.697,1.0,1.5,9.9,0.4,1.3,-0.9,0.6
+Alec Burks,DET,SG,31,Já negociou,,,,,10012800,HoopsHype,False,True,51,22.0,12.8,22.8,0.436,0.414,0.814,2.2,1.1,3.1,0.7,0.2,1.2,0.9
+Reggie Bullock,DAL,SF,31,Já negociou,,,,,10012800,HoopsHype,False,True,78,30.3,7.2,10.0,0.409,0.38,0.703,1.4,0.5,3.6,0.7,0.2,-2.6,-0.4
+De'Andre Hunter,ATL,SF,25,Escala de novato,2019,2019,1,4,9835881,HoopsHype,False,True,67,31.7,15.4,19.7,0.461,0.35,0.826,1.4,1.2,4.2,0.5,0.3,-3.3,-0.7
+Larry Nance Jr.,NOP,C,30,Já negociou,,,,,9672727,ESPN,False,True,65,21.2,6.8,11.9,0.61,0.333,0.696,1.8,0.6,5.4,0.9,0.6,2.0,1.4
+James Wiseman,GSW/DET,C,21,Escala de novato,2020,2020,1,2,9603360,HoopsHype,False,True,45,19.3,10.0,21.2,0.558,0.2,0.701,0.7,1.1,5.9,0.2,0.6,-3.5,-0.3
+Landry Shamet,PHO,SG,25,Já negociou,2018,,1,26,9500000,HoopsHype,False,True,40,20.2,8.7,18.9,0.377,0.377,0.882,2.3,0.9,1.7,0.7,0.1,-1.4,0.1
+Malik Monk,SAC,SG,24,Já negociou,2017,,1,11,9472219,HoopsHype,False,True,77,22.3,13.5,25.8,0.448,0.359,0.889,3.9,1.9,2.6,0.6,0.3,0.3,1.0
+Jalen Green,HOU,SG,20,Escala de novato,2021,2021,1,2,9441840,HoopsHype,False,True,76,34.2,22.1,28.1,0.416,0.338,0.786,3.7,2.6,3.7,0.8,0.2,-2.1,0.0
+Jakob Poeltl,SAS/TOR,C,27,Já negociou,,,,,9398148,HoopsHype,False,True,72,26.5,12.5,18.2,0.629,0.0,0.592,2.7,1.7,9.1,0.9,1.2,1.9,1.9
+Nerlens Noel,BRK/DET,C,28,Já negociou,,,,,9391069,HoopsHype,False,True,17,11.5,2.1,12.0,0.361,0.5,0.667,0.6,0.8,2.7,0.9,0.6,-3.8,-0.1
+Dario Šarić,PHO/OKC,PF,28,Já negociou,,,,,9240000,ESPN,False,True,57,14.1,6.4,19.2,0.458,0.391,0.829,1.3,1.0,3.6,0.4,0.1,-1.4,0.1
+Royce O'Neale,BRK,SF,29,Já negociou,,,,,9200000,HoopsHype,False,True,76,31.7,8.8,13.6,0.386,0.389,0.725,3.7,1.5,5.1,0.9,0.6,-1.1,0.5
+Monte Morris,WAS,PG,27,Já negociou,2017,,2,51,9125000,HoopsHype,False,True,62,27.3,10.3,15.6,0.48,0.382,0.831,5.3,1.0,3.4,0.7,0.2,0.5,1.1
+Mason Plumlee,LAC/CHO,C,32,Já negociou,,,,,9080417,HoopsHype,False,True,79,26.0,10.8,15.2,0.68,,0.636,3.1,1.5,8.9,0.6,0.6,2.2,2.2
+Alex Caruso,CHI,PG,28,Já negociou,2016,,0,0,9030000,HoopsHype,False,True,67,23.5,5.6,11.1,0.455,0.364,0.808,2.9,1.1,2.9,1.5,0.7,1.1,1.2
+Maxi Kleber,DAL,PF,31,Já negociou,,,,,9000000,HoopsHype,False,True,37,25.1,5.9,10.3,0.456,0.348,0.711,1.4,0.7,3.6,0.3,0.8,-2.2,0.0
+Grayson Allen,MIL,SG,27,Já negociou,2018,,1,21,8925000,HoopsHype,False,True,72,27.4,10.4,14.6,0.44,0.399,0.905,2.3,1.0,3.3,0.9,0.2,0.1,1.0
+Darius Garland,CLE,PG,23,Escala de novato,2019,2019,1,5,8920794,HoopsHype,False,True,69,35.5,21.6,26.9,0.462,0.41,0.863,7.8,2.9,2.7,1.2,0.1,2.4,2.7
+Jabari Smith Jr.,HOU,PF,19,Escala de novato,2022,2022,1,3,8882640,ESPN,False,True,79,31.0,12.8,18.4,0.408,0.307,0.786,1.3,1.3,7.2,0.5,0.9,-3.7,-1.1
+Isaiah Hartenstein,NYK,C,24,Já negociou,2017,,2,43,8854879,HoopsHype,False,True,82,19.8,5.0,11.2,0.535,0.216,0.676,1.2,0.8,6.5,0.6,0.8,-0.3,0.7
+Kyle Anderson,MIN,PF,29,Já negociou,,,,,8780488,HoopsHype,False,True,69,28.4,9.4,14.4,0.509,0.41,0.735,4.9,1.5,5.3,1.1,0.9,2.5,2.2
+Victor Oladipo,MIA,SG,30,Já negociou,,,,,8750000,HoopsHype,False,True,42,26.3,10.7,21.1,0.397,0.33,0.747,3.5,2.1,3.0,1.4,0.3,-2.1,0.0
+Daniel Theis,IND,C,30,Já negociou,,,,,8694369,HoopsHype,False,True,7,15.6,7.0,20.1,0.477,0.182,0.417,1.3,0.4,3.1,0.3,0.9,-1.4,0.0
+LaMelo Ball,CHO,PG,21,Escala de novato,2020,2020,1,3,8623920,HoopsHype,False,True,36,35.2,23.3,30.0,0.411,0.376,0.836,8.4,3.6,6.4,1.3,0.3,2.4,1.4
+Nic Claxton,BRK,C,23,Início de carreira,2019,,2,31,8500000,ESPN,False,True,76,29.9,12.6,15.4,0.705,0.0,0.541,1.9,1.3,9.2,0.9,2.5,3.1,2.9
+Seth Curry,BRK,SG,32,Já negociou,,,,,8496653,HoopsHype,False,True,61,19.9,9.2,19.2,0.463,0.405,0.927,1.6,0.8,1.6,0.6,0.1,-2.1,0.0
+Evan Mobley,CLE,PF,21,Escala de novato,2021,2021,1,3,8478720,HoopsHype,False,True,79,34.4,16.2,20.2,0.554,0.216,0.674,2.8,1.8,9.0,0.8,1.5,1.7,2.5
+Gary Payton II,GSW/POR,SG,30,Já negociou,2016,,0,0,8300000,HoopsHype,False,True,22,16.7,4.6,10.3,0.594,0.5,0.857,1.4,0.7,3.1,1.0,0.2,0.3,0.2
+Dewayne Dedmon,PHI/MIA,C,33,Já negociou,,,,,8283688,HoopsHype,True,True,38,11.2,5.2,20.6,0.51,0.308,0.673,0.7,0.7,3.5,0.2,0.5,-1.6,0.0
+De'Anthony Melton,PHI,SG,24,Já negociou,2018,,2,46,8250000,HoopsHype,False,True,77,27.9,10.1,16.4,0.425,0.39,0.793,2.6,1.3,4.1,1.6,0.5,0.9,1.6
+JaMychal Green,GSW,PF,32,Já negociou,,,,,8200000,HoopsHype,True,True,57,14.0,6.4,17.5,0.54,0.378,0.776,0.9,0.9,3.6,0.4,0.4,-0.5,0.3
+T.J. McConnell,IND,PG,30,Já negociou,,,,,8100000,ESPN,False,True,75,20.3,8.7,19.1,0.543,0.441,0.853,5.3,1.9,3.1,1.1,0.1,0.5,1.0
+Keegan Murray,SAC,SF,22,Escala de novato,2022,2022,1,4,8008440,HoopsHype,False,True,80,29.8,12.2,15.8,0.453,0.411,0.765,1.2,0.8,4.6,0.8,0.5,-0.6,0.8
+Kevon Looney,GSW,C,26,Já negociou,,,,,8000000,HoopsHype,False,True,82,23.9,7.0,10.6,0.63,0.0,0.606,2.5,0.5,9.3,0.6,0.6,2.1,2.0
+Thaddeus Young,TOR,PF,34,Já negociou,,,,,8000000,HoopsHype,False,True,54,14.7,4.4,13.5,0.545,0.176,0.692,1.4,0.8,3.1,1.0,0.1,0.1,0.4
+Delon Wright,WAS,PG,30,Já negociou,,,,,7804878,HoopsHype,False,True,50,24.4,7.4,12.9,0.474,0.345,0.867,3.9,0.9,3.6,1.8,0.3,3.4,1.7
+Patrick Williams,CHI,PF,21,Escala de novato,2020,2020,1,4,7775400,HoopsHype,False,True,82,28.3,10.2,15.7,0.464,0.415,0.857,1.2,1.2,4.0,0.9,0.9,-1.3,0.4
+Scottie Barnes,TOR,SF,21,Escala de novato,2021,2021,1,4,7644600,HoopsHype,False,True,77,34.8,15.3,20.3,0.456,0.281,0.772,4.8,2.0,6.6,1.1,0.8,0.4,1.6
+Cedi Osman,CLE,SF,27,Já negociou,,,,,7426088,HoopsHype,False,True,77,20.1,8.7,18.2,0.451,0.372,0.694,1.5,0.7,2.3,0.5,0.1,-0.7,0.5
+Coby White,CHI,SG,22,Escala de novato,2019,2019,1,7,7413955,HoopsHype,False,True,74,23.4,9.7,17.9,0.443,0.372,0.871,2.8,1.0,2.9,0.7,0.1,-0.8,0.5
+Zach Collins,SAS,C,25,Já negociou,2017,,1,10,7350000,HoopsHype,False,True,63,22.9,11.6,21.2,0.518,0.374,0.761,2.9,2.0,6.4,0.6,0.8,-0.2,0.6
+Jaden Ivey,DET,SG,20,Escala de novato,2022,2022,1,5,7252200,HoopsHype,False,True,74,31.1,16.3,25.4,0.416,0.343,0.747,5.2,3.2,3.9,0.8,0.2,-3.3,-0.7
+Taurean Prince,MIN,PF,28,Já negociou,2016,,1,12,7100000,HoopsHype,False,True,54,22.1,9.1,17.3,0.467,0.381,0.844,1.6,1.3,2.4,0.5,0.3,-3.3,-0.4
+Jae'Sean Tate,HOU,SF,27,Já negociou,2018,,0,0,7065217,HoopsHype,False,True,31,21.8,9.1,18.8,0.48,0.283,0.725,2.7,1.5,3.8,0.7,0.2,-3.5,-0.3
+Isaac Okoro,CLE,SF,22,Escala de novato,2020,2020,1,5,7040880,HoopsHype,False,True,76,21.7,6.4,11.9,0.494,0.363,0.757,1.1,0.6,2.5,0.7,0.4,-0.3,0.7
+Cody Martin,CHO,SF,27,Início de carreira,2019,,2,36,7000000,HoopsHype,False,True,7,19.1,5.0,12.9,0.389,0.214,0.571,1.6,0.3,3.4,0.6,0.1,-4.6,-0.1
+Jalen Suggs,ORL,SG,21,Escala de novato,2021,2021,1,5,6922320,HoopsHype,False,True,53,23.5,9.9,20.3,0.419,0.327,0.723,2.9,1.8,3.0,1.3,0.5,-1.0,0.3
+Jaxson Hayes,NOP,C,22,Escala de novato,2019,2019,1,8,6803012,HoopsHype,False,True,47,13.0,5.0,15.7,0.551,0.103,0.699,0.7,0.7,2.8,0.4,0.4,-1.2,0.1
+Khem Birch,TOR,C,30,Já negociou,,,,,6667500,HoopsHype,False,True,20,8.1,2.2,11.1,0.594,0.5,0.8,0.4,0.4,1.3,0.3,0.3,-3.5,-0.1
+Bennedict Mathurin,IND,SG,20,Escala de novato,2022,2022,1,6,6586800,HoopsHype,False,True,78,28.5,16.7,24.6,0.434,0.323,0.828,1.5,1.9,4.1,0.6,0.2,-3.7,-1.0
+Bruce Brown,DEN,SF,26,Já negociou,2018,,2,42,6479000,HoopsHype,False,True,80,28.5,11.5,17.8,0.483,0.358,0.758,3.4,1.5,4.1,1.1,0.6,-0.5,0.9
+Caleb Martin,MIA,SF,27,Início de carreira,2019,,0,0,6479000,HoopsHype,False,True,71,29.3,9.6,14.4,0.464,0.356,0.805,1.6,1.1,4.8,1.0,0.4,-1.2,0.4
+Joe Ingles,MIL,SF,35,Já negociou,,,,,6479000,HoopsHype,False,True,46,22.7,6.9,12.6,0.435,0.409,0.857,3.3,1.2,2.8,0.7,0.1,-0.7,0.3
+Lonnie Walker IV,LAL,SG,24,Já negociou,2018,,1,18,6479000,ESPN,False,True,56,23.2,11.7,20.2,0.448,0.365,0.858,1.1,0.8,1.9,0.5,0.3,-1.4,0.2
+Patty Mills,BRK,PG,34,Já negociou,,,,,6479000,ESPN,False,True,40,14.2,6.2,19.7,0.411,0.366,0.833,1.4,0.8,1.1,0.4,0.1,-3.1,-0.2
+Onyeka Okongwu,ATL,C,22,Escala de novato,2020,2020,1,6,6395160,HoopsHype,False,True,80,23.1,9.9,15.1,0.638,0.308,0.781,1.0,1.0,7.2,0.7,1.3,0.8,1.3
+Josh Giddey,OKC,PF,20,Escala de novato,2021,2021,1,6,6287400,HoopsHype,False,True,76,31.1,16.6,24.6,0.482,0.325,0.731,6.2,2.8,7.9,0.8,0.4,1.2,1.9
+Rui Hachimura,LAL/WAS,PF,24,Escala de novato,2019,2019,1,9,6263188,HoopsHype,False,True,63,23.3,11.2,20.2,0.486,0.319,0.739,0.9,0.8,4.5,0.3,0.4,-2.2,-0.1
+Rudy Gay,UTA,PF,36,Já negociou,,,,,6184500,HoopsHype,False,True,56,14.6,5.2,17.7,0.38,0.254,0.857,1.0,0.7,2.9,0.3,0.3,-4.0,-0.4
+Jevon Carter,MIL,PG,27,Já negociou,2018,,2,32,6025000,HoopsHype,True,True,81,22.3,8.0,15.3,0.423,0.421,0.816,2.4,1.0,2.5,0.8,0.4,-0.6,0.6
+Shaedon Sharpe,POR,SG,19,Escala de novato,2022,2022,1,7,6012960,HoopsHype,False,True,80,22.2,9.9,19.0,0.472,0.36,0.714,1.2,1.0,3.0,0.5,0.3,-3.3,-0.6
+Cameron Payne,PHO,PG,28,Já negociou,,,,,6000000,HoopsHype,False,True,48,20.2,10.3,24.8,0.415,0.368,0.766,4.5,1.7,2.2,0.7,0.2,-1.2,0.2
+Otto Porter Jr.,TOR,SF,29,Já negociou,,,,,6000000,ESPN,False,True,8,18.3,5.5,11.0,0.5,0.353,1.0,1.0,0.5,2.4,1.4,0.0,0.7,0.1
+Justin Holiday,DAL/ATL,SF,33,Já negociou,,,,,5987975,HoopsHype,True,True,46,15.3,4.5,14.1,0.377,0.322,0.625,0.9,0.5,1.2,0.4,0.4,-3.9,-0.3
+Cam Reddish,NYK/POR,SF,23,Escala de novato,2019,2019,1,10,5954454,HoopsHype,False,True,40,24.8,9.7,17.1,0.446,0.313,0.853,1.4,1.2,2.2,1.0,0.4,-3.4,-0.4
+Cameron Johnson,BRK/PHO,PF,26,Escala de novato,2019,2019,1,11,5887899,HoopsHype,False,True,42,28.5,15.5,20.6,0.47,0.404,0.842,1.9,0.9,4.4,1.2,0.3,2.6,1.4
+Ricky Rubio,CLE,PG,32,Já negociou,,,,,5853659,HoopsHype,False,True,33,17.2,5.2,17.7,0.343,0.256,0.8,3.5,0.9,2.1,0.8,0.2,-2.8,-0.1
+Killian Hayes,DET,PG,21,Escala de novato,2020,2020,1,7,5837760,HoopsHype,False,True,76,28.3,10.3,20.5,0.377,0.28,0.821,6.2,2.3,2.9,1.4,0.4,-3.8,-1.0
+P.J. Washington,CHO,PF,24,Escala de novato,2019,2019,1,12,5808435,ESPN,False,True,73,32.6,15.7,20.6,0.444,0.348,0.73,2.4,1.5,4.9,0.9,1.1,-1.3,0.4
+Jonathan Kuminga,GSW,PF,20,Escala de novato,2021,2021,1,7,5739840,HoopsHype,False,True,67,20.8,9.9,19.6,0.525,0.37,0.652,1.9,1.4,3.4,0.6,0.5,-1.7,0.1
+Pat Connaughton,MIL,SF,30,Já negociou,,,,,5728393,HoopsHype,False,True,61,23.7,7.6,13.8,0.392,0.339,0.659,1.3,0.5,4.6,0.6,0.2,-1.0,0.3
+Tyler Herro,MIA,SG,23,Escala de novato,2019,2019,1,13,5722116,HoopsHype,False,True,67,34.9,20.1,25.6,0.439,0.378,0.934,4.2,2.4,5.4,0.8,0.2,0.6,1.6
+Romeo Langford,SAS,SG,23,Escala de novato,2019,2019,1,14,5634257,HoopsHype,False,True,43,19.6,6.9,15.4,0.467,0.262,0.696,1.2,0.7,2.7,0.6,0.3,-4.2,-0.5
+Dyson Daniels,NOP,PG,19,Escala de novato,2022,2022,1,8,5508600,HoopsHype,False,True,59,17.7,3.8,11.6,0.418,0.314,0.65,2.3,1.0,3.2,0.7,0.2,-1.8,0.0
+JaVale McGee,DAL,C,35,Já negociou,,,,,5461219,HoopsHype,False,True,42,8.5,4.4,22.8,0.64,0.4,0.585,0.3,0.9,2.5,0.1,0.6,-3.7,-0.1
+Goga Bitadze,ORL/IND,C,23,Escala de novato,2019,2019,1,18,5377520,HoopsHype,True,True,38,12.0,4.4,15.4,0.552,0.231,0.548,1.0,0.6,3.6,0.4,0.7,0.3,0.3
+Obi Toppin,NYK,PF,24,Escala de novato,2020,2020,1,8,5348280,HoopsHype,False,True,67,15.7,7.4,19.5,0.446,0.344,0.809,1.0,0.6,2.8,0.3,0.2,-0.5,0.4
+Franz Wagner,ORL,SF,21,Escala de novato,2021,2021,1,8,5258280,HoopsHype,False,True,80,32.6,18.6,23.5,0.485,0.361,0.842,3.5,2.1,4.1,1.0,0.2,-0.1,1.3
+Kendrick Nunn,LAL/WAS,SG,27,Já negociou,2018,,0,0,5250000,HoopsHype,False,True,70,13.8,7.1,23.7,0.424,0.354,0.854,1.3,0.9,1.6,0.4,0.1,-3.5,-0.4
+Hamidou Diallo,DET,SF,24,Já negociou,2018,,2,45,5200000,HoopsHype,False,True,56,17.8,9.3,21.8,0.573,0.238,0.588,1.0,1.3,3.5,0.9,0.3,-1.4,0.1
+Cory Joseph,DET,PG,31,Já negociou,,,,,5155500,HoopsHype,False,True,62,19.8,6.9,15.2,0.427,0.389,0.792,3.5,0.9,1.7,0.5,0.1,-1.5,0.2
+Garrett Temple,NOP,SG,36,Já negociou,,,,,5155500,HoopsHype,False,True,25,6.5,2.0,13.4,0.4,0.423,0.75,0.5,0.2,0.7,0.4,0.1,-1.0,0.0
+Torrey Craig,PHO,PF,32,Já negociou,,,,,5121951,HoopsHype,False,True,79,24.7,7.4,13.0,0.456,0.395,0.711,1.5,0.9,5.4,0.6,0.8,-0.6,0.7
+Jeremy Sochan,SAS,PF,19,Escala de novato,2022,2022,1,9,5063520,HoopsHype,False,True,56,26.0,11.0,19.8,0.453,0.246,0.698,2.5,1.7,5.3,0.8,0.4,-4.0,-0.7
+Nickeil Alexander-Walker,MIN/UTA,SG,24,Escala de novato,2019,2019,1,17,5009633,HoopsHype,False,True,59,15.0,6.2,17.9,0.444,0.384,0.667,1.8,0.9,1.7,0.5,0.4,-0.9,0.2
+Furkan Korkmaz,PHI,SG,25,Já negociou,2016,,1,26,5000000,HoopsHype,False,True,37,9.5,3.8,19.1,0.432,0.391,0.722,0.6,0.6,1.1,0.3,0.1,-4.4,-0.2
+Deni Avdija,WAS,SF,22,Escala de novato,2020,2020,1,9,4916160,HoopsHype,False,True,76,26.6,9.2,16.7,0.437,0.297,0.739,2.8,1.6,6.4,0.9,0.4,-2.3,-0.1
+Davion Mitchell,SAC,PG,24,Escala de novato,2021,2021,1,9,4833600,HoopsHype,False,True,80,18.1,5.6,14.1,0.454,0.32,0.806,2.3,0.8,1.3,0.6,0.2,-2.8,-0.3
+Johnny Davis,WAS,SG,20,Escala de novato,2022,2022,1,10,4810320,HoopsHype,False,True,28,15.1,5.8,20.5,0.386,0.243,0.519,1.0,0.6,2.3,0.4,0.3,-7.4,-0.6
+Ish Smith,DEN,PG,34,Já negociou,,,,,4750000,ESPN,False,True,43,9.3,2.5,19.3,0.397,0.167,0.5,2.3,1.0,1.3,0.2,0.2,-6.6,-0.5
+Ty Jerome,GSW,SG,25,Escala de novato,2019,2019,1,24,4728948,HoopsHype,True,True,45,18.1,6.9,14.9,0.488,0.389,0.927,3.0,0.7,1.7,0.5,0.1,-0.8,0.3
+Jalen Smith,IND,C,22,Escala de novato,2020,2020,1,10,4670160,HoopsHype,False,True,68,18.8,9.4,21.0,0.476,0.283,0.759,1.0,1.1,5.8,0.3,0.9,-2.1,0.0
+Ziaire Williams,MEM,SF,21,Escala de novato,2021,2021,1,10,4591680,HoopsHype,False,True,37,15.2,5.7,18.0,0.429,0.258,0.773,0.9,1.0,2.1,0.4,0.2,-5.6,-0.5
+Ousmane Dieng,OKC,PF,19,Escala de novato,2022,2022,1,11,4569840,HoopsHype,False,True,39,14.6,4.9,15.9,0.42,0.265,0.652,1.2,0.7,2.7,0.4,0.2,-3.6,-0.2
+Donte DiVincenzo,GSW,SG,26,Já negociou,2018,,1,17,4500000,HoopsHype,False,True,72,26.3,9.4,15.1,0.435,0.397,0.817,3.5,1.6,4.5,1.3,0.1,0.7,1.3
+Jeff Green,DEN,PF,36,Já negociou,,,,,4500000,HoopsHype,False,True,56,19.5,7.8,17.0,0.488,0.288,0.744,1.2,0.8,2.6,0.3,0.3,-3.4,-0.4
+Devin Vassell,SAS,SG,22,Escala de novato,2020,2020,1,11,4437000,HoopsHype,False,True,38,31.0,18.5,24.4,0.439,0.387,0.78,3.6,1.5,3.9,1.1,0.4,0.4,0.7
+Matisse Thybulle,PHI/POR,SF,25,Escala de novato,2019,2019,1,20,4379526,HoopsHype,False,True,71,16.9,4.1,10.6,0.435,0.365,0.679,0.7,0.3,2.0,1.2,0.5,-0.5,0.4
+Jarred Vanderbilt,LAL/UTA,PF,23,Já negociou,2018,,2,41,4374000,HoopsHype,False,True,78,24.1,7.9,13.6,0.548,0.322,0.691,2.4,1.2,7.5,1.1,0.3,1.1,1.5
+James Bouknight,CHO,SG,22,Escala de novato,2021,2021,1,11,4362240,HoopsHype,False,True,34,15.1,5.6,19.5,0.358,0.303,0.667,1.2,0.9,2.1,0.4,0.1,-6.5,-0.6
+Brandon Clarke,MEM,PF,26,Escala de novato,2019,2019,1,21,4343919,HoopsHype,False,True,56,19.5,10.0,17.7,0.656,0.167,0.723,1.3,1.0,5.5,0.6,0.7,2.5,1.3
+Jalen Williams,OKC,SG,21,Escala de novato,2022,2022,1,12,4341480,HoopsHype,False,True,75,30.3,14.1,18.4,0.521,0.356,0.812,3.3,1.6,4.5,1.4,0.5,0.3,1.3
+Grant Williams,BOS,PF,24,Escala de novato,2019,2019,1,22,4306281,HoopsHype,False,True,79,25.9,8.1,13.1,0.454,0.395,0.77,1.7,1.0,4.6,0.5,0.4,-1.1,0.5
+Darius Bazley,OKC/PHO,C,22,Escala de novato,2019,2019,1,23,4264628,HoopsHype,False,True,43,14.3,5.2,16.4,0.454,0.377,0.543,0.9,0.6,3.2,0.5,0.8,-1.0,0.2
+Tyrese Haliburton,IND,PG,22,Escala de novato,2020,2020,1,12,4215120,HoopsHype,False,True,56,33.6,20.7,23.8,0.49,0.4,0.871,10.4,2.5,3.7,1.6,0.4,7.2,4.4
+Nassir Little,POR,SF,22,Escala de novato,2019,2019,1,25,4171548,HoopsHype,False,True,54,18.1,6.6,16.0,0.442,0.367,0.717,0.9,0.7,2.6,0.4,0.4,-3.0,-0.3
+Joshua Primo,SAS,SG,20,Escala de novato,2021,2021,1,12,4144320,ESPN,False,True,4,23.3,7.0,18.2,0.346,0.25,0.778,4.5,2.8,3.3,0.3,0.5,-6.3,-0.1
+Jalen Duren,DET,C,19,Escala de novato,2022,2022,1,13,4124280,HoopsHype,False,True,67,24.9,9.1,14.3,0.648,0.0,0.611,1.1,1.4,8.9,0.7,0.9,-0.8,0.5
+Gorgui Dieng,SAS,C,33,Já negociou,,,,,4105236,HoopsHype,True,True,31,11.5,3.9,17.9,0.385,0.28,0.769,1.7,1.0,3.5,0.1,0.5,-3.9,-0.2
+Danuel House Jr.,PHI,SF,29,Já negociou,2016,,0,0,4105000,ESPN,False,True,56,14.4,4.8,13.8,0.472,0.336,0.75,0.8,0.5,1.7,0.3,0.2,-3.0,-0.2
+Justise Winslow,POR,PF,26,Já negociou,,,,,4097561,HoopsHype,False,True,29,26.8,6.8,14.2,0.409,0.311,0.714,3.4,1.5,5.0,1.0,0.4,-2.8,-0.2
+Dylan Windler,CLE,SF,26,Escala de novato,2019,2019,1,26,4037277,HoopsHype,False,True,3,3.3,1.7,17.9,0.667,0.5,,0.3,0.3,0.0,0.3,0.0,6.7,0.0
+Stanley Johnson,SAS,SF,26,Já negociou,,,,,4022164,HoopsHype,True,True,30,15.6,5.8,15.2,0.533,0.45,0.667,2.2,1.1,3.2,0.5,0.2,-1.0,0.1
+Kira Lewis Jr.,NOP,PG,21,Escala de novato,2020,2020,1,13,4004280,ESPN,False,True,25,9.4,4.6,19.7,0.455,0.441,0.864,0.9,0.4,1.3,0.4,0.1,-0.3,0.1
+George Hill,MIL/IND,PG,36,Já negociou,,,,,4000000,HoopsHype,False,True,46,18.1,5.0,11.3,0.47,0.358,0.764,2.4,0.7,1.8,0.6,0.1,-1.5,0.1
+Terence Davis,SAC,SG,25,Início de carreira,2019,,0,0,4000000,HoopsHype,False,True,64,13.1,6.7,22.2,0.423,0.366,0.791,1.0,0.8,2.2,0.7,0.2,-1.5,0.1
+Chris Duarte,IND,SF,25,Escala de novato,2021,2021,1,13,3936960,HoopsHype,False,True,46,19.5,7.9,19.0,0.369,0.316,0.847,1.4,0.9,2.5,0.5,0.2,-4.5,-0.6
+Alex Len,SAC,C,29,Já negociou,,,,,3918600,HoopsHype,False,True,26,6.2,1.7,14.1,0.533,0.0,0.688,0.5,0.6,2.3,0.2,0.4,-4.0,-0.1
+Ochai Agbaji,UTA,SG,22,Escala de novato,2022,2022,1,14,3918360,HoopsHype,False,True,59,20.5,7.9,15.8,0.427,0.355,0.812,1.1,0.7,2.1,0.3,0.3,-3.0,-0.3
+Jordan Poole,GSW,PG,23,Escala de novato,2019,2019,1,28,3901399,HoopsHype,False,True,82,30.0,20.4,29.2,0.43,0.336,0.87,4.5,3.1,2.7,0.8,0.3,-1.9,0.1
+Keldon Johnson,SAS,SF,23,Escala de novato,2019,2019,1,29,3873024,HoopsHype,False,True,63,32.7,22.0,27.9,0.452,0.329,0.749,2.9,2.1,5.0,0.7,0.2,-1.8,0.1
+James Johnson,IND,PF,35,Já negociou,,,,,3841067,HoopsHype,True,True,18,9.0,2.8,15.7,0.449,0.2,0.5,0.8,0.4,1.7,0.4,0.3,-4.4,-0.1
+Aaron Nesmith,IND,SF,23,Escala de novato,2020,2020,1,14,3804360,HoopsHype,False,True,73,24.9,10.1,16.8,0.427,0.366,0.838,1.3,1.0,3.8,0.8,0.5,-3.0,-0.4
+Moses Moody,GSW,SG,20,Escala de novato,2021,2021,1,14,3740160,HoopsHype,False,True,63,13.0,4.8,14.6,0.476,0.363,0.698,0.8,0.5,1.7,0.3,0.1,-2.6,-0.1
+Mark Williams,CHO,C,21,Escala de novato,2022,2022,1,15,3722040,HoopsHype,False,True,43,19.3,9.0,17.0,0.637,,0.691,0.4,0.9,7.1,0.7,1.0,0.1,0.4
+Cole Anthony,ORL,PG,22,Escala de novato,2020,2020,1,15,3613680,HoopsHype,False,True,60,25.9,13.0,21.5,0.454,0.364,0.894,3.9,1.5,4.8,0.6,0.5,1.3,1.3
+Corey Kispert,WAS,SF,23,Escala de novato,2021,2021,1,15,3552840,HoopsHype,False,True,74,28.3,11.1,14.1,0.497,0.424,0.852,1.2,0.7,2.8,0.4,0.1,-1.5,0.2
+AJ Griffin,ATL,SF,19,Escala de novato,2022,2022,1,16,3536160,HoopsHype,False,True,72,19.5,8.9,17.9,0.465,0.39,0.894,1.0,0.6,2.1,0.6,0.2,-0.8,0.4
+Mike Muscala,BOS/OKC,C,31,Já negociou,,,,,3500000,HoopsHype,False,True,63,15.0,6.1,15.1,0.449,0.391,0.769,0.8,0.4,3.2,0.2,0.4,-0.4,0.4
+Georges Niang,PHI,PF,29,Já negociou,2016,,2,50,3465000,HoopsHype,False,True,78,19.4,8.2,17.0,0.442,0.401,0.867,1.0,0.7,2.4,0.4,0.2,-1.4,0.2
+Chuma Okeke,ORL,SF,24,Escala de novato,2019,2020,1,16,3433320,HoopsHype,False,True,27,19.2,4.7,12.3,0.352,0.302,0.762,1.4,0.6,3.6,0.7,0.4,-1.6,0.1
+Isaiah Stewart,DET,C,21,Escala de novato,2020,2020,1,16,3433320,HoopsHype,False,True,50,28.3,11.3,17.3,0.442,0.327,0.738,1.4,1.4,8.1,0.4,0.7,-2.1,0.0
+Amir Coffey,LAC,SF,25,Início de carreira,2019,,0,0,3395062,HoopsHype,False,True,50,12.5,3.4,13.5,0.386,0.275,0.778,1.1,0.4,1.1,0.1,0.1,-5.0,-0.5
+Alperen Şengün,HOU,C,20,Escala de novato,2021,2021,1,16,3375480,ESPN,False,True,75,28.9,14.8,21.4,0.553,0.333,0.715,3.9,2.6,9.0,0.9,0.9,1.4,1.9
+Tari Eason,HOU,PF,21,Escala de novato,2022,2022,1,17,3359160,HoopsHype,False,True,82,21.5,9.3,19.3,0.448,0.343,0.752,1.1,1.2,6.0,1.2,0.6,-1.7,0.1
+Aleksej Pokusevski,OKC,PF,21,Escala de novato,2020,2020,1,17,3261480,HoopsHype,False,True,34,20.6,8.1,18.3,0.434,0.365,0.629,1.9,1.3,4.7,0.6,1.3,0.0,0.3
+Kevin Porter Jr.,HOU,PG,22,Escala de novato,2019,2019,1,30,3217631,ESPN,False,True,59,34.3,19.2,24.3,0.442,0.366,0.784,5.7,3.2,5.3,1.4,0.3,0.6,1.3
+Trey Murphy III,NOP,SF,22,Escala de novato,2021,2021,1,17,3206640,ESPN,False,True,79,31.0,14.5,16.6,0.484,0.406,0.905,1.4,0.8,3.6,1.1,0.5,1.8,2.3
+Simone Fontecchio,UTA,SF,27,Já negociou,2017,,0,0,3205128,HoopsHype,False,True,52,14.7,6.3,20.2,0.369,0.33,0.795,0.8,0.8,1.7,0.3,0.2,-5.2,-0.6
+Andre Drummond,CHI,C,29,Já negociou,,,,,3200000,HoopsHype,False,True,67,12.7,6.0,21.0,0.606,0.0,0.536,0.5,1.1,6.6,0.7,0.4,-0.8,0.3
+Derrick Jones Jr.,CHI,PF,25,Já negociou,2016,,0,0,3200000,ESPN,False,True,64,14.0,5.0,14.5,0.5,0.338,0.738,0.5,0.4,2.4,0.5,0.6,-0.4,0.3
+Dalen Terry,CHI,SG,20,Escala de novato,2022,2022,1,18,3191400,HoopsHype,False,True,38,5.6,2.2,18.4,0.444,0.259,0.667,0.6,0.2,1.0,0.3,0.1,0.0,0.1
+Sterling Brown,LAL,SF,27,Já negociou,2017,,2,46,3122602,HoopsHype,False,True,4,6.0,0.0,7.0,0.0,0.0,,0.5,0.0,2.0,0.8,0.0,-3.3,0.0
+Josh Green,DAL,SG,22,Escala de novato,2020,2020,1,18,3098400,HoopsHype,False,True,60,25.7,9.1,14.6,0.537,0.402,0.723,1.7,1.2,3.0,0.7,0.1,-2.4,-0.2
+Jake LaRavia,MEM,PF,21,Escala de novato,2022,2022,1,19,3047640,HoopsHype,False,True,35,11.8,3.0,11.7,0.389,0.338,0.778,0.6,0.5,1.8,0.3,0.1,-3.5,-0.2
+Tre Mann,OKC,PG,21,Escala de novato,2021,2021,1,18,3046200,HoopsHype,False,True,67,17.7,7.7,20.7,0.393,0.315,0.764,1.8,0.9,2.3,0.6,0.2,-3.9,-0.6
+Kevin Knox,DET/POR,SF,23,Já negociou,2018,,1,9,3000000,HoopsHype,False,True,63,15.1,6.6,18.4,0.458,0.349,0.767,0.5,0.8,2.8,0.4,0.2,-3.5,-0.4
+Saddiq Bey,DET/ATL,SF,23,Escala de novato,2020,2020,1,19,2959080,HoopsHype,False,True,77,27.6,13.8,20.2,0.422,0.361,0.861,1.5,0.9,4.7,0.9,0.2,-0.3,0.9
+Malaki Branham,SAS,SG,19,Escala de novato,2022,2022,1,20,2925600,HoopsHype,False,True,66,23.5,10.2,19.1,0.44,0.302,0.829,1.9,1.2,2.7,0.5,0.1,-5.2,-1.3
+Joe Wieskamp,TOR,SF,23,Início de carreira,2021,,2,41,2909261,HoopsHype,True,True,9,5.6,1.0,12.8,0.214,0.25,,0.3,0.1,0.4,0.0,0.0,-10.6,-0.1
+Kai Jones,CHO,C,22,Escala de novato,2021,2021,1,19,2909040,HoopsHype,False,True,46,12.0,3.4,12.4,0.558,0.211,0.731,0.3,0.7,2.7,0.4,0.7,-4.0,-0.3
+Andre Iguodala,GSW,PF,39,Já negociou,,,,,2905851,HoopsHype,False,True,8,14.1,2.1,9.4,0.467,0.111,0.667,2.4,1.1,2.1,0.5,0.4,-2.5,0.0
+Austin Rivers,MIN,SG,30,Já negociou,,,,,2905851,HoopsHype,False,True,52,19.5,4.9,10.5,0.435,0.35,0.769,1.4,0.4,1.6,0.5,0.1,-2.8,-0.2
+Bismack Biyombo,PHO,C,30,Já negociou,,,,,2905851,HoopsHype,False,True,61,14.3,4.3,14.0,0.578,,0.357,0.9,0.8,4.3,0.3,1.4,-0.9,0.2
+Blake Griffin,BOS,C,33,Já negociou,,,,,2905851,HoopsHype,False,True,41,13.9,4.1,12.7,0.485,0.348,0.656,1.5,0.5,3.8,0.3,0.2,0.1,0.3
+Markieff Morris,BRK/DAL,PF,33,Já negociou,,,,,2905851,HoopsHype,False,True,35,10.1,3.8,17.2,0.409,0.394,1.0,0.9,0.5,2.0,0.3,0.1,-2.7,-0.1
+Robin Lopez,CLE,C,34,Já negociou,,,,,2905851,HoopsHype,False,True,37,8.1,3.0,16.1,0.64,0.5,0.778,0.5,0.7,1.4,0.1,0.2,-3.0,-0.1
+Serge Ibaka,MIL,C,33,Já negociou,,,,,2905851,HoopsHype,False,True,16,11.6,4.1,16.1,0.481,0.333,0.615,0.3,0.7,2.8,0.1,0.4,-4.5,-0.1
+Taj Gibson,WAS,C,37,Já negociou,,,,,2905851,HoopsHype,False,True,49,9.8,3.4,15.3,0.52,0.333,0.714,0.7,0.5,1.9,0.3,0.2,-3.2,-0.1
+Udonis Haslem,MIA,C,42,Já negociou,,,,,2905851,HoopsHype,False,True,7,10.1,3.9,20.1,0.345,0.333,0.8,0.0,0.1,1.6,0.1,0.3,-12.1,-0.2
+Wesley Matthews,MIL,SF,36,Já negociou,,,,,2905851,HoopsHype,False,True,52,15.8,3.4,9.8,0.363,0.315,0.857,0.7,0.3,2.2,0.4,0.3,-2.7,-0.1
+Precious Achiuwa,TOR,C,23,Escala de novato,2020,2020,1,20,2840160,HoopsHype,False,True,55,20.7,9.2,19.4,0.485,0.269,0.702,0.9,1.1,6.0,0.6,0.5,-2.3,-0.1
+Christian Braun,DEN,SG,21,Escala de novato,2022,2022,1,21,2808600,HoopsHype,False,True,76,15.5,4.7,13.0,0.495,0.354,0.625,0.8,0.5,2.4,0.5,0.2,-2.4,-0.1
+Jordan Nwora,MIL/IND,SF,24,Início de carreira,2020,,2,45,2800000,HoopsHype,False,True,62,19.2,8.7,19.4,0.436,0.408,0.791,1.4,1.1,3.7,0.4,0.2,-2.1,0.0
+Jalen Johnson,ATL,SF,21,Escala de novato,2021,2021,1,20,2792640,HoopsHype,False,True,70,14.9,5.6,16.0,0.491,0.288,0.628,1.2,0.6,4.0,0.5,0.5,0.3,0.6
+Tyrese Maxey,PHI,SG,22,Escala de novato,2020,2020,1,21,2726880,HoopsHype,False,True,60,33.6,20.3,24.1,0.481,0.434,0.845,3.5,1.3,2.9,0.8,0.1,0.6,1.3
+Bruno Fernando,HOU/ATL,C,24,Início de carreira,2019,,2,34,2717391,HoopsHype,False,True,39,10.4,3.9,16.3,0.527,0.0,0.7,0.8,0.6,3.5,0.2,0.9,-2.0,0.0
+Walker Kessler,UTA,C,21,Escala de novato,2022,2022,1,22,2696400,HoopsHype,False,True,74,23.0,9.2,13.3,0.72,0.333,0.516,0.9,0.8,8.4,0.4,2.3,2.9,2.1
+Keon Johnson,POR,SG,20,Escala de novato,2021,2021,1,21,2681040,HoopsHype,False,True,40,10.4,4.7,25.0,0.376,0.346,0.659,1.5,1.1,1.1,0.5,0.2,-5.4,-0.4
+Charles Bassey,SAS,C,22,Início de carreira,2021,,2,53,2674742,HoopsHype,False,True,35,14.5,5.7,15.6,0.644,0.375,0.595,1.3,1.2,5.5,0.5,0.9,0.6,0.3
+Matthew Dellavedova,SAC,PG,32,Já negociou,,,,,2628597,HoopsHype,False,True,32,6.7,1.5,12.7,0.34,0.333,0.571,1.3,0.3,0.4,0.2,0.0,-5.2,-0.2
+Trey Lyles,SAC,PF,27,Já negociou,,,,,2625000,HoopsHype,False,True,74,16.9,7.6,18.1,0.458,0.363,0.815,0.9,0.9,4.1,0.4,0.4,-1.0,0.3
+Zeke Nnaji,DEN,PF,22,Escala de novato,2020,2020,1,22,2617800,HoopsHype,False,True,53,13.7,5.2,15.2,0.561,0.262,0.645,0.3,0.6,2.6,0.3,0.4,-3.7,-0.3
+David Roddy,MEM,PF,21,Escala de novato,2022,2022,1,23,2588640,HoopsHype,False,True,70,18.0,6.7,16.7,0.429,0.307,0.631,0.8,0.8,2.8,0.4,0.3,-3.9,-0.6
+Isaiah Jackson,IND,C,21,Escala de novato,2021,2021,1,22,2573760,HoopsHype,False,True,63,16.5,7.2,17.4,0.563,0.143,0.651,0.8,0.8,4.5,0.5,1.5,-0.8,0.3
+MarJon Beauchamp,MIL,SF,22,Escala de novato,2022,2022,1,24,2485200,HoopsHype,False,True,52,13.5,5.1,18.3,0.395,0.331,0.73,0.7,0.9,2.2,0.4,0.1,-4.8,-0.5
+Usman Garuba,HOU,C,20,Escala de novato,2021,2021,1,23,2471160,HoopsHype,False,True,75,12.9,3.0,10.5,0.486,0.407,0.617,0.9,0.6,4.1,0.6,0.4,-1.4,0.2
+Frank Kaminsky,HOU/ATL,C,29,Já negociou,,,,,2463490,HoopsHype,False,True,36,6.5,2.5,14.1,0.492,0.394,0.875,0.9,0.3,1.4,0.2,0.1,2.8,0.3
+Montrezl Harrell,PHI,C,29,Já negociou,,,,,2463490,HoopsHype,False,True,57,11.9,5.6,18.9,0.598,0.0,0.693,0.6,0.6,2.8,0.3,0.4,-1.3,0.1
+Raul Neto,CLE,PG,30,Já negociou,,,,,2463490,HoopsHype,False,True,48,10.5,3.3,13.2,0.518,0.286,0.912,1.6,0.5,1.0,0.4,0.1,-0.2,0.2
+Willy Hernangómez,NOP,C,28,Já negociou,,,,,2443581,ESPN,False,True,38,12.1,6.9,23.8,0.527,0.273,0.779,0.9,1.0,4.7,0.4,0.3,0.3,0.3
+Blake Wesley,SAS,SG,19,Escala de novato,2022,2022,1,25,2385480,HoopsHype,False,True,37,18.1,5.0,18.5,0.321,0.385,0.591,2.7,1.8,2.2,0.7,0.1,-9.6,-1.3
+Josh Christopher,HOU,SG,21,Escala de novato,2021,2021,1,24,2372160,HoopsHype,False,True,64,12.3,5.8,21.9,0.465,0.236,0.75,1.1,0.9,1.1,0.5,0.2,-4.3,-0.5
+Isaiah Roby,SAS,PF,24,Início de carreira,2019,,2,45,2330681,HoopsHype,True,True,42,11.3,4.1,17.8,0.432,0.3,0.488,0.9,0.7,2.5,0.4,0.2,-4.6,-0.3
+Lindy Waters III,OKC,SG,25,Início de carreira,2020,,0,0,2316876,HoopsHype,False,True,41,13.0,5.2,15.5,0.393,0.358,0.8,0.7,0.2,1.8,0.3,0.3,0.1,0.3
+Immanuel Quickley,NYK,SG,23,Escala de novato,2020,2020,1,25,2316240,HoopsHype,False,True,81,28.9,14.9,20.9,0.448,0.37,0.819,3.4,1.2,4.2,1.0,0.2,1.7,2.1
+Wendell Moore Jr.,MIN,SG,21,Escala de novato,2022,2022,1,26,2306520,ESPN,False,True,29,5.3,1.4,14.9,0.419,0.118,0.8,0.6,0.3,0.6,0.3,0.2,-2.4,0.0
+John Konchar,MEM,SF,26,Início de carreira,2019,,0,0,2300000,HoopsHype,False,True,72,20.8,5.1,10.4,0.431,0.339,0.778,1.4,0.5,4.3,1.1,0.3,0.5,0.9
+Bryn Forbes,MIN,SG,29,Já negociou,2016,,0,0,2298385,HoopsHype,False,True,25,10.7,3.6,16.2,0.361,0.304,1.0,0.7,0.5,0.6,0.3,0.1,-6.3,-0.3
+Damian Jones,LAL/UTA,C,27,Já negociou,2016,,1,30,2298385,HoopsHype,False,True,41,11.6,3.5,10.7,0.64,0.588,0.759,0.4,0.6,3.0,0.2,0.5,-1.7,0.0
+Rodney McGruder,DET,SG,31,Já negociou,,,,,2298385,HoopsHype,False,True,32,16.4,5.7,14.0,0.408,0.423,0.818,0.9,0.3,2.3,0.5,0.0,-1.5,0.1
+Quentin Grimes,NYK,SG,22,Escala de novato,2021,2021,1,25,2277000,HoopsHype,False,True,71,29.9,11.3,14.4,0.468,0.386,0.796,2.1,1.0,3.2,0.7,0.4,-0.1,1.0
+Saben Lee,PHI/PHO,PG,23,Início de carreira,2020,,2,38,2266640,HoopsHype,False,True,25,14.9,6.0,19.5,0.405,0.367,0.737,2.7,1.0,1.8,0.8,0.0,-1.8,0.0
+Andrew Nembhard,IND,SG,23,Início de carreira,2022,,2,31,2244111,HoopsHype,False,True,75,27.6,9.5,16.1,0.441,0.35,0.79,4.5,1.7,2.7,0.9,0.2,-3.2,-0.6
+Nikola Jović,MIA,PF,19,Escala de novato,2022,2022,1,27,2239920,ESPN,False,True,15,13.6,5.5,19.0,0.406,0.229,0.947,0.7,0.7,2.1,0.5,0.1,-3.4,-0.1
+Payton Pritchard,BOS,PG,25,Escala de novato,2020,2020,1,26,2239200,HoopsHype,False,True,48,13.4,5.6,19.8,0.412,0.364,0.75,1.3,0.8,1.8,0.3,0.0,-3.4,-0.2
+Vlatko Čančar,DEN,PF,25,Já negociou,2017,,2,49,2234359,ESPN,False,True,60,14.8,5.0,13.8,0.476,0.374,0.927,1.3,0.6,2.1,0.4,0.2,-1.8,0.0
+Patrick Baldwin Jr.,GSW,SF,20,Escala de novato,2022,2022,1,28,2226000,ESPN,False,True,31,7.3,3.9,22.8,0.394,0.381,0.667,0.4,0.4,1.3,0.2,0.1,-2.1,0.0
+TyTy Washington Jr.,HOU,PG,21,Escala de novato,2022,2022,1,29,2210040,ESPN,False,True,31,14.0,4.7,17.4,0.363,0.238,0.556,1.5,0.5,1.5,0.5,0.1,-6.3,-0.5
+Bones Hyland,DEN/LAC,PG,22,Escala de novato,2021,2021,1,26,2201520,HoopsHype,False,True,56,19.4,11.8,28.0,0.399,0.371,0.843,3.1,1.5,2.4,0.7,0.3,-0.8,0.3
+Bol Bol,ORL,PF,23,Início de carreira,2019,,2,44,2200000,HoopsHype,False,True,70,21.5,9.1,18.2,0.546,0.265,0.759,1.0,1.6,5.8,0.4,1.2,-0.9,0.4
+Peyton Watson,DEN,SG,20,Escala de novato,2022,2022,1,30,2193960,HoopsHype,False,True,23,8.1,3.3,17.7,0.492,0.429,0.55,0.5,0.3,1.6,0.1,0.5,-2.8,0.0
+Udoka Azubuike,UTA,C,23,Escala de novato,2020,2020,1,27,2174880,HoopsHype,False,True,36,10.0,3.5,11.5,0.819,,0.35,0.3,0.5,3.3,0.2,0.4,-0.6,0.1
+Jaden McDaniels,MIN,SF,22,Escala de novato,2020,2020,1,28,2161440,HoopsHype,False,True,79,30.6,12.1,15.8,0.517,0.398,0.736,1.9,1.4,3.9,0.9,1.0,-1.2,0.5
+Jordan McLaughlin,MIN,PG,26,Já negociou,2018,,0,0,2160000,HoopsHype,False,True,43,15.8,3.7,11.7,0.421,0.308,0.833,3.4,0.8,1.4,0.7,0.1,-0.7,0.2
+Malachi Flynn,TOR,PG,24,Escala de novato,2020,2020,1,29,2145720,HoopsHype,False,True,53,13.0,4.6,17.4,0.36,0.353,0.758,1.3,0.5,1.4,0.4,0.1,-4.1,-0.4
+Cam Thomas,BRK,SG,21,Escala de novato,2021,2021,1,27,2138160,HoopsHype,False,True,57,16.6,10.6,27.8,0.441,0.383,0.868,1.4,1.1,1.7,0.4,0.1,-2.7,-0.2
+Damion Lee,PHO,SG,30,Já negociou,2016,,0,0,2133278,HoopsHype,False,True,74,20.4,8.2,16.3,0.442,0.445,0.904,1.3,1.1,3.0,0.4,0.1,-1.7,0.1
+Juan Toscano-Anderson,LAL/UTA,SF,29,Já negociou,,,,,2133278,HoopsHype,False,True,52,13.5,3.0,11.3,0.448,0.186,0.792,1.3,0.7,2.4,0.3,0.2,-3.8,-0.3
+Luke Kornet,BOS,C,27,Já negociou,2017,,0,0,2133278,HoopsHype,False,True,69,11.7,3.8,11.5,0.665,0.231,0.821,0.8,0.4,2.9,0.2,0.7,1.0,0.6
+Desmond Bane,MEM,SG,24,Escala de novato,2020,2020,1,30,2130240,HoopsHype,False,True,58,31.7,21.5,26.1,0.479,0.408,0.883,4.4,2.2,5.0,1.0,0.4,3.5,2.5
+Jaden Springer,PHI,SG,20,Escala de novato,2021,2021,1,28,2125200,HoopsHype,False,True,16,5.6,2.6,20.8,0.486,0.4,0.75,0.5,0.2,0.9,0.4,0.2,0.3,0.1
+Day'Ron Sharpe,BRK,C,21,Escala de novato,2021,2021,1,29,2109480,HoopsHype,False,True,48,11.5,4.7,19.0,0.544,0.545,0.636,0.8,0.9,4.2,0.3,0.7,-2.3,0.0
+Santi Aldama,MEM,PF,22,Escala de novato,2021,2021,1,30,2094240,ESPN,False,True,77,21.8,9.0,16.0,0.47,0.353,0.75,1.3,0.8,4.8,0.6,0.6,0.5,1.1
+Frank Ntilikina,DAL,SG,24,Já negociou,2017,,1,8,2036318,HoopsHype,False,True,47,12.9,2.9,13.1,0.364,0.254,0.667,1.2,0.6,1.3,0.3,0.1,-6.7,-0.7
+Tony Bradley,CHI,C,25,Já negociou,2017,,1,28,2036318,HoopsHype,False,True,12,2.8,1.6,19.8,0.5,0.6,1.0,0.1,0.1,0.9,0.1,0.1,4.9,0.1
+Caleb Houstan,ORL,SF,20,Início de carreira,2022,,2,32,2000000,HoopsHype,False,True,51,15.9,3.8,11.0,0.363,0.338,0.833,0.6,0.4,1.9,0.2,0.1,-4.0,-0.4
+Garrison Mathews,HOU/ATL,SG,26,Início de carreira,2019,,0,0,2000000,HoopsHype,False,True,54,12.7,4.8,14.7,0.363,0.35,0.906,0.5,0.4,1.4,0.4,0.1,-2.4,-0.1
+Jaylin Williams,OKC,C,20,Início de carreira,2022,,2,34,2000000,HoopsHype,False,True,49,18.7,5.9,13.5,0.436,0.407,0.704,1.6,0.8,4.9,0.6,0.2,-1.7,0.1
+Jeremiah Robinson-Earl,OKC,PF,22,Início de carreira,2021,,2,32,2000000,HoopsHype,False,True,43,18.9,6.8,14.6,0.444,0.333,0.833,1.0,0.4,4.2,0.6,0.3,-1.5,0.1
+Kenrich Williams,OKC,PF,28,Já negociou,2018,,0,0,2000000,HoopsHype,False,True,53,22.8,8.0,13.7,0.517,0.373,0.436,2.0,0.6,4.9,0.8,0.3,0.5,0.8
+Shake Milton,PHI,SG,26,Já negociou,2018,,2,54,1997718,HoopsHype,False,True,76,20.6,8.4,18.5,0.479,0.378,0.853,3.2,1.2,2.5,0.3,0.2,-2.0,0.0
+Aaron Holiday,ATL,PG,26,Já negociou,2018,,1,23,1968175,HoopsHype,False,True,63,13.4,3.9,13.4,0.418,0.409,0.844,1.4,0.6,1.2,0.6,0.2,-2.0,0.0
+Drew Eubanks,POR,C,25,Já negociou,2018,,0,0,1968175,HoopsHype,False,True,78,20.3,6.6,12.5,0.641,0.389,0.664,1.3,0.9,5.4,0.5,1.3,0.1,0.8
+Edmond Sumner,BRK,SG,27,Já negociou,2017,,2,52,1968175,HoopsHype,False,True,53,13.9,7.1,22.1,0.461,0.356,0.917,1.3,0.9,1.5,0.6,0.2,-2.6,-0.1
+Josh Okogie,PHO,SG,24,Já negociou,2018,,1,20,1968175,HoopsHype,False,True,72,18.8,7.3,17.7,0.391,0.335,0.724,1.5,0.9,3.5,0.8,0.5,-0.2,0.6
+Theo Pinson,DAL,SG,27,Já negociou,2018,,0,0,1968175,HoopsHype,False,True,40,8.1,2.4,14.7,0.356,0.355,0.846,1.2,0.3,1.6,0.2,0.0,-3.4,-0.1
+Thomas Bryant,DEN/LAL,C,25,Já negociou,2017,,2,42,1968175,HoopsHype,False,True,59,18.3,9.8,18.2,0.623,0.441,0.738,0.5,0.6,5.7,0.3,0.5,0.6,0.7
+Yuta Watanabe,BRK,SF,28,Já negociou,2018,,0,0,1968175,HoopsHype,False,True,58,16.0,5.6,13.1,0.491,0.444,0.723,0.8,0.4,2.4,0.4,0.3,-0.6,0.3
+Daniel Gafford,WAS,C,24,Início de carreira,2019,,2,38,1930681,HoopsHype,False,True,78,20.6,9.0,15.2,0.732,,0.679,1.1,1.1,5.6,0.4,1.3,1.0,1.2
+Dean Wade,CLE,PF,26,Início de carreira,2019,,0,0,1930681,HoopsHype,False,True,44,20.3,4.7,10.2,0.412,0.354,0.652,0.8,0.4,3.4,0.6,0.5,-0.7,0.3
+Jalen McDaniels,PHI/CHO,SF,25,Início de carreira,2019,,2,52,1930681,HoopsHype,False,True,80,23.9,9.4,17.2,0.455,0.332,0.841,1.6,1.2,4.3,1.0,0.4,-2.1,-0.1
+Jaylen Nowell,MIN,SG,23,Início de carreira,2019,,2,43,1930681,HoopsHype,False,True,65,19.3,10.8,25.0,0.448,0.289,0.778,2.0,1.0,2.6,0.6,0.1,-2.5,-0.2
+Naz Reid,MIN,C,23,Início de carreira,2019,,0,0,1930681,HoopsHype,False,True,68,18.4,11.5,24.8,0.537,0.346,0.677,1.1,1.4,4.9,0.6,0.8,1.0,1.0
+Terance Mann,LAC,SG,26,Início de carreira,2019,,2,48,1930681,HoopsHype,False,True,81,23.1,8.8,15.3,0.519,0.389,0.78,2.3,1.0,3.4,0.5,0.3,-0.2,0.8
+Chimezie Metu,SAC,PF,25,Já negociou,2018,,2,49,1910860,HoopsHype,False,True,66,10.4,4.9,17.6,0.589,0.237,0.74,0.6,0.5,3.0,0.3,0.3,-0.1,0.3
+Davon Reed,DEN/LAL,SG,27,Já negociou,2017,,2,32,1902133,HoopsHype,False,True,43,8.0,2.1,14.5,0.333,0.37,0.667,0.5,0.5,1.4,0.3,0.1,-5.3,-0.3
+KZ Okpala,SAC,PF,23,Início de carreira,2019,,2,32,1902133,HoopsHype,False,True,35,7.1,1.3,8.4,0.421,0.333,0.875,0.4,0.2,1.0,0.2,0.2,-3.2,-0.1
+Xavier Tillman Sr.,MEM,C,24,Início de carreira,2020,,2,35,1901625,ESPN,False,True,61,19.3,7.0,13.7,0.614,0.267,0.551,1.6,0.7,5.0,1.0,0.5,1.9,1.2
+Théo Maledon,CHO,PG,21,Início de carreira,2020,,2,34,1900000,ESPN,False,True,44,19.4,6.7,17.0,0.402,0.295,0.851,3.5,1.3,2.8,0.8,0.3,-2.5,-0.1
+Keita Bates-Diop,SAS,PF,27,Já negociou,2018,,2,48,1878720,HoopsHype,False,True,67,21.7,9.7,16.7,0.508,0.394,0.793,1.5,0.8,3.7,0.7,0.3,-0.6,0.5
+Moritz Wagner,ORL,C,25,Já negociou,2018,,1,25,1878720,HoopsHype,False,True,57,19.5,10.5,21.1,0.5,0.313,0.841,1.5,1.2,4.5,0.6,0.2,0.6,0.7
+Thanasis Antetokounmpo,MIL,PF,30,Já negociou,,,,,1878720,HoopsHype,False,True,37,5.6,1.4,13.8,0.435,0.0,0.5,0.4,0.3,1.2,0.1,0.1,-7.6,-0.3
+Wenyen Gabriel,LAL,C,25,Já negociou,2018,,0,0,1878720,HoopsHype,False,True,68,15.1,5.5,14.1,0.596,0.278,0.619,0.5,0.7,4.2,0.4,0.5,-2.2,-0.1
+Oshae Brissett,IND,PF,24,Início de carreira,2019,,0,0,1846738,HoopsHype,False,True,65,16.7,6.1,16.1,0.386,0.31,0.717,0.7,0.5,3.4,0.5,0.2,-3.2,-0.3
+Anthony Gill,WAS,PF,30,Já negociou,2016,,0,0,1836090,HoopsHype,False,True,59,10.6,3.3,12.3,0.538,0.138,0.731,0.6,0.3,1.7,0.1,0.2,-3.3,-0.2
+Dennis Schröder,LAL,PG,29,Já negociou,,,,,1836090,ESPN,False,True,66,30.1,12.6,18.6,0.415,0.329,0.857,4.5,1.7,2.5,0.8,0.2,-2.9,-0.4
+Dennis Smith Jr.,CHO,PG,25,Já negociou,2017,,1,9,1836090,ESPN,False,True,54,25.7,8.8,17.6,0.412,0.216,0.736,4.8,1.5,3.1,1.4,0.5,-2.2,-0.1
+Isaiah Joe,OKC,SG,23,Início de carreira,2020,,2,49,1836090,HoopsHype,False,True,73,19.1,9.5,17.7,0.441,0.409,0.82,1.2,0.5,2.4,0.7,0.1,0.9,1.0
+Juancho Hernangómez,TOR,PF,27,Já negociou,2016,,1,15,1836090,ESPN,False,True,42,14.6,2.9,9.4,0.421,0.254,0.563,0.6,0.4,2.9,0.4,0.1,-3.3,-0.2
+Justin Jackson,BOS,SF,27,Já negociou,2017,,1,15,1836090,HoopsHype,False,True,23,4.7,0.9,12.2,0.259,0.25,0.5,0.4,0.1,0.7,0.2,0.2,-2.6,0.0
+Nathan Knight,MIN,C,25,Início de carreira,2020,,0,0,1836090,HoopsHype,False,True,38,7.7,3.7,18.7,0.568,0.364,0.684,0.3,0.6,1.5,0.3,0.2,-3.2,-0.1
+Ryan Arcidiacono,NYK/POR,PG,28,Já negociou,2016,,0,0,1836090,HoopsHype,False,True,20,8.6,1.3,11.1,0.243,0.348,,1.2,0.4,0.8,0.3,0.0,-8.8,-0.3
+Svi Mykhailiuk,NYK/CHO,SF,25,Já negociou,2018,,2,47,1836090,ESPN,False,True,32,14.6,6.9,19.3,0.445,0.424,0.667,1.7,0.8,1.7,0.5,0.1,-0.1,0.2
+T.J. Warren,BRK/PHO,PF,29,Já negociou,,,,,1836090,ESPN,False,True,42,16.4,7.5,19.5,0.489,0.328,0.8,1.0,0.5,2.9,0.5,0.3,-2.0,0.0
+Troy Brown Jr.,LAL,SF,23,Já negociou,2018,,1,15,1836090,ESPN,False,True,76,24.5,7.1,12.1,0.43,0.381,0.872,1.3,0.6,4.1,0.8,0.2,-1.0,0.5
+Gabe Vincent,MIA,PG,26,Já negociou,2018,,0,0,1815677,HoopsHype,False,True,68,25.9,9.4,17.5,0.402,0.334,0.872,2.5,1.4,2.1,0.9,0.1,-3.4,-0.6
+Javonte Green,CHI,SF,29,Já negociou,,,,,1815677,HoopsHype,False,True,32,15.0,5.2,13.6,0.565,0.371,0.667,0.7,0.6,2.8,0.8,0.7,1.4,0.4
+Max Strus,MIA,SF,26,Início de carreira,2019,,0,0,1815677,HoopsHype,False,True,80,28.4,11.5,17.6,0.41,0.35,0.876,2.1,0.9,3.2,0.5,0.2,-1.7,0.2
+Herbert Jones,NOP,PF,24,Início de carreira,2021,,2,35,1785000,ESPN,False,True,66,29.6,9.8,14.5,0.469,0.335,0.764,2.5,1.3,4.1,1.6,0.6,-0.3,0.8
+Kenyon Martin Jr.,HOU,SF,22,Início de carreira,2020,,2,52,1782621,ESPN,False,True,82,28.0,12.7,16.4,0.569,0.315,0.68,1.5,1.1,5.5,0.5,0.4,-0.7,0.7
+Lamar Stevens,CLE,SF,25,Início de carreira,2020,,0,0,1782621,HoopsHype,False,True,62,18.1,5.3,13.6,0.448,0.316,0.702,0.5,0.4,3.3,0.4,0.3,-2.8,-0.2
+Naji Marshall,NOP,SF,25,Início de carreira,2020,,0,0,1782621,HoopsHype,False,True,77,23.3,9.1,17.8,0.433,0.303,0.789,2.5,1.3,3.6,0.7,0.2,-1.9,0.1
+Nick Richards,CHO,C,25,Início de carreira,2020,,2,42,1782621,HoopsHype,False,True,65,18.7,8.2,15.6,0.629,1.0,0.749,0.6,0.9,6.4,0.2,1.1,-1.3,0.2
+Paul Reed,PHI,C,23,Início de carreira,2020,,2,58,1782621,HoopsHype,False,True,69,10.9,4.2,16.4,0.593,0.167,0.745,0.4,0.7,3.8,0.7,0.7,-0.1,0.4
+Tre Jones,SAS,PG,23,Início de carreira,2020,,2,41,1782621,HoopsHype,False,True,68,29.2,12.9,19.3,0.459,0.285,0.86,6.6,1.6,3.6,1.3,0.1,-1.0,0.5
+Vernon Carey Jr.,WAS,C,21,Início de carreira,2020,,2,32,1782621,ESPN,False,True,11,2.5,0.5,16.9,0.25,,1.0,0.3,0.2,1.0,0.2,0.2,-5.0,0.0
+Haywood Highsmith,MIA,PF,26,Já negociou,2018,,0,0,1752638,HoopsHype,False,True,54,17.9,4.4,12.5,0.431,0.339,0.464,0.8,0.8,3.5,0.7,0.3,-3.1,-0.3
+Omer Yurtseven,MIA,C,24,Início de carreira,2020,,0,0,1752638,HoopsHype,False,True,9,9.2,4.4,18.0,0.593,0.429,0.833,0.2,0.4,2.6,0.2,0.2,-3.9,0.0
+Leandro Bolmaro,UTA,SF,22,Escala de novato,2020,2021,1,23,1709300,HoopsHype,False,True,14,4.9,0.4,16.6,0.15,0.0,,0.5,0.5,0.5,0.2,0.1,-14.7,-0.2
+Terry Taylor,CHI/IND,PF,23,Início de carreira,2021,,0,0,1703902,HoopsHype,False,True,31,8.5,2.9,14.2,0.52,0.263,0.545,0.3,0.3,1.5,0.1,0.2,-4.1,-0.1
+Jared Butler,OKC,PG,22,Início de carreira,2021,,2,40,1674655,HoopsHype,False,True,6,12.8,6.2,20.1,0.469,0.5,,1.3,0.8,0.7,0.8,0.0,-2.6,0.0
+Jericho Sims,NYK,C,24,Início de carreira,2021,,2,58,1639842,HoopsHype,False,True,52,15.6,3.4,7.4,0.776,0.0,0.75,0.5,0.5,4.7,0.3,0.5,-0.5,0.3
+Kessler Edwards,BRK/SAC,SF,22,Início de carreira,2021,,2,44,1637966,HoopsHype,False,True,36,10.7,2.8,12.7,0.387,0.309,0.733,0.6,0.4,1.7,0.4,0.2,-3.9,-0.2
+Sam Hauser,BOS,SF,25,Início de carreira,2021,,0,0,1637966,HoopsHype,False,True,80,16.1,6.4,14.7,0.455,0.418,0.706,0.9,0.4,2.6,0.4,0.3,1.0,1.0
+Isaiah Todd,WAS,PF,21,Início de carreira,2021,,2,31,1575000,HoopsHype,False,True,6,10.2,1.5,15.6,0.158,0.1,1.0,0.7,0.3,2.0,0.2,0.0,-14.2,-0.2
+Aaron Wiggins,OKC,SG,24,Início de carreira,2021,,2,55,1563518,HoopsHype,False,True,70,18.5,6.8,14.5,0.512,0.393,0.831,1.1,0.8,3.0,0.6,0.2,-2.1,0.0
+Austin Reaves,LAL,SG,24,Início de carreira,2021,,0,0,1563518,HoopsHype,False,True,64,28.8,13.0,16.2,0.529,0.398,0.864,3.4,1.5,3.0,0.5,0.3,0.7,1.2
+Ayo Dosunmu,CHI,SG,23,Início de carreira,2021,,2,38,1563518,HoopsHype,False,True,80,26.2,8.6,14.9,0.493,0.312,0.805,2.6,1.2,2.8,0.8,0.3,-2.5,-0.2
+Brandon Boston Jr.,LAC,SF,21,Início de carreira,2021,,2,51,1563518,ESPN,False,True,22,11.3,6.5,26.5,0.418,0.414,0.763,0.9,0.5,1.4,0.4,0.0,-2.2,0.0
+Daishen Nix,HOU,PG,20,Início de carreira,2021,,0,0,1563518,HoopsHype,False,True,57,16.0,4.0,15.4,0.342,0.286,0.667,2.3,1.5,1.7,0.5,0.1,-6.5,-1.0
+Dalano Banton,TOR,PG,23,Início de carreira,2021,,2,46,1563518,HoopsHype,False,True,31,9.0,4.6,24.2,0.423,0.294,0.708,1.2,0.6,1.5,0.4,0.4,-0.5,0.1
+Duane Washington Jr.,PHO,SG,22,Início de carreira,2021,,0,0,1563518,ESPN,False,True,31,12.7,7.9,32.5,0.367,0.36,0.667,2.0,1.1,1.2,0.2,0.1,-4.6,-0.3
+Greg Brown III,POR,PF,21,Início de carreira,2021,,2,43,1563518,ESPN,False,True,16,5.8,1.8,18.4,0.393,0.143,0.417,0.2,0.4,1.2,0.3,0.3,-8.5,-0.2
+Isaiah Livers,DET,PF,24,Início de carreira,2021,,2,42,1563518,HoopsHype,False,True,52,23.1,6.7,11.9,0.417,0.365,0.821,0.8,0.6,2.8,0.5,0.5,-2.4,-0.1
+JT Thor,CHO,PF,20,Início de carreira,2021,,2,37,1563518,HoopsHype,False,True,69,14.0,3.8,13.1,0.399,0.317,0.702,0.5,0.6,2.2,0.3,0.3,-4.7,-0.7
+Jason Preston,LAC,PG,23,Início de carreira,2021,,2,33,1563518,HoopsHype,False,True,14,8.9,2.9,18.3,0.439,0.278,0.0,1.9,0.7,1.6,0.1,0.0,-2.6,0.0
+Jock Landale,PHO,C,27,Já negociou,2018,,0,0,1563518,HoopsHype,False,True,69,14.2,6.6,19.3,0.528,0.25,0.752,1.0,0.9,4.1,0.2,0.4,-1.1,0.2
+Jose Alvarado,NOP,PG,24,Início de carreira,2021,,0,0,1563518,HoopsHype,False,True,61,21.5,9.0,19.8,0.411,0.336,0.813,3.0,1.3,2.3,1.1,0.2,-1.2,0.3
+Marko Simonovic,CHI,C,23,Início de carreira,2020,,2,44,1563518,HoopsHype,False,True,7,2.9,0.9,17.4,0.286,0.25,0.5,0.0,0.0,0.3,0.0,0.0,-14.4,-0.1
+Miles McBride,NYK,PG,22,Início de carreira,2021,,2,36,1563518,HoopsHype,False,True,64,11.9,3.5,14.6,0.358,0.299,0.667,1.1,0.4,0.8,0.6,0.1,-2.3,-0.1
+Trendon Watford,POR,PF,22,Início de carreira,2021,,0,0,1563518,HoopsHype,False,True,62,19.1,7.4,16.1,0.56,0.391,0.72,2.1,1.1,3.8,0.5,0.2,-1.8,0.1
+Vit Krejci,ATL,PG,22,Início de carreira,2020,,2,37,1563518,HoopsHype,False,True,29,5.7,1.2,10.9,0.405,0.238,0.5,0.6,0.2,0.9,0.2,0.0,-3.6,-0.1
+Christian Koloko,TOR,C,22,Início de carreira,2022,,2,33,1500000,HoopsHype,False,True,58,13.8,3.1,10.4,0.48,0.083,0.627,0.5,0.3,2.9,0.4,1.0,-3.5,-0.3
+Bryce McGowens,CHO,SG,20,Início de carreira,2022,,2,40,1461055,HoopsHype,False,True,46,17.1,5.3,15.0,0.396,0.325,0.75,1.2,0.9,2.0,0.3,0.1,-6.0,-0.8
+Jordan Goodwin,WAS,PG,24,Início de carreira,2021,,0,0,1280206,HoopsHype,False,True,62,17.8,6.6,17.3,0.448,0.322,0.768,2.7,0.9,3.3,0.9,0.4,0.7,0.8
+Kennedy Chandler,MEM,PG,20,Início de carreira,2022,,2,38,1200000,HoopsHype,False,True,36,7.8,2.2,15.8,0.422,0.133,0.462,1.6,0.5,1.1,0.3,0.1,-2.7,0.0
+Noah Vonleh,BOS,C,27,Já negociou,,,,,1160955,HoopsHype,False,True,23,7.4,1.1,9.2,0.458,0.25,1.0,0.3,0.5,2.1,0.1,0.3,-6.3,-0.2
+Sandro Mamukelashvili,SAS/MIL,C,23,Início de carreira,2021,,2,54,1116112,HoopsHype,False,True,43,15.3,6.1,18.2,0.422,0.303,0.684,1.4,0.8,4.3,0.3,0.3,-2.4,-0.1
+Sam Merrill,CLE,SG,26,Início de carreira,2020,,2,60,1105522,HoopsHype,False,True,5,11.8,5.0,17.3,0.409,0.278,1.0,1.0,0.0,1.8,0.8,0.0,1.2,0.0
+Jabari Walker,POR,SF,20,Início de carreira,2022,,2,57,1017781,HoopsHype,False,True,56,11.1,3.9,17.3,0.419,0.286,0.756,0.6,0.5,2.3,0.2,0.2,-6.1,-0.6
+Jaden Hardy,DAL,SG,20,Início de carreira,2022,,2,37,1017781,HoopsHype,False,True,48,14.8,8.8,26.4,0.438,0.404,0.823,1.4,1.0,1.9,0.4,0.1,-2.3,0.0
+Josh Minott,MIN,SF,20,Início de carreira,2022,,2,45,1017781,HoopsHype,False,True,15,6.4,3.1,18.9,0.5,0.333,1.0,0.3,0.2,1.7,0.3,0.4,-1.6,0.0
+Max Christie,LAL,SG,19,Início de carreira,2022,,2,35,1017781,HoopsHype,False,True,41,12.5,3.1,10.4,0.415,0.419,0.875,0.5,0.3,1.8,0.2,0.2,-3.1,-0.1
+Ryan Rollins,GSW,PG,20,Início de carreira,2022,,2,44,1017781,HoopsHype,False,True,12,5.2,1.9,26.1,0.35,0.333,1.0,0.5,1.3,1.0,0.1,0.1,-15.0,-0.2
+Tyrese Martin,ATL,SG,23,Início de carreira,2022,,2,51,1017781,HoopsHype,False,True,16,4.1,1.3,16.5,0.391,0.143,1.0,0.1,0.1,0.8,0.1,0.0,-7.4,-0.1
+Eugene Omoruyi,DET/OKC,SF,25,Início de carreira,2021,,0,0,1013119,HoopsHype,False,False,40,16.1,7.0,19.3,0.443,0.281,0.68,0.7,0.9,2.8,0.7,0.1,-4.4,-0.4
+Kris Dunn,UTA,PG,28,Já negociou,2016,,1,5,1000001,HoopsHype,False,False,22,25.8,13.2,20.2,0.537,0.472,0.774,5.6,1.6,4.5,1.1,0.5,2.4,0.6
+Kenneth Lofton Jr.,MEM,PF,20,Início de carreira,2022,,0,0,1000000,ESPN,False,False,24,7.3,5.0,27.6,0.527,0.353,0.593,0.8,0.5,2.1,0.2,0.1,-0.4,0.1
+Admiral Schofield,ORL,PF,25,Início de carreira,2019,,2,42,877940,HoopsHype,False,False,37,12.2,4.2,14.1,0.451,0.324,0.913,0.8,0.4,1.7,0.2,0.1,-2.9,-0.1
+Justin Champagnie,BOS/TOR,SF,21,Início de carreira,2021,,0,0,853241,HoopsHype,False,False,5,6.8,2.2,19.2,0.333,0.2,,0.8,0.0,1.6,0.2,0.0,-7.9,-0.1
+Trevelin Queen,IND,SG,25,Início de carreira,2020,,0,0,838891,HoopsHype,False,False,7,10.0,3.0,22.9,0.241,0.133,1.0,0.9,1.0,2.4,0.3,0.7,-7.2,-0.1
+Moses Brown,BRK/LAC,C,23,Início de carreira,2019,,0,0,824041,HoopsHype,False,False,36,8.2,4.3,21.2,0.635,,0.458,0.1,0.4,3.9,0.1,0.4,-0.6,0.1
+Matt Ryan,LAL/MIN,SF,25,Início de carreira,2020,,0,0,806097,HoopsHype,False,False,34,9.1,3.6,16.5,0.37,0.381,0.833,0.5,0.2,0.8,0.1,0.0,-3.4,-0.1
+PJ Dozier,SAC,SF,26,Já negociou,2017,,0,0,784654,HoopsHype,False,False,16,4.9,1.4,20.6,0.303,0.125,,0.6,0.3,0.9,0.4,0.1,-7.8,-0.1
+Cody Zeller,MIA,C,30,Já negociou,,,,,743922,HoopsHype,False,False,15,14.5,6.5,18.1,0.627,0.0,0.686,0.7,0.9,4.3,0.2,0.3,-2.8,0.0
+Meyers Leonard,MIL,C,30,Já negociou,,,,,713558,HoopsHype,False,False,9,12.7,4.8,14.4,0.483,0.389,0.889,0.1,0.7,3.8,0.2,0.0,-5.0,-0.1
+Anthony Lamb,GSW,SF,25,Início de carreira,2020,,0,0,694878,HoopsHype,False,False,62,19.3,6.7,13.8,0.471,0.367,0.767,1.5,0.9,3.5,0.5,0.3,-1.1,0.3
+Michael Carter-Williams,ORL,PG,31,Já negociou,,,,,652829,HoopsHype,False,False,4,11.0,4.3,20.6,0.429,0.333,0.571,1.8,1.0,1.3,0.3,0.3,-6.3,0.0
+Carlik Jones,CHI,PG,25,Início de carreira,2021,,0,0,612162,HoopsHype,False,False,7,8.0,2.9,16.2,0.4,0.5,0.625,0.9,0.3,0.7,0.3,0.0,-2.5,0.0
+Boban Marjanović,HOU,C,34,Já negociou,,,,,601478,ESPN,False,False,31,5.5,3.3,20.8,0.683,0.0,0.741,0.3,0.5,1.9,0.2,0.1,1.6,0.2
+Trevor Keels,NYK,SG,19,Início de carreira,2022,,2,42,520589,HoopsHype,False,False,3,2.7,1.0,21.4,0.25,0.25,,0.0,0.0,0.7,0.0,0.0,-13.0,0.0
+Dereon Seabron,NOP,SG,22,Início de carreira,2022,,0,0,511816,HoopsHype,False,False,5,2.4,0.8,17.9,0.4,,,0.0,0.0,0.2,0.0,0.0,-11.3,0.0
+Buddy Boeheim,DET,SF,23,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,10,9.0,1.6,13.2,0.185,0.16,1.0,0.4,0.0,0.6,0.2,0.0,-9.5,-0.2
+Cole Swider,LAL,SF,23,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,7,5.9,1.3,9.3,0.333,0.375,,0.6,0.0,1.0,0.0,0.0,-3.4,0.0
+Darius Days,HOU,SF,23,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,4,6.3,3.8,21.4,0.417,0.3,1.0,0.3,0.0,1.5,0.0,0.3,3.5,0.0
+Dominick Barlow,SAS,PF,19,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,28,14.6,3.9,11.3,0.535,0.0,0.72,0.9,0.5,3.6,0.4,0.7,-4.6,-0.3
+Isaiah Mobley,CLE,PF,23,Início de carreira,2022,,2,49,508891,HoopsHype,False,False,12,7.0,2.6,16.4,0.429,0.375,1.0,0.3,0.1,1.7,0.3,0.3,-1.4,0.0
+JD Davison,BOS,SG,20,Início de carreira,2022,,2,53,508891,HoopsHype,False,False,12,5.5,1.6,15.8,0.421,0.286,0.5,0.9,0.3,0.8,0.2,0.2,-4.2,0.0
+Jack White,DEN,SF,25,Início de carreira,2020,,0,0,508891,HoopsHype,False,False,17,3.9,1.2,14.7,0.421,0.333,0.667,0.2,0.1,1.0,0.2,0.1,-1.9,0.0
+Jamal Cain,MIA,PF,23,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,18,13.3,5.4,15.1,0.561,0.35,0.773,0.7,0.3,2.9,0.6,0.1,0.8,0.2
+Jeff Dowtin,TOR,PG,25,Início de carreira,2020,,0,0,508891,HoopsHype,False,False,25,10.4,2.4,10.9,0.439,0.313,0.667,1.2,0.2,0.9,0.4,0.1,-1.9,0.0
+Johnny Juzang,UTA,SG,21,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,18,12.9,4.8,19.6,0.337,0.238,0.5,0.4,0.2,2.2,0.2,0.2,-6.5,-0.3
+Julian Champagnie,SAS/PHI,SF,21,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,17,18.8,9.7,19.2,0.454,0.402,0.824,0.6,0.6,3.5,0.4,0.3,-3.3,-0.1
+Kendall Brown,IND,SG,19,Início de carreira,2022,,2,48,508891,HoopsHype,False,False,6,6.7,1.5,10.4,0.571,0.0,0.5,0.5,0.3,1.0,0.7,0.0,-2.9,0.0
+Keon Ellis,SAC,SG,23,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,16,4.4,1.5,12.1,0.438,0.5,0.571,0.4,0.1,0.5,0.3,0.1,1.3,0.1
+Kevon Harris,ORL,SG,25,Início de carreira,2020,,0,0,508891,HoopsHype,False,False,34,13.4,4.1,13.7,0.439,0.372,0.756,0.5,0.6,2.1,0.5,0.1,-3.6,-0.2
+Luka Garza,MIN,C,24,Início de carreira,2021,,2,52,508891,HoopsHype,False,False,28,8.7,6.5,26.9,0.543,0.359,0.788,0.6,0.5,2.3,0.1,0.1,-0.4,0.1
+Malcolm Hill,CHI,SF,27,Já negociou,2017,,0,0,508891,HoopsHype,False,False,5,1.8,1.0,19.7,0.5,0.333,,0.0,0.0,0.6,0.0,0.0,2.4,0.0
+Mamadi Diakite,CLE,C,26,Início de carreira,2020,,0,0,508891,HoopsHype,False,False,22,8.0,2.6,16.0,0.48,0.333,1.0,0.4,0.5,1.4,0.2,0.4,-3.4,-0.1
+Mfiondu Kabengele,BOS,PF,25,Escala de novato,2019,2019,1,27,508891,HoopsHype,False,False,4,9.0,1.5,10.8,0.286,0.0,1.0,0.0,0.3,2.5,0.5,0.0,-8.9,-0.1
+Micah Potter,UTA,PF,24,Início de carreira,2021,,0,0,508891,HoopsHype,False,False,7,7.4,3.4,13.7,0.667,0.571,,0.6,0.3,2.3,0.1,0.0,3.5,0.1
+Neemias Queta,SAC,C,23,Início de carreira,2021,,2,39,508891,HoopsHype,False,False,5,5.8,2.4,16.1,0.667,,0.0,0.2,0.2,2.2,0.0,0.4,-3.4,0.0
+Trent Forrest,ATL,SG,24,Início de carreira,2020,,0,0,508891,HoopsHype,False,False,23,12.0,2.3,11.6,0.417,0.0,0.667,1.7,0.7,1.6,0.3,0.1,-5.1,-0.2
+Trevor Hudgins,HOU,PG,23,Início de carreira,2022,,0,0,508891,HoopsHype,False,False,5,5.6,1.8,16.8,0.222,0.25,1.0,0.6,0.2,0.0,0.0,0.0,-8.4,0.0
+John Butler,POR,C,20,Início de carreira,2022,,0,0,503041,HoopsHype,False,False,19,11.6,2.4,11.0,0.321,0.229,0.75,0.6,0.1,0.9,0.4,0.5,-6.2,-0.2
+Chima Moneke,SAC,SF,27,Já negociou,2018,,0,0,500000,HoopsHype,False,False,2,4.0,1.0,26.2,0.5,,0.0,0.5,1.0,1.0,0.0,0.0,-20.7,0.0
+R.J. Hampton,DET/ORL,SG,21,Escala de novato,2020,2020,1,24,485403,ESPN,False,False,47,16.0,6.4,17.8,0.43,0.353,0.75,1.1,0.9,1.9,0.6,0.2,-2.9,-0.2
+Ish Wainright,PHO,SF,28,Já negociou,2017,,0,0,474851,ESPN,False,False,60,15.3,4.2,12.2,0.37,0.329,0.839,0.9,0.4,2.3,0.6,0.4,-1.2,0.2
+Facundo Campazzo,DAL,PG,31,Já negociou,,,,,464299,HoopsHype,False,False,8,6.5,1.3,14.7,0.231,0.273,0.5,1.1,0.4,0.3,0.8,0.0,-1.2,0.0
+Goran Dragić,MIL/CHI,PG,36,Já negociou,,,,,390433,ESPN,False,False,58,15.0,6.3,21.1,0.421,0.359,0.689,2.6,1.1,1.4,0.2,0.1,-3.9,-0.4
+Orlando Robinson,MIA,C,22,Início de carreira,2022,,0,0,386055,HoopsHype,False,False,31,13.7,3.7,12.4,0.528,0.0,0.71,0.8,0.5,4.1,0.4,0.4,-2.1,0.0
+Dru Smith,BRK/MIA,SG,25,Início de carreira,2021,,0,0,374357,HoopsHype,False,False,15,10.5,2.9,13.8,0.4,0.263,1.0,1.5,0.2,1.6,0.7,0.3,-0.9,0.0
+Jared Rhoden,DET,SG,23,Início de carreira,2022,,0,0,307089,HoopsHype,False,False,14,14.1,3.2,10.7,0.386,0.25,1.0,0.3,0.2,2.6,0.3,0.1,-6.1,-0.2
+Louis King,PHI,PF,23,Início de carreira,2019,,0,0,307089,HoopsHype,False,False,1,29.0,20.0,23.8,0.615,0.5,0.0,2.0,2.0,4.0,1.0,0.0,2.3,0.0
+Jarrett Culver,ATL,SF,23,Escala de novato,2019,2019,1,6,260295,HoopsHype,False,False,10,13.7,4.4,17.1,0.395,0.083,0.692,0.6,0.7,3.8,0.6,0.2,-4.2,-0.1
+Olivier Sarr,OKC,C,23,Início de carreira,2021,,0,0,257371,HoopsHype,False,False,9,12.7,4.0,13.6,0.5,0.125,0.714,0.4,0.4,3.4,0.1,0.6,-4.9,-0.1
+Alondes Williams,BRK,SG,23,Início de carreira,2022,,0,0,254446,HoopsHype,False,False,1,5.0,0.0,17.7,,,,0.0,2.0,1.0,0.0,0.0,-26.5,0.0
+Donovan Williams,ATL,SG,21,Início de carreira,2022,,0,0,239822,HoopsHype,False,False,2,2.0,2.0,52.5,0.4,0.0,,0.0,0.0,1.0,0.0,0.0,-15.2,0.0
+Quenton Jackson,WAS,PG,24,Início de carreira,2022,,0,0,219630,HoopsHype,False,False,9,15.0,6.2,17.9,0.452,0.083,0.773,1.7,0.4,0.9,0.4,0.1,-5.1,-0.1
+Chris Silva,DAL,PF,26,Início de carreira,2019,,0,0,211045,HoopsHype,False,False,1,3.0,2.0,30.1,1.0,,,0.0,1.0,0.0,0.0,0.0,-22.6,0.0
+Braxton Key,DET,SF,25,Início de carreira,2020,,0,0,201802,HoopsHype,False,False,3,3.0,1.3,8.9,1.0,,1.0,0.0,0.0,0.3,0.0,0.0,2.9,0.0
+Tyler Dorsey,DAL,SF,26,Já negociou,2017,,2,41,201802,HoopsHype,False,False,3,2.7,3.0,28.3,0.8,0.5,,0.0,0.0,0.7,0.0,0.0,17.8,0.0
+Jordan Hall,SAS,SF,21,Início de carreira,2022,,0,0,193027,HoopsHype,False,False,9,9.2,3.1,19.4,0.321,0.2,0.778,1.2,0.8,1.3,0.1,0.0,-7.6,-0.1
+Alize Johnson,SAS,PF,26,Já negociou,2018,,2,50,192293,HoopsHype,False,False,4,7.5,1.8,15.0,0.5,0.0,0.5,0.3,1.0,2.5,0.3,0.0,-9.1,-0.1
+Devon Dotson,WAS,PG,23,Início de carreira,2020,,0,0,169630,HoopsHype,False,False,6,8.8,0.5,10.7,0.1,0.25,,1.3,0.5,1.7,0.8,0.0,-5.3,0.0
+Mac McClung,PHI,SG,24,Início de carreira,2021,,0,0,160856,HoopsHype,False,False,2,20.5,12.5,27.5,0.45,0.364,0.6,4.5,1.5,5.0,0.0,0.0,0.5,0.0
+Xavier Cooks,WAS,PF,27,Já negociou,2018,,0,0,140384,HoopsHype,False,False,10,12.6,3.8,13.9,0.607,0.0,0.4,0.6,0.8,3.8,0.6,0.4,-3.6,-0.1
+Shaquille Harrison,POR,SG,29,Já negociou,2016,,0,0,134862,HoopsHype,False,False,5,24.0,8.8,17.6,0.417,0.3,0.733,6.0,1.2,4.4,2.2,0.4,0.1,0.1
+Lester Quinones,GSW,SG,22,Início de carreira,2022,,0,0,129405,HoopsHype,False,False,4,4.5,2.5,29.4,0.4,0.5,0.667,0.5,1.3,0.8,0.3,0.0,-10.2,0.0
+Jamaree Bouyea,MIA/WAS,PG,23,Início de carreira,2022,,0,0,116986,HoopsHype,False,False,5,14.2,3.0,11.8,0.429,0.333,0.5,0.8,0.8,1.2,0.8,0.4,-4.2,0.0
+Jay Huff,WAS,C,24,Início de carreira,2021,,0,0,116986,HoopsHype,False,False,7,13.6,7.3,16.9,0.6,0.5,0.938,1.4,0.7,3.0,0.4,0.6,4.0,0.1
+Xavier Moon,LAC,SG,28,Já negociou,2017,,0,0,116986,HoopsHype,False,False,4,5.0,1.8,21.8,0.333,0.333,,1.3,0.3,0.8,0.0,0.0,-5.1,0.0
+Skylar Mays,POR,PG,25,Início de carreira,2020,,2,50,116574,HoopsHype,False,False,6,31.5,15.3,19.3,0.5,0.462,0.923,8.3,1.7,3.2,1.0,0.2,0.0,0.1
+Frank Jackson,UTA,PG,24,Já negociou,2017,,2,31,113114,HoopsHype,False,False,1,5.0,0.0,25.1,0.0,0.0,,1.0,0.0,2.0,0.0,0.0,-22.2,0.0
+Deonte Burton,SAC,PF,29,Já negociou,2017,,0,0,105522,HoopsHype,False,False,2,3.0,0.0,14.3,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,-24.2,0.0
+Jarrell Brantley,UTA,PF,26,Início de carreira,2019,,2,50,105522,HoopsHype,False,False,4,9.8,5.5,18.1,0.571,0.444,1.0,0.8,0.5,1.5,0.0,0.5,3.5,0.1
+Xavier Sneed,CHO,SF,25,Início de carreira,2020,,0,0,102910,HoopsHype,False,False,4,12.0,4.3,12.9,0.5,0.5,1.0,1.3,0.8,1.3,0.0,0.3,-3.6,0.0
+Lindell Wigginton,MIL,PG,24,Início de carreira,2019,,0,0,99438,HoopsHype,False,False,7,12.4,7.1,25.6,0.486,0.333,0.889,2.0,1.7,1.0,0.0,0.3,-6.7,-0.1
+Jordan Schakel,WAS,SF,24,Início de carreira,2021,,0,0,96514,HoopsHype,False,False,2,3.0,1.5,14.5,0.5,1.0,,0.5,0.0,0.0,0.5,0.0,17.0,0.0
+Stanley Umude,DET,SG,23,Início de carreira,2022,,0,0,58493,HoopsHype,False,False,1,2.0,2.0,40.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1.0,48.6,0.0
+Jeenathan Williams,POR,SG,23,Início de carreira,2022,,0,0,52644,HoopsHype,False,False,5,25.4,10.6,15.2,0.615,0.375,0.667,2.0,0.8,3.0,0.6,0.4,-3.0,0.0
+Jay Scrubb,ORL,SG,22,Início de carreira,2020,,2,55,49719,HoopsHype,False,False,2,15.0,6.5,15.6,0.714,1.0,0.5,0.5,1.5,3.0,1.0,0.0,-1.9,0.0
+Justin Minaya,POR,SF,23,Início de carreira,2022,,0,0,35096,HoopsHype,False,False,4,22.3,4.3,13.4,0.304,0.25,0.0,1.0,1.0,3.8,0.5,1.3,-9.0,-0.2
+Kobi Simmons,CHO,SG,25,Já negociou,2017,,0,0,32795,HoopsHype,False,False,5,5.6,1.0,11.8,0.167,0.2,1.0,1.0,0.2,0.8,0.0,0.4,-0.9,0.0
+Gabe York,IND,SG,29,Já negociou,2016,,0,0,32171,HoopsHype,False,False,3,18.7,8.0,16.4,0.381,0.333,1.0,1.7,0.0,2.0,0.7,0.0,-3.5,0.0
+David Duke Jr.,BRK,SG,23,Início de carreira,2021,,0,0,28241,ESPN,False,False,23,9.9,3.7,20.1,0.462,0.083,0.706,0.9,0.8,1.3,0.4,0.0,-7.3,-0.3
+Jacob Gilyard,MEM,PG,24,Início de carreira,2022,,0,0,5849,HoopsHype,False,False,1,41.0,3.0,5.1,0.333,0.333,,7.0,2.0,4.0,3.0,0.0,-6.1,0.0
+RaiQuan Gray,BRK,PF,23,Início de carreira,2021,,2,59,5849,HoopsHype,False,False,1,35.0,16.0,21.4,0.5,0.4,1.0,7.0,4.0,9.0,0.0,1.0,-2.0,0.0
+A.J. Green,MIL,SG,23,Início de carreira,2022,,0,0,,,False,False,35,9.9,4.4,16.6,0.424,0.419,1.0,0.6,0.3,1.3,0.2,0.0,-0.9,0.1
+A.J. Lawson,DAL/MIN,SG,22,Início de carreira,2021,,0,0,,,False,False,15,7.2,3.7,21.1,0.5,0.4,0.25,0.1,0.2,1.4,0.1,0.0,-4.4,-0.1
+Chance Comanche,POR,C,26,Já negociou,2017,,0,0,,,False,False,1,21.0,7.0,14.0,0.6,,0.25,0.0,0.0,3.0,0.0,1.0,-7.5,0.0
+Luka Šamanić,UTA,PF,23,Escala de novato,2019,2019,1,19,,,False,False,7,23.0,9.9,18.9,0.456,0.258,0.692,2.1,1.4,4.3,0.9,0.3,-2.1,0.0
+McKinley Wright IV,DAL,PG,24,Início de carreira,2021,,0,0,,,False,False,27,12.4,4.2,16.9,0.469,0.321,0.684,2.1,0.7,1.7,0.3,0.2,-2.7,-0.1
+Michael Foster Jr.,PHI,PF,20,Início de carreira,2022,,0,0,,,False,False,1,1.0,0.0,0.0,,,,0.0,0.0,0.0,0.0,0.0,-9.2,0.0
+Moussa Diabaté,LAC,C,21,Início de carreira,2022,,2,43,,,False,False,22,8.9,2.7,14.1,0.511,0.5,0.625,0.2,0.4,2.3,0.3,0.4,-2.8,0.0
+Ron Harper Jr.,TOR,PF,22,Início de carreira,2022,,0,0,,,False,False,9,5.3,2.2,14.6,0.5,0.333,1.0,0.4,0.0,0.8,0.0,0.1,1.2,0.0
+Scotty Pippen Jr.,LAL,PG,22,Início de carreira,2022,,0,0,,,False,False,6,5.3,2.3,23.7,0.333,0.333,0.556,0.3,0.3,0.7,0.3,0.2,-5.9,0.0
+Vince Williams Jr.,MEM,SG,22,Início de carreira,2022,,2,47,,,False,False,15,7.0,2.0,18.1,0.3,0.143,1.0,0.3,0.3,1.0,0.4,0.1,-8.5,-0.2
