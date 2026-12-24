@@ -30,7 +30,8 @@ export function contar(lista) {
 export function resultado(j) {
   const falta = (j.sugerido - j.salario) / 1e6;
   const nome = sobrenome(j.nome);
-  const distancia = numero(Math.abs(falta)).replace(",0", "");
+  const mostrado = (v) => Math.round(v / 1e5) / 10; // a distância bate com os dois números escritos na frase
+  const distancia = numero(Math.abs(mostrado(j.sugerido) - mostrado(j.salario))).replace(",0", "");
   if (Math.abs(falta) < 1) return ["Na cesta", `${nome} recebe ${milhoes(j.salario)} milhões, quase o mesmo que quem joga igual.`];
   return [falta > 0 ? `Faltaram ${distancia} milhões` : `Passou ${distancia} milhões`,
     `${nome} recebe ${milhoes(j.salario)} milhões. Quem joga igual recebe ${milhoes(j.sugerido)}.`];

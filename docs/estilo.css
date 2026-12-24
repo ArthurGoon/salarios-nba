@@ -71,9 +71,11 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 .chave button{border:0;background:none;border-radius:4px;min-height:44px;padding:0 clamp(9px,1vw,15px);font-size:17px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
 .chave [aria-pressed=true]{background:var(--tinta);color:var(--creme)}
 .nota{font-size:15px;max-width:25em}
+.junto{white-space:nowrap}
 .contagem{display:flex;flex-wrap:wrap;gap:4px clamp(12px,1.4vw,20px)}
 .contagem button{border:0;background:none;padding:4px 0;font-size:18px;display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;border-bottom:3px solid transparent}
 .contagem [aria-pressed=true]{border-color:var(--tinta)}
+.contagem :disabled{cursor:default;opacity:.62}
 .contagem b{font:400 clamp(24px,1.9vw,27px)/1 Camisa}
 .contagem i{width:19px;height:19px;border-radius:50%;background:#ee6f1d;box-shadow:inset -3px -4px 5px rgba(0,0,0,.25)}
 .contagem [value=menos] i{background:#f7ebcc}.contagem [value=mais] i{background:#851a38}
@@ -95,7 +97,11 @@ a.grande{display:inline-flex;align-items:center;text-decoration:none;margin-top:
 .rodape{position:absolute;inset:auto 0 0;padding:16px var(--margem);background:var(--tinta);color:var(--creme);display:flex;justify-content:space-between;font-size:16px}
 .segurando,.segurando .alca{cursor:grabbing;user-select:none}
 
-@media (max-width:1100px) and (min-width:760px){.banco canvas{width:36px;height:45px}.mesa{gap:18px}}
+@media (max-width:1100px) and (min-width:760px){
+  .banco canvas{width:36px;height:45px}.mesa{gap:18px}.jogador{font-size:16px}.acoes{gap:8px}
+  .grande,.leve{padding:0 17px;font-size:18px}.chave button{padding:0 9px;font-size:15.5px}
+  .campos input,.campos select{padding:0 9px;font-size:15.5px}
+}
 @media (max-width:759px){
   :root{--margem:20px}
   .topo{top:12px;font-size:15px}
@@ -127,4 +133,4 @@ a.grande{display:inline-flex;align-items:center;text-decoration:none;margin-top:
   .grande,.leve{min-height:46px}
   #ordens.em-pe span{font-size:13px}
 }
-@media (min-width:760px) and (max-height:760px){#fim .fala{top:34px}#fim .grande{margin-top:14px}#fim h2{font-size:52px}}
+@media (min-width:760px) and (max-height:760px){#arremesso .fala{top:50px}#arremesso h1{font-size:clamp(40px,4.2vw,56px)}#arremesso .fala p{margin-top:10px}#fim .fala{top:34px}#fim .grande{margin-top:14px}#fim h2{font-size:52px}}

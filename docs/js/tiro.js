@@ -14,8 +14,8 @@ export function etiqueta(id, rotulo, valor) {
 }
 
 export const lentes = {
-  tiro: () => (estreita()
-    ? { az: -74, el: 21, fov: 52, pontos: [[-0.5, 1, -1.85], [-0.4, 0, 1.6], [12.1, 0, 1.3], [12.5, 0, -1.3], [7.5, 4.2, 0]] }
+  tiro: (j) => (estreita()
+    ? { az: -74, el: 21, fov: 52, pontos: [[-0.5, 1, -1.85], [-0.4, 0, 1.6], [12.1, 0, 1.3], [12.5, 0, -1.3], [7.5, 4.2, 0], [(j.sugerido / 1e6) * metroDoTiro(), 5.4, 0]] } // o último guarda lugar para a etiqueta da cesta dele
     : { az: -14, el: 17, fov: 30, pontos: [[-2.2, 0, 0], [17.4, 0, 0], [0, 0, 1.3], [0, 4.1, 0], [15, 4.1, 0], [-1.6, 0, 1.3], [15, 0, 1.3]] }),
 };
 
@@ -89,5 +89,6 @@ export function rotularTiro(palco, j) {
   const y = palco.colar($("e-bola"), [b.x, b.y - RAIO, b.z], -0.35, 0.4);
   const c = palco.colar($("e-cone"), [cone, 0, palco.cone.z], -0.5, 0.5);
   const junto = $("e-bola").classList.contains("aparece") && Math.abs(c - y) < 52;
-  if (junto) palco.colar($("e-cone"), [cone, 0.72, palco.cone.z], -0.5, -1.2);
+  const noNome = c + $("e-cone").offsetHeight > innerHeight - 178; // perto do zero, embaixo está o nome do jogador
+  if (junto || noNome) palco.colar($("e-cone"), [cone, 0.72, palco.cone.z], noNome ? -0.25 : -0.5, -1.2);
 }

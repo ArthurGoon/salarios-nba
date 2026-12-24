@@ -80,6 +80,16 @@ def test_resultado_diz_o_que_os_dados_dizem(navegador):
     assert achar["John Wall"][0] == "Passou 29,7 milhões" and achar["Stephen Curry"][0] == "Na cesta"
 
 
+def test_a_distancia_bate_com_os_numeros_da_frase(navegador):
+    """Quem fizer a conta com os dois salários escritos chega à distância do título."""
+    for nome, _, titulo, texto in navegador["jogadores"]:
+        if titulo == "Na cesta":
+            continue
+        recebe, igual = (float(v.replace(",", ".")) for v in re.findall(r"recebe ([\d,]+)", texto))
+        distancia = float(re.search(r"[\d,]+", titulo)[0].replace(",", "."))
+        assert abs(abs(igual - recebe) - distancia) < 0.01, nome
+
+
 def test_a_bola_cai_no_salario(navegador):
     """O desenho é o dado: a bola toca o chão no salário, para ali e nunca atravessa o piso nem a tabela."""
     for j, (cai, altura, fim, fim_y, baixo, na_tabela, dura) in zip(JOGADORES, navegador["tiros"], strict=True):
@@ -97,7 +107,7 @@ def test_contagem_e_titulos_da_liga(navegador):
     assert not [p for p in pagina if p not in PAGINA]
     assert todos["mais"] == mercado["mais"]
     assert novatos["mais"] == 0, "Nenhum dos novatos ganha bem mais do que joga"
-    assert mercado["mais"] == mercado["menos"], "Quem já negociou erra para os dois lados"
+    assert mercado["mais"] == mercado["menos"], "Quem já negociou aparece dos dois lados"
     vezes = {k: [] for k in todos}
     for j, (_, lugar, *_) in zip(JOGADORES, navegador["jogadores"], strict=True):
         vezes[lugar].append(j["salario"] / j["sugerido"])
@@ -118,11 +128,12 @@ def test_turma_de_2020(navegador):
     # A página mostra os doze primeiros. Os quatro de cesta mais longe são os que mais ganham depois.
     doze = [j for j in fila if j["escolha"] <= 12]
     assert [j["escolha"] for j in doze] == list(range(1, 13)) and doze[-1]["nome"] == "Tyrese Haliburton"
-    assert [j["nome"] for j in doze if j["seguinte"] is None] == ["Killian Hayes"] and "Hayes ficou sem contrato" in PAGINA
+    assert [j["nome"] for j in doze if j["seguinte"] is None] == ["Killian Hayes"]
+    assert "Hayes ficou fora: não teve contrato" in PAGINA
     seguiram = [j for j in doze if j["seguinte"]]
     passaram = [j["nome"] for j in seguiram if j["seguinte"] > j["sugerido"]]
-    assert len(passaram) == 9 and "Tyrese Haliburton" in passaram
-    assert "Haliburton e outros oito passaram da cesta" in PAGINA
+    assert (len(passaram), len(seguiram)) == (9, 11) and "Tyrese Haliburton" in passaram
+    assert "Nove das onze bolas passaram da cesta" in PAGINA
     quatro = [{j["nome"] for j in sorted(seguiram, key=lambda j: -j[campo])[:4]} for campo in ("sugerido", "seguinte")]
     assert quatro[0] == quatro[1] and "Os quatro com a cesta mais longe são os quatro que mais ganham depois" in PAGINA
 

@@ -69,7 +69,7 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
   });
   campo.addEventListener("blur", () => {
     fechar();
-    if (escolhido) mostrar(escolhido);
+    campo.value = escolhido?.nome ?? "";
   });
   campo.addEventListener("keydown", (e) => {
     if (e.key === "Escape") return campo.blur();
@@ -82,5 +82,8 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
       confirmar(achados[atual]);
     }
   });
-  return mostrar;
+  return () => {
+    escolhido = null;
+    campo.value = "";
+  };
 }

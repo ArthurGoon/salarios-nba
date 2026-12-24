@@ -28,11 +28,11 @@ export function iniciar(dados, jogadores, ginasio) {
   const mostrar = (...ids) => ["e-cesta", "e-bola", "e-cone"].forEach((id) => $(id).classList.toggle("aparece", ids.includes(id)));
 
   // Enquadramentos. A quadra ocupa o que o texto deixa livre.
-  function filmarTiro(dura) {
+  function filmarTiro(dura, j = jogo.j) {
     const topo = document.querySelector(".ativa .fala").getBoundingClientRect().bottom;
     palco.cone.z = estreita() ? 0.45 : 0.55;
-    palco.filmar({ lente: lentes.tiro, metro: metroDoTiro(), abre: 1.45, sol: 1,
-      retangulo: estreita() ? [22, Math.max(190, topo + 20), innerWidth - 14, innerHeight - 176] : [64, 250, innerWidth - 30, innerHeight - 128] }, dura);
+    palco.filmar({ lente: () => lentes.tiro(j), metro: metroDoTiro(), abre: 1.45, sol: 1,
+      retangulo: estreita() ? [22, Math.max(190, topo + 20), innerWidth - 14, innerHeight - 176] : [64, Math.min(250, innerHeight * 0.39), innerWidth - 30, innerHeight - 128] }, dura);
   }
   function filmarQuadra(dura) {
     const [w, h] = [innerWidth, innerHeight];
@@ -194,20 +194,27 @@ export function iniciar(dados, jogadores, ginasio) {
   const posto = new Map(fila.map((j, i) => [j, -9.8 + (i / (fila.length - 1)) * 19]));
   palco.linha.pontos = fila.map((j) => [j.sugerido / 1e6, posto.get(j)]);
   const filtro = { fase: "", time: "" };
+  const regua = $("liga-nota").textContent;
+  const semFase = jogadores.filter((j) => j.fase !== NOVATO && j.fase !== MERCADO).length;
+  const foraDosFiltros = `Outros ${semFase} entraram na liga desde 2019 fora da 1ª rodada do draft e só aparecem em Todos.`;
   let [vistos, solo, realce] = [new Set(jogadores), null, ""];
 
   function resumir() {
     const lista = filtrar(jogadores, filtro);
     vistos = new Set(lista);
     const n = contar(lista);
-    for (const k in n) $(`n-${k}`).textContent = n[k];
+    for (const k in n) {
+      $(`n-${k}`).textContent = n[k];
+      $(`n-${k}`).parentElement.disabled = !n[k]; // não há o que destacar
+    }
+    $("liga-nota").textContent = filtro.fase ? foraDosFiltros : regua;
     const time = filtro.time === "" ? "" : dados.times[filtro.time];
     const [antes, passando] = estreita() ? ["Abaixo", "Acima"] : ["Antes", "Depois"];
     const legenda = `Cada bola é um salário e a linha vermelha são as cestas. ${antes} dela, ganha menos que quem joga igual. ${passando}, ganha mais.`;
     dizer("liga", time ? [`${time}: ${lista.length} ${lista.length === 1 ? "salário" : "salários"}`, legenda] : {
       "": [`${n.menos} ganham bem menos do que jogam. ${n.mais} ganham bem mais`, legenda],
-      [NOVATO]: [`Nenhum dos ${lista.length} novatos ganha bem mais do que joga`, `O salário deles segue a tabela da liga. ${n.menos} ganham bem menos do que quem joga igual.`],
-      [MERCADO]: [`Quem já negociou erra para os dois lados`, `${n.menos} ganham bem menos e ${n.mais} ganham bem mais. Os outros ${n.dentro} ficam perto de quem joga igual.`],
+      [NOVATO]: [`Nenhum dos ${lista.length} novatos ganha bem mais do que joga`, `São os da 1ª rodada do draft, com salário de tabela. ${n.menos} ganham bem menos do que quem joga igual.`],
+      [MERCADO]: [`Quem já negociou aparece dos dois lados`, `${n.menos} ganham bem menos e ${n.mais} ganham bem mais. Os outros ${n.dentro} ficam perto de quem joga igual.`],
     }[filtro.fase]);
   }
 
@@ -235,7 +242,7 @@ export function iniciar(dados, jogadores, ginasio) {
     etiqueta("e-cesta", "Quem joga igual", `${milhoes(j.sugerido)} mi`);
     mostrar("e-cesta");
     preparar(palco, j, numeros.get(j), 1100);
-    filmarTiro(1300);
+    filmarTiro(1300, j);
     animar("solta", parado() ? 0 : 1500, () => {}, { fim: () => solo === j && lancar(palco, j, () => {
       const [titulo, texto] = resultado(j);
       dizer("liga", [titulo, texto + (lugar(j) === "dentro" && titulo !== "Na cesta" ? " A diferença cabe na margem." : "") + (j.rescisao ? " Parte é rescisão paga por outro time." : "")]);
@@ -251,6 +258,7 @@ export function iniciar(dados, jogadores, ginasio) {
     $("e-linha").classList.add("aparece");
     parar("solta");
     cenas[3].classList.remove("so-um");
+    limparBusca();
     desmontar(palco);
     filmarQuadra(1200);
     espalhar();
@@ -372,7 +380,7 @@ export function iniciar(dados, jogadores, ginasio) {
     Object.assign(b, { type: "button", jogador: j });
     b.setAttribute("aria-label", j.nome);
     b.append(c, elemento("span", "\u00a0"));
-    b.addEventListener("click", () => escolher(j));
+    b.addEventListener("click", () => (escolher(j), estreita() && filmarTiro(700)));
     $("banco").append(b);
   }
   ginasio.figura("numeros", numerosDoChao());
@@ -380,7 +388,10 @@ export function iniciar(dados, jogadores, ginasio) {
 
   $("arremessar").addEventListener("click", () => {
     if (jogo.fase === "mira") arremessarDaAbertura();
-    else if (jogo.fase === "caiu") escolher(elenco[(elenco.indexOf(jogo.j) + 1) % elenco.length]);
+    else if (jogo.fase === "caiu") {
+      escolher(elenco[(elenco.indexOf(jogo.j) + 1) % elenco.length]);
+      if (estreita()) filmarTiro(700);
+    }
   });
   $("palpite").addEventListener("input", (ev) => mirar(Number(ev.target.value)));
   $("porque").addEventListener("click", () => irPara(1));
@@ -398,7 +409,7 @@ export function iniciar(dados, jogadores, ginasio) {
   $("fases").addEventListener("click", ({ target }) => {
     if (target.value === undefined) return;
     Object.assign(filtro, { fase: target.value, time: "" });
-    $("busca").value = "";
+    limparBusca();
     realce = "";
     marcarFiltros();
     espalhar(600);
@@ -406,7 +417,7 @@ export function iniciar(dados, jogadores, ginasio) {
   });
   $("time").addEventListener("change", (ev) => {
     Object.assign(filtro, { time: ev.target.value, fase: "" });
-    $("busca").value = "";
+    limparBusca();
     realce = "";
     marcarFiltros();
     espalhar(600);
@@ -422,7 +433,7 @@ export function iniciar(dados, jogadores, ginasio) {
   });
   $("ver").addEventListener("click", () => palco.foco && verArremesso(palco.foco));
   $("voltar").addEventListener("click", voltarAQuadra);
-  criarBusca($("busca"), $("achados"), { jogadores, fora: dados.fora }, verArremesso);
+  const limparBusca = criarBusca($("busca"), $("achados"), { jogadores, fora: dados.fora }, verArremesso);
 
   // Mouse e toque na quadra.
   let segurando = false;
@@ -470,7 +481,7 @@ export function iniciar(dados, jogadores, ginasio) {
     largura = innerWidth;
     palco.medir();
     palco.camera = null;
-    if (cena === 0 || solo) filmarTiro(0);
+    if (cena === 0 || solo) filmarTiro(0, solo ?? jogo.j);
     else if (cena === 4) filmarFim(0);
     else filmarQuadra(0);
   });

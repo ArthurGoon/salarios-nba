@@ -5,6 +5,16 @@ import { Ginasio } from "./ginasio.js";
 import { Ginasio2D } from "./ginasio2d.js";
 import { iniciar } from "./historia.js";
 
+// Celular deitado: a cena inteira encolhe para caber, em vez de cortar.
+const [janela, deitado] = [document.querySelector("meta[name=viewport]"), matchMedia("(orientation: landscape)")];
+function ajustarJanela() {
+  const [menor, maior] = [screen.width, screen.height].sort((a, b) => a - b);
+  if (!matchMedia("(pointer: coarse)").matches || menor > 559) return;
+  janela.content = deitado.matches ? `width=${Math.round((maior / menor) * 660)}` : "width=device-width, initial-scale=1";
+}
+ajustarJanela();
+deitado.addEventListener("change", ajustarJanela);
+
 const imagem = async (caminho) => createImageBitmap(await (await fetch(caminho)).blob());
 const [dados, piso] = await Promise.all([fetch("dados.json").then((r) => r.json()), imagem("piso.webp"), document.fonts.load("40px Camisa", "A0ç")]);
 
