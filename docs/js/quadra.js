@@ -30,6 +30,7 @@ export function criarQuadra(jogadores, aoEscolher) {
 
   function medir() {
     const escala = Math.min(2, devicePixelRatio || 1);
+    if (tela.clientHeight < 200) return; // ainda sem estilo ou em janela minúscula
     [L, A] = [tela.clientWidth, tela.clientHeight];
     tela.width = L * escala;
     tela.height = A * escala;
@@ -68,6 +69,7 @@ export function criarQuadra(jogadores, aoEscolher) {
     if (novo === momento) return;
     parar();
     momento = novo;
+    if (!campo) return;
     sobre = null;
     for (const p of pontos) [p.dx, p.dy, p.dr] = [p.x, p.y, p.r];
     alvos();
@@ -217,6 +219,7 @@ export function criarQuadra(jogadores, aoEscolher) {
   }
 
   function pintar() {
+    if (!campo) return;
     const m = MOMENTOS[momento];
     g.clearRect(0, 0, L, A);
     pintarEixos(m);
@@ -348,6 +351,6 @@ export function criarQuadra(jogadores, aoEscolher) {
   acompanhar();
   return (j) => {
     escolhido = j;
-    if (campo) pintar();
+    pintar();
   };
 }

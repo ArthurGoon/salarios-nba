@@ -2,3 +2,6 @@ line-length = 125
 
 [lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[lint.per-file-ignores]
+"arte/fonte_camisa.py" = ["E501"]  # tabelas de coordenadas, mais legíveis em linhas longas

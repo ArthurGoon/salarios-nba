@@ -15,4 +15,4 @@ jobs:
       - run: pip install -r requirements.txt pytest ruff
       - run: ruff check .
       - run: python -m pytest -q tests
-      - run: node --check docs/painel.js
+      - run: for f in docs/js/*.js; do node --input-type=module --check < "$f"; done

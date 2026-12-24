@@ -30,7 +30,7 @@ def piso():
             tom = np.clip(sorteio.normal(0.28, 0.13), 0.02, 0.62)
             veio = np.repeat(sorteio.normal(0, 1, TABUA // 2), 2)[:, None]
             deriva = ondas(sorteio, ALTURA, range(1, 5))[linhas][None, :] * 0.6
-            fibra = np.sin((np.arange(TABUA)[:, None] * 0.55 + deriva * 1.7 + sorteio.uniform(0, 6))) * 0.035
+            fibra = np.sin(np.arange(TABUA)[:, None] * 0.55 + deriva * 1.7 + sorteio.uniform(0, 6)) * 0.035
             ruido = sorteio.normal(0, 0.012, (TABUA, n)) + veio * 0.018
             mistura = np.clip(tom + fibra + ruido, 0, 1)
             cor = claro + (escuro - claro) * mistura[..., None]
