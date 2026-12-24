@@ -7,7 +7,7 @@ const [MADEIRA, PETROLEO, GIZ, VERMELHO] = ["#e9c083", "#1c7a72", "#fdf7e3", "#e
 
 export class Ginasio2D {
   constructor(tela) {
-    Object.assign(this, { tela, g: tela.getContext("2d"), figuras: {} });
+    Object.assign(this, { tela, g: tela.getContext("2d"), figuras: {}, simples: true });
   }
 
   medir(w, h, dpr) {
@@ -50,7 +50,7 @@ export class Ginasio2D {
     this.m = matriz(camera, w, h);
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.globalAlpha = 1;
-    const ceu = this.em([e.fim / 2, 0, -13])[1];
+    const ceu = camera.el < 25 ? this.em([e.fim / 2, 0, -13])[1] : -1; // vista de cima, a parede sai do quadro
     g.fillStyle = "#d3e6dd";
     g.fillRect(0, 0, w, h);
     g.fillStyle = PETROLEO;

@@ -14,7 +14,7 @@ export class Palco {
     this.ginasio = ginasio;
     this.jogadores = jogadores;
     this.bolas = jogadores.map((j) => ({ j, v: 0, x: 0, y: RAIO, z: 0, r: RAIO, giro: j.i, tomba: (j.i * 1.7) % 3, alfa: 0, cor: [...LARANJA] }));
-    this.alvos = jogadores.map((j) => ({ j, v: j.sugerido / 1e6, x: 0, z: 0, r: 0.37, alfa: 0, pe: 0, escala: 0.7 }));
+    this.alvos = jogadores.map((j) => ({ j, v: j.sugerido / 1e6, x: 0, z: 0, r: 0.37, alfa: 0, pe: 0, escala: 0.85 }));
     this.metro = 0.3; // metros de quadra por milhão de dólares
     this.abre = 1.45;
     this.sol = 1;
@@ -31,7 +31,7 @@ export class Palco {
 
   medir() {
     [this.w, this.h] = [innerWidth, innerHeight];
-    for (const a of this.alvos) a.escala = estreita() ? 1.15 : 0.7;
+    for (const a of this.alvos) a.escala = 0.85;
     this.ginasio.medir(this.w, this.h, Math.min(devicePixelRatio, 2));
   }
 

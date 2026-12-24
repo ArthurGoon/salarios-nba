@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/ArthurGoon/salarios-nba/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/salarios-nba/actions/workflows/ci.yml)
 
-[![Um jogador de costas olha o placar: o palpite é 28 milhões, a resposta é 4,2 e quem joga igual recebe perto de 25,4](docs/painel.gif)](https://arthurgoon.github.io/salarios-nba/)
+[![Quadra marcada em milhões de dólares: o palpite é 15, a bola de Haliburton cai em 4,2 e a cesta está em 25,4. Depois, os doze primeiros do draft de 2020 e os 446 salários da liga](docs/painel.gif)](https://arthurgoon.github.io/salarios-nba/)
 
-**[Abrir a página e dar um palpite](https://arthurgoon.github.io/salarios-nba/)**
+**[Abrir a página, dar um palpite e arremessar](https://arthurgoon.github.io/salarios-nba/)**
 
 Quem jogava como Tyrese Haliburton recebia perto de US$ 25 milhões por ano. Ele recebia 4,2. O motivo é a regra da liga: o primeiro contrato tem salário fixado pela ordem em que o jogador foi escolhido no draft, a seleção de estreantes. Quando pôde negociar, passou a receber o equivalente a 37,1.
 
@@ -59,12 +59,12 @@ python preparar_dados.py   # junta as fontes
 python analise.py          # tabelas em resultados/, cerca de 4 minutos
 python figuras.py          # figuras/
 python gerar_painel.py     # docs/dados.json
-python -m pytest tests     # confere dados, modelo e painel
+python -m pytest tests     # confere dados, modelo e página
 ```
 
-Para ver o painel no computador: `python -m http.server -d docs` e abra `http://localhost:8000`.
+Para ver a página no computador: `python -m http.server -d docs` e abra `http://localhost:8000`.
 
-A página é HTML, CSS e JavaScript, sem biblioteca externa. A fonte dos letreiros, o piso da quadra e a capa são gerados pelos arquivos de `arte/`.
+Na página, cada salário é um arremesso: a cesta fica no valor sugerido pelo modelo e a bola cai no salário. O ginásio em 3D é desenhado em WebGL 2, sem biblioteca externa. Em navegador sem WebGL, a mesma quadra aparece em um desenho mais simples. A fonte das camisas, a madeira do piso e a capa saem dos arquivos de `arte/`.
 
 <details>
 <summary>English summary</summary>
@@ -76,6 +76,6 @@ Are NBA players paid for how they play or for the contract rule they are under? 
 - **Minutes, points and rebounds are largely interchangeable.** Dropping any one of these groups costs at most 2.3 percentage points. Age explains nothing alone, but costs the most when removed.
 - **Rookie salary says little about the next contract; performance says a lot.** Rank correlation with the next salary is 0.15 for rookie pay, 0.87 for the model and 0.88 for points per game alone.
 
-These are associations, not causal effects. The [dashboard](https://arthurgoon.github.io/salarios-nba/) (in Portuguese) compares each player's salary with the one suggested by the model.
+These are associations, not causal effects. The [interactive page](https://arthurgoon.github.io/salarios-nba/) (in Portuguese) turns each salary into a shot: the hoop marks what the model suggests, the ball lands on the actual salary.
 
 </details>

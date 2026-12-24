@@ -68,6 +68,8 @@ export function lancar(palco, j, aoCair) {
     palco.rastro = caminho.slice(0, 1 + Math.floor((Math.min(s, tiro.cai) / tiro.cai) * 90));
     if (!caiu && s >= tiro.cai) {
       caiu = true;
+      const atras = (j.salario - j.sugerido) / 1e6; // no celular a base ficaria na frente da bola
+      if (estreita() && atras > 1 && atras < 20) palco.levar("cesta", { v: palco.cesta.v, alfa: 0.4 }, 500);
       aoCair();
     }
   }, { curva: reto });
@@ -80,12 +82,12 @@ export function rotularTiro(palco, j) {
   if (!estreita()) {
     palco.colar($("e-cesta"), [cesta + 0.3, 4.05, 0], -0.5, -1.35);
     palco.colar($("e-bola"), [b.x, b.y + RAIO, b.z], -0.5, -1.4);
-    palco.colar($("e-cone"), [cone, 0, palco.cone.z + 0.45], -0.5, 0.95);
+    palco.colar($("e-cone"), [cone, 0, palco.cone.z + 0.45], -0.5, 0.35 + (innerHeight < 800 ? 0 : 0.6) * Math.min(1, palco.cone.v / 9));
     return;
   }
   palco.colar($("e-cesta"), [cesta, 4.05, 0], -0.5, -1.25);
-  const y = palco.colar($("e-bola"), [b.x, b.y + RAIO, b.z], -0.5, -1.25);
-  const c = palco.colar($("e-cone"), [cone, 0.72, palco.cone.z], -0.5, -1.2);
+  const y = palco.colar($("e-bola"), [b.x, b.y - RAIO, b.z], -0.35, 0.4);
+  const c = palco.colar($("e-cone"), [cone, 0, palco.cone.z], -0.5, 0.5);
   const junto = $("e-bola").classList.contains("aparece") && Math.abs(c - y) < 34;
-  if (junto) palco.colar($("e-cone"), [cone, 0, palco.cone.z + 0.3], -0.5, 0.3);
+  if (junto) palco.colar($("e-cone"), [cone, 0.72, palco.cone.z], -0.5, -1.2);
 }

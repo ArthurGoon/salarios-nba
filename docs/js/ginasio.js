@@ -328,7 +328,7 @@ export class Ginasio {
     gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-    const [X0, X1, Z0, Z1, H] = [-26, e.fim + e.parede[0] + (e.abre - 1.45) * 5, -e.parede[1] - (e.abre - 1.45) * 3, 30, 16];
+    const [X0, X1, Z0, Z1, H] = [-90, e.fim + e.parede[0] + (e.abre - 1.45) * 5, -e.parede[1] - (e.abre - 1.45) * 3, 80, 16];
     const parede = (a, b) => [[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], H, b[1]], [a[0], 0, a[1]], [b[0], H, b[1]], [a[0], H, a[1]]].flat();
 
     // O que o piso encerado reflete vem primeiro, de cabeça para baixo.
@@ -364,7 +364,9 @@ export class Ginasio {
     gl.depthFunc(gl.LEQUAL);
 
     this.fios(e.fios);
+    gl.depthMask(e.cesta.alfa > 0.9); // translúcida, não esconde a bola que caiu atrás
     if (e.cesta.alfa > 0.02) this.peca("cesta", [e.cesta.x, 0, 0], { alfa: e.cesta.alfa });
+    gl.depthMask(true);
     if (e.cone.alfa > 0.02) this.peca("cone", [e.cone.x, 0, e.cone.z], { alfa: e.cone.alfa });
     this.cestinhas(e.aros.filter((a) => a.alfa * e.baixas > 0.02), e.baixas);
     this.camisa(e);

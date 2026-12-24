@@ -23,7 +23,7 @@ def test_numeros_escritos_na_pagina():
         f"a ordem explica {100 * n['r2_draft']:.0f}% do salário",
         f"A ordem do draft explica {100 * n['r2_draft']:.0f}% do salário do novato",
         f"estatísticas e idade explicam {100 * m['r2']:.0f}%",
-        f"com erro típico de {m['erro_mediano_pct']:.0f}%"]
+        f"costuma errar {m['erro_mediano_pct']:.0f}% do salário"]
     assert not [e for e in esperado if e not in PAGINA]
     assert f"um dos {len(JOGADORES)} jogadores" in (DOCS / "index.html").read_text(encoding="utf-8")
     ele = next(j for j in JOGADORES if j["nome"] == "Tyrese Haliburton")
@@ -98,8 +98,12 @@ def test_contagem_e_titulos_da_liga(navegador):
     assert todos["mais"] == mercado["mais"]
     assert novatos["mais"] == 0, "Nenhum dos novatos ganha bem mais do que joga"
     assert mercado["mais"] == mercado["menos"], "Quem já negociou erra para os dois lados"
-    assert round(10 * (mercado["mais"] + mercado["menos"]) / sum(mercado.values())) == 2
-    assert "2 em cada 10 dos que já negociaram" in PAGINA
+    vezes = {k: [] for k in todos}
+    for j, (_, lugar, *_) in zip(JOGADORES, navegador["jogadores"], strict=True):
+        vezes[lugar].append(j["salario"] / j["sugerido"])
+    assert "Bem menos é, em geral, menos da metade de quem joga igual. Bem mais, mais que o dobro." in PAGINA
+    assert sum(v < 0.5 for v in vezes["menos"]) > 0.8 * todos["menos"]
+    assert sum(v > 2 for v in vezes["mais"]) > 0.8 * todos["mais"]
     assert DADOS["times"][13] == "Los Angeles Lakers"
     assert navegador["lakers"] == [j["nome"] for j in JOGADORES if 13 in j["times"]]
 
@@ -116,6 +120,7 @@ def test_turma_de_2020(navegador):
     assert [j["escolha"] for j in doze] == list(range(1, 13)) and doze[-1]["nome"] == "Tyrese Haliburton"
     assert [j["nome"] for j in doze if j["seguinte"] is None] == ["Killian Hayes"] and "Hayes ficou sem contrato" in PAGINA
     seguiram = [j for j in doze if j["seguinte"]]
+    assert sum(j["seguinte"] > j["sugerido"] for j in seguiram) == 9 and "Nove passaram da cesta" in PAGINA
     quatro = [{j["nome"] for j in sorted(seguiram, key=lambda j: -j[campo])[:4]} for campo in ("sugerido", "seguinte")]
     assert quatro[0] == quatro[1] and "Os quatro com a cesta mais longe são os quatro que mais ganham agora" in PAGINA
 

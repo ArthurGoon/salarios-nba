@@ -9,7 +9,7 @@ export function matriz(c, w, h) {
   const cima = [-se * sa, ce, -se * ca];
   const tras = [ce * sa, se, ce * ca];
   const f = 1 / Math.tan((c.fov * G) / 2);
-  const [fx, fy, n, l] = [(f * h) / w, f, 0.1, 200];
+  const [fx, fy, n, l] = [(f * h) / w, f, 0.2, 700];
   const ponto = (v) => -(v[0] * olho[0] + v[1] * olho[1] + v[2] * olho[2]);
   const linha = (v, k) => [v[0] * k, v[1] * k, v[2] * k, ponto(v) * k];
   const [X, Y, Z] = [linha(dir, fx), linha(cima, fy), linha(tras, 1)];
@@ -50,7 +50,7 @@ export function enquadrar({ az, el, fov, pontos }, [e, t, d, b], w, h) {
     const [xs, ys] = [q.map((p) => p.x), q.map((p) => p.y)];
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   };
-  let [perto, longe] = [3, 120];
+  let [perto, longe] = [3, 500];
   for (let i = 0; i < 30; i++) {
     c.dist = (perto + longe) / 2;
     const q = caixa();
