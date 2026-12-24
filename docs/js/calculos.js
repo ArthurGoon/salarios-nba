@@ -95,5 +95,5 @@ export function resumoDoDuelo(a, b) {
   else if (jogo?.maior === dinheiro.maior) frase += `, que recebe ${quanto(dinheiro)}`;
   else frase += `, mas ${dinheiro.maior} recebe ${quanto(dinheiro)}`;
   const contratos = a.fase === b.fase ? "" : ` ${na} ${regra[a.fase]}; ${nb} ${regra[b.fase]}.`;
-  return `${frase}.${contratos}`.replaceAll("Jr..", "Jr.");
+  return `${frase}.${contratos}`.replaceAll("r..", "r.");
 }

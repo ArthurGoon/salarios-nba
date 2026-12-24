@@ -59,7 +59,8 @@ def navegador():
         jogadores: jogadores.map((j) => [j.nome, c.lugar(j), c.veredito(j), c.explicacao(j)]),
         filtro: c.filtrar(jogadores, {{ time: "13", posicao: "PG", fase: "" }}).map((j) => j.nome),
         duelo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Anfernee Simons")),
-        duelos: jogadores.flatMap((a, i) => jogadores.slice(i + 1, i + 6).map((b) => c.resumoDoDuelo(a, b))),
+        duelos: jogadores.flatMap((a, i) => jogadores.slice(i + 1, i + 6).map((b) => c.resumoDoDuelo(a, b)))
+          .concat(jogadores.map((j) => c.resumoDoDuelo(j, c.adversario(j, jogadores)))),
         xaras: c.resumoDoDuelo(achar("Jamal Murray"), achar("Dejounte Murray")),
         mesmo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Tyrese Maxey")),
       }}));"""
