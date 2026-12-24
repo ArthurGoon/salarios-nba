@@ -26,6 +26,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .pular:focus { top: 12px; }
 
 .curto { display: none; }
+.junto { white-space: nowrap; }
 
 /* Primeira tela */
 .ginasio { position: relative; display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; min-height: 100svh; padding: 0 28px; overflow: hidden; }
@@ -44,6 +45,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .nome-campo > svg { position: absolute; right: 16px; top: 17px; width: 28px; color: var(--tinta); pointer-events: none; }
 #pergunta svg { right: 45px; top: calc(50% - 32px); width: 40px; }
 #pergunta small { position: absolute; right: 18px; top: calc(50% + 12px); color: var(--tinta); font: 700 15px/1.2 Lato, sans-serif; text-transform: none; pointer-events: none; }
+@media (max-height: 760px) { #pergunta small { display: none; } #pergunta svg { top: calc(50% - 20px); } }
 .lista { position: absolute; z-index: 8; top: calc(100% + 6px); left: 0; right: 0; max-height: 330px; overflow: auto; padding: 6px; background: var(--cal); color: var(--tinta); font: 18px/1.3 Lato, sans-serif; text-transform: none; text-align: left; border-radius: 3px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
 .lista li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; padding: 11px 14px; cursor: pointer; }
 .lista li span { color: #6a4c6d; font-size: 15px; }

@@ -4,11 +4,11 @@
 
 **Um jogador da NBA é pago pelo que joga ou pela regra do contrato em que está?**
 
+[![O placar mostra Tyrese Haliburton com 4,2 milhões recebidos e 25,4 sugeridos, e a quadra mostra os novatos depois do primeiro contrato](docs/painel.gif)](https://arthurgoon.github.io/salarios-nba/)
+
+**[Abrir o painel](https://arthurgoon.github.io/salarios-nba/)**: escolha um dos 446 jogadores e compare o que ele recebe com o que o jogo dele sugere.
+
 Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um desempenho mostra quem custa pouco, quem custa muito e quem vai ficar caro na próxima renovação. Este projeto responde com os salários e as estatísticas da temporada 2022-23.
-
-**[Abrir o painel interativo](https://arthurgoon.github.io/salarios-nba/)**: busque um jogador e compare o que ele recebe com o que o jogo dele sugere.
-
-[![Painel com o salário recebido e o sugerido de 446 jogadores](docs/painel.png)](https://arthurgoon.github.io/salarios-nba/)
 
 ## O que os dados mostram
 
@@ -31,7 +31,7 @@ Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um des
 - **Dados.** 539 jogadores entraram em quadra. A análise usa os 446 com contrato de temporada inteira, isto é, salário de pelo menos US$ 1.017.781, o mínimo da liga para um estreante. As estatísticas vêm do Basketball Reference, os salários do HoopsHype e da ESPN, e o draft da Wikipédia. [Fontes, licenças e decisões](dados/README.md).
 - **Modelo.** Regressão Ridge, uma regressão linear que evita dar peso demais a informações parecidas. Ela prevê o logaritmo do salário, porque ir de 2 para 4 milhões pesa tanto quanto ir de 20 para 40. Aprende só com quem já negociou contrato.
 - **Teste.** Validação cruzada de 5 partes, repetida 10 vezes: cada jogador é previsto por modelos que não o viram. Os percentuais acima são o R² dessa previsão, a parte da variação do salário (em log) que o modelo acerta. As margens saem de novos sorteios de jogadores.
-- **Limites da liga.** Nenhum salário sugerido fica abaixo do mínimo nem acima do contrato máximo permitido.
+- **Limites da conta.** Nenhum salário sugerido fica abaixo do mínimo da liga nem acima de US$ 37,1 milhões, o máximo de quem entrou em 2016 ou depois. Para os mais antigos, o limite é US$ 48,1 milhões, o maior salário da temporada.
 
 | Modelo | R² fora do treino | Diferença para o Ridge (margem de 95%) | Erro mediano |
 |---|---:|---:|---:|
@@ -51,7 +51,7 @@ Modelos mais complexos não melhoram o resultado, então ficou o mais simples de
 - **Erro grande por jogador.** O erro mediano é de 34%, e a faixa em que caem 8 de cada 10 salários é larga. Serve para comparar jogadores, não para definir uma proposta.
 - **Fora da conta.** Lesões, prêmios, marketing e defesa que não aparece nas estatísticas.
 - **Rescisões.** Em 21 jogadores, parte do salário é paga por um time anterior. O painel avisa quem são.
-- **Contrato seguinte.** Dos 55 novatos de 2019 e 2020, 11 não tinham contrato de temporada inteira depois e ficaram fora da comparação. Se eles entram como os últimos da fila, a correlação do modelo cai para 0,74 e a do salário de novato sobe para 0,32. Parte da turma de 2019 renovou antes da temporada 2022-23. Só com a turma de 2020, que renovou depois, o resultado se repete: 0,04 para o salário de novato e 0,87 para o modelo.
+- **Contrato seguinte.** Dos 55 novatos de 2019 e 2020, 11 não tinham salário de temporada inteira na fonte e ficaram fora da comparação. Se eles entram como os últimos da fila, a correlação do modelo cai para 0,74 e a do salário de novato sobe para 0,32. Parte da turma de 2019 renovou antes da temporada 2022-23. Só com a turma de 2020, que renovou depois, o resultado se repete: 0,04 para o salário de novato e 0,87 para o modelo.
 
 ## Rodar
 
@@ -65,6 +65,8 @@ python -m pytest tests     # confere dados, modelo e painel
 ```
 
 Para ver o painel no computador: `python -m http.server -d docs` e abra `http://localhost:8000`.
+
+A página não usa biblioteca externa. A fonte dos letreiros e o piso da quadra são gerados pelos scripts de `arte/`.
 
 Projeto da disciplina de Mineração de Dados, UFSCar, 2026.
 
