@@ -1,8 +1,8 @@
-// O arremesso: do cabide até o ponto do chão que marca o salário. Metros e segundos.
+// O arremesso: do ombro da camisa até o ponto do chão que marca o salário. Metros e segundos.
 import { ARO_ALTURA, ARO_RAIO, TABELA } from "./malha.js";
 
 const G = 9.8;
-export const SAIDA = [-0.1, 2.35];
+export const SAIDA = [-0.6, 2.55]; // ao lado do ombro da camisa, pouco abaixo do aro
 const LADO = 1.22; // folga para passar ao lado da tabela
 const NA_CESTA = 0.33; // menos que um aro de distância entra
 

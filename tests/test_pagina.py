@@ -120,9 +120,11 @@ def test_turma_de_2020(navegador):
     assert [j["escolha"] for j in doze] == list(range(1, 13)) and doze[-1]["nome"] == "Tyrese Haliburton"
     assert [j["nome"] for j in doze if j["seguinte"] is None] == ["Killian Hayes"] and "Hayes ficou sem contrato" in PAGINA
     seguiram = [j for j in doze if j["seguinte"]]
-    assert sum(j["seguinte"] > j["sugerido"] for j in seguiram) == 9 and "Nove passaram da cesta" in PAGINA
+    passaram = [j["nome"] for j in seguiram if j["seguinte"] > j["sugerido"]]
+    assert len(passaram) == 9 and "Tyrese Haliburton" in passaram
+    assert "Haliburton e outros oito passaram da cesta" in PAGINA
     quatro = [{j["nome"] for j in sorted(seguiram, key=lambda j: -j[campo])[:4]} for campo in ("sugerido", "seguinte")]
-    assert quatro[0] == quatro[1] and "Os quatro com a cesta mais longe são os quatro que mais ganham agora" in PAGINA
+    assert quatro[0] == quatro[1] and "Os quatro com a cesta mais longe são os quatro que mais ganham depois" in PAGINA
 
 
 def test_pagina_nao_pede_nada_de_fora():

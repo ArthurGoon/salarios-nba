@@ -32,7 +32,7 @@ export function iniciar(dados, jogadores, ginasio) {
     const topo = document.querySelector(".ativa .fala").getBoundingClientRect().bottom;
     palco.cone.z = estreita() ? 0.45 : 0.55;
     palco.filmar({ lente: lentes.tiro, metro: metroDoTiro(), abre: 1.45, sol: 1,
-      retangulo: estreita() ? [14, Math.max(190, topo + 20), innerWidth - 14, innerHeight - 176] : [24, 250, innerWidth - 30, innerHeight - 128] }, dura);
+      retangulo: estreita() ? [22, Math.max(190, topo + 20), innerWidth - 14, innerHeight - 176] : [64, 250, innerWidth - 30, innerHeight - 128] }, dura);
   }
   function filmarQuadra(dura) {
     const [w, h] = [innerWidth, innerHeight];
@@ -73,6 +73,7 @@ export function iniciar(dados, jogadores, ginasio) {
     $("palpite").setAttribute("aria-valuetext", `${jogo.palpite} milhões`);
     etiqueta("e-cone", jogo.mexeu ? "Seu palpite" : estreita() ? "Arraste" : "Arraste seu palpite", `${jogo.palpite} mi`);
     $("e-cone").classList.toggle("dica", !jogo.mexeu);
+    $("e-cone").classList.remove("quieta");
     palco.levar("cone", { v: jogo.palpite, alfa: 1 }, 110, { curva: chegar });
   }
 
@@ -119,7 +120,8 @@ export function iniciar(dados, jogadores, ginasio) {
       dizer("arremesso", resultado(j));
       etiqueta("e-bola", "Ele recebe", `${milhoes(j.salario)} mi`);
       $("e-cone").classList.remove("dica");
-      etiqueta("e-cone", "Seu palpite", `${palpite} mi`, erro < 1 ? "na mosca" : `errou por ${numero(erro, 0)}`);
+      $("e-cone").classList.add("quieta");
+      etiqueta("e-cone", "Seu palpite", `${palpite} mi`);
       mostrar("e-cesta", "e-cone", "e-bola");
       const b = [...$("banco").children].find((x) => x.jogador === j);
       b.lastElementChild.textContent = erro < 1 ? "na mosca" : `errou ${numero(erro, 0)}`;
@@ -176,7 +178,7 @@ export function iniciar(dados, jogadores, ginasio) {
     $("depois").setAttribute("aria-pressed", sim);
     legendar("draft");
     dizer("contrato", sim
-      ? ["Depois, o salário vai atrás do jogo", "Os mesmos doze, já com salário negociado. Os quatro com a cesta mais longe são os quatro que mais ganham agora."]
+      ? ["Depois, o salário vai atrás do jogo", "Os mesmos doze, já com salário negociado. Os quatro com a cesta mais longe são os quatro que mais ganham depois."]
       : ["E quando esse contrato acaba?", "Cada um negocia o próprio salário. As cestas ficam onde estão, e as bolas rolam."]);
     palco.arrumar((j) => {
       if (!naTurma.has(j)) return null;

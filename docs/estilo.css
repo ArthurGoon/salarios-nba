@@ -42,6 +42,7 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 .etiqueta.dica::before,.etiqueta.dica::after{content:"";align-self:center;border:6px solid transparent}
 .etiqueta.dica::before{border-right:8px solid var(--tinta);border-left:0}.etiqueta.dica::after{position:static;width:0;height:0;margin:0;background:none;border-left:8px solid var(--tinta);border-right:0}
 .etiqueta.cone{background:var(--sol)}
+.etiqueta.cone.quieta{background:#fbf4e1b8;font-size:15px;padding:2px 8px 3px}.etiqueta.cone.quieta b{font-size:18px}
 #rotulos{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .etiqueta,#ordens{transition:opacity .25s,visibility .25s}
 .etiqueta:not(.aparece),#ordens:not(.aparece){opacity:0;visibility:hidden}
@@ -56,7 +57,7 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 .grande:hover{background:var(--petroleo)}.leve:hover{background:#fff}
 .grande:active,.leve:active{transform:translateY(2px)}
 .banco{display:flex;justify-content:flex-end;gap:4px}
-.banco button{border:0;background:none;padding:4px 5px 2px;cursor:pointer;border-radius:6px;font-size:15px;font-weight:700;line-height:1.2;transition:background .15s}
+.banco button{border:0;background:none;padding:4px 5px 2px;cursor:pointer;border-radius:6px;font-size:14px;line-height:1.2;transition:background .15s}
 .banco canvas{display:block;width:46px;height:57px;margin:0 auto 2px;transition:transform .2s}
 .banco button:hover canvas{transform:translateY(-4px)}
 .banco span{white-space:nowrap}

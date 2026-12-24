@@ -8,9 +8,9 @@ import { CORES } from "./times.js";
 
 const RITMO = 1.12;
 
-export function etiqueta(id, rotulo, valor, resto) {
+export function etiqueta(id, rotulo, valor) {
   const [n, unidade] = String(valor).split(" ");
-  $(id).replaceChildren(elemento("span", rotulo), elemento("b", n), ...(unidade ? [elemento("span", unidade, "mi")] : []), ...(resto ? [elemento("span", resto)] : []));
+  $(id).replaceChildren(elemento("span", rotulo), elemento("b", n), ...(unidade ? [elemento("span", unidade, "mi")] : []));
 }
 
 export const lentes = {
@@ -57,7 +57,7 @@ export function lancar(palco, j, aoCair) {
   if (!parado()) {
     // A câmera se aproxima um pouco enquanto a bola está no ar.
     const [c, longe] = [palco.camera, palco.camera.dist];
-    animar("camera", (tiro.cai + 1.1) * 1000 * RITMO, (_, t) => { c.dist = longe * (1 - 0.06 * Math.sin(Math.PI * t) ** 2); }, { curva: reto });
+    animar("camera", (tiro.cai + 1.1) * 1000 * RITMO, (_, t) => { c.dist = longe * (1 - 0.02 * Math.sin(Math.PI * t) ** 2); }, { curva: reto });
   }
   animar("voo", tiro.dura * 1000 * RITMO, (_, t) => {
     const s = t * tiro.dura;
@@ -88,6 +88,6 @@ export function rotularTiro(palco, j) {
   palco.colar($("e-cesta"), [cesta, 4.05, 0], -0.5, -1.25);
   const y = palco.colar($("e-bola"), [b.x, b.y - RAIO, b.z], -0.35, 0.4);
   const c = palco.colar($("e-cone"), [cone, 0, palco.cone.z], -0.5, 0.5);
-  const junto = $("e-bola").classList.contains("aparece") && Math.abs(c - y) < 34;
+  const junto = $("e-bola").classList.contains("aparece") && Math.abs(c - y) < 52;
   if (junto) palco.colar($("e-cone"), [cone, 0.72, palco.cone.z], -0.5, -1.2);
 }
