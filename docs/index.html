@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ele ganha pelo que joga? Os salários da NBA em 2022-23</title>
-<meta name="description" content="Escolha um dos 446 jogadores da NBA em 2022-23 e compare o salário dele com o que o jogo dele sugere. No primeiro contrato manda a fila do draft; depois, o jogo.">
+<title>Quanto ele ganha? Os salários da NBA em 2022-23</title>
+<meta name="description" content="Dê um palpite sobre o salário de um dos melhores jogadores da NBA e descubra por que ele recebe seis vezes menos que quem joga igual.">
 <meta name="theme-color" content="#1a0c1e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Ele ganha pelo que joga?">
-<meta property="og:description" content="O salário de 446 jogadores da NBA contra o que o jogo de cada um sugere.">
+<meta property="og:title" content="Quanto ele ganha por ano?">
+<meta property="og:description" content="Dê um palpite sobre o salário de um dos melhores jogadores da NBA e descubra por que ele recebe seis vezes menos que quem joga igual.">
 <meta property="og:url" content="https://arthurgoon.github.io/salarios-nba/">
 <meta property="og:image" content="https://arthurgoon.github.io/salarios-nba/capa.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Placar de ginásio: Tyrese Haliburton recebe 4,2 e o jogo sugere 25,4 milhões de dólares">
+<meta property="og:image:alt" content="Um jogador de costas diante do placar do ginásio, que mostra 4,2 milhões de dólares">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/camisa.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,148 +24,174 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="pular" href="#regras">Pular para a explicação</a>
-
-<div class="barra fora" id="barra">
-  <div class="nome-campo"><input id="barra-busca" class="nome" type="text" role="combobox" aria-label="Trocar o jogador" aria-expanded="false" aria-controls="barra-busca-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="barra-busca-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul></div>
-  <span class="recebe"><span>recebe </span><b id="barra-recebe"></b></span>
-  <span class="sugere">o jogo sugere <b id="barra-sugere"></b></span>
-  <span class="barra-veredito" id="barra-veredito"></span>
-</div>
-
-<header class="ginasio">
+<header class="ginasio" id="ginasio">
   <div class="piso-fundo" aria-hidden="true"><i></i></div>
-  <p class="assinatura"><span><span class="largo">Salários da </span>NBA, <span class="largo">temporada </span>2022-23<span class="largo">. Estimativa por regressão, feita em Python</span></span><span>Arthur Gon. <a href="https://github.com/ArthurGoon/salarios-nba">Código e método</a></span></p>
+  <div class="clarao" aria-hidden="true"></div>
+  <p class="assinatura"><span>Arthur Gon</span> <a href="https://github.com/ArthurGoon/salarios-nba">Ver o código</a></p>
 
-  <h1 id="pergunta">
-    <span class="nome-campo">
-      <input id="busca" class="nome" type="text" role="combobox" aria-label="Escolha um dos 446 jogadores" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false" value="Tyrese Haliburton">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-      <small aria-hidden="true">Trocar jogador</small>
-      <ul class="lista" id="busca-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul>
-    </span>
-    <span class="resto">ganha pelo que joga?</span>
-  </h1>
+  <div class="pergunta">
+    <h1>Quanto ele ganha por ano?</h1>
+    <p><b>Tyrese Haliburton</b>, 22 anos, é o 2º da NBA em assistências, o passe que vira cesta.</p>
+  </div>
 
-  <section class="placar" id="placar" aria-label="Placar do jogador">
-    <p class="so-leitor" id="placar-lido" aria-live="polite"></p>
-    <div class="numeros" aria-hidden="true">
-      <div class="lado-recebe"><p>Recebe</p><small>US$ milhões na temporada</small><canvas id="n-recebe"></canvas></div>
-      <div class="lado-sugere"><p>O jogo sugere</p><small>estimativa por estatísticas e idade</small><canvas id="n-sugere"></canvas></div>
+  <svg class="atleta" viewBox="0 0 560 640" aria-hidden="true">
+    <defs>
+      <linearGradient id="pele" gradientUnits="userSpaceOnUse" x1="60" x2="520" y1="0" y2="0"><stop offset="0" stop-color="#33181f"/><stop offset=".55" stop-color="#5a2f2b"/><stop offset="1" stop-color="#a8683f"/></linearGradient>
+      <linearGradient id="nuca" gradientUnits="userSpaceOnUse" x1="214" x2="350" y1="0" y2="0"><stop offset="0" stop-color="#3a1c22"/><stop offset="1" stop-color="#96593a"/></linearGradient>
+      <radialGradient id="cabelo" cx=".78" cy=".3" r=".8"><stop offset="0" stop-color="#5a3a34"/><stop offset=".45" stop-color="#2f1c25"/><stop offset="1" stop-color="#1c0f1a"/></radialGradient>
+      <linearGradient id="pano" gradientUnits="userSpaceOnUse" x1="150" x2="412" y1="0" y2="0"><stop offset="0" stop-color="#081a3c"/><stop offset=".6" stop-color="#103369"/><stop offset="1" stop-color="#2d62ad"/></linearGradient>
+      <linearGradient id="some" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="400" y2="482"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <mask id="ponta" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="640"><rect width="560" height="640" fill="url(#some)"/></mask>
+      <filter id="macio" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+      <clipPath id="dentro"><path d="M206 184C220 214 340 214 354 184L398 200C390 246 394 292 412 330C402 392 388 440 386 500C386 560 392 600 396 640H164C168 600 174 560 174 500C172 440 158 392 148 330C166 292 170 246 162 200Z"/></clipPath>
+      <path id="arco" d="M150 306Q280 268 410 306"/>
+    </defs>
+    <g fill="url(#pele)">
+      <path d="M170 196C126 200 98 226 88 274C78 322 54 362 40 402C32 428 44 444 64 452L170 500L186 452L104 412C124 380 148 350 160 312Z"/>
+      <path d="M390 196C434 200 462 226 472 274C482 322 506 362 520 402C528 428 516 444 496 452L390 500L374 452L456 412C436 380 412 350 400 312Z"/>
+      <path d="M236 110C238 150 236 164 214 176C196 186 176 190 160 200H400C384 190 364 186 346 176C324 164 322 150 324 110Z"/>
+    </g>
+    <g fill="none" stroke="#1c0c18" filter="url(#macio)" opacity=".6">
+      <path stroke-width="16" d="M240 146C262 160 298 160 320 146M420 232C432 268 428 300 414 330M470 408L404 442"/>
+    </g>
+    <g fill="#1f0d18" opacity=".32">
+      <path d="M400 312C410 340 424 366 440 388C450 372 452 346 446 318C440 292 426 262 404 240Z"/>
+      <path d="M456 412C446 398 440 390 440 388C462 394 484 396 502 390C492 404 476 412 456 412Z"/>
+      <path d="M160 312C150 340 136 366 120 388C110 372 108 346 114 318C120 292 134 262 156 240ZM104 412C114 398 120 390 120 388C98 394 76 396 58 390C68 404 84 412 104 412Z"/>
+    </g>
+    <path fill="#d99355" filter="url(#macio)" opacity=".5" d="M430 214C456 230 464 260 468 296C452 280 436 250 430 214Z"/>
+    <path fill="url(#nuca)" d="M214 82C203 77 200 86 202 98C204 112 210 120 219 120C228 142 250 154 280 154S332 142 341 120C350 120 356 112 358 98C360 86 357 77 346 82Z"/>
+    <path fill="url(#cabelo)" d="M280 4C326 4 350 36 349 80C348 100 342 114 332 121C316 129 300 131 280 131S244 129 228 121C218 114 212 100 211 80C210 36 234 4 280 4Z"/>
+    <path fill="url(#pano)" d="M206 184C220 214 340 214 354 184L398 200C390 246 394 292 412 330C402 392 388 440 386 500C386 560 392 600 396 640H164C168 600 174 560 174 500C172 440 158 392 148 330C166 292 170 246 162 200Z"/>
+    <g clip-path="url(#dentro)">
+      <path fill="#5b8fdc" opacity=".45" filter="url(#macio)" d="M414 330C396 390 380 440 380 500C380 560 388 600 392 640H366C360 590 356 540 362 480C368 430 384 380 400 330Z"/>
+      <path fill="#06142f" opacity=".5" d="M146 332C172 366 186 410 184 462C178 420 166 388 148 362ZM172 484C206 512 224 566 226 640H214C210 580 196 536 172 508ZM170 548C186 572 194 604 194 640H184C182 610 178 590 168 574ZM414 332C392 366 380 408 380 456C388 418 398 388 414 364ZM388 486C358 514 342 566 342 640H353C356 584 368 540 388 510ZM392 552C378 576 372 606 372 640H381C382 614 386 594 394 578Z"/>
+    </g>
+    <path fill="none" stroke="#f4b73a" stroke-width="7" d="M206 184C220 214 340 214 354 184M165 201C172 246 168 292 151 328M395 201C388 246 392 292 409 328"/>
+    <text class="nas-costas"><textPath href="#arco" startOffset="50%" text-anchor="middle" textLength="204" lengthAdjust="spacingAndGlyphs">HALIBURTON</textPath></text>
+    <text class="numero-costas" x="280" y="492" text-anchor="middle">0</text>
+    <g mask="url(#ponta)">
+      <path class="contraluz" d="M345 82C356 77 360 86 358 98C356 112 350 120 341 120C336 136 330 146 325 152C326 164 336 174 352 181C372 188 392 191 406 198C440 207 464 232 472 274C482 322 506 362 520 402C528 428 516 444 496 452L420 487"/>
+      <path class="contraluz fria" d="M154 199C122 207 97 232 88 274C78 322 54 362 40 402C32 428 44 444 64 452L140 487"/>
+    </g>
+  </svg>
+
+  <div class="placares">
+  <section class="placar palpite" id="palpite" aria-label="Palpite do salário">
+    <p class="rotulo-placar" id="palpite-rotulo">Seu palpite</p>
+    <canvas id="n-palpite" aria-hidden="true"></canvas>
+    <p class="unidade">milhões de dólares, temporada 2022-23</p>
+    <div class="regua">
+      <div id="f-palpite" aria-hidden="true"></div>
+      <i class="puxador" id="puxador" aria-hidden="true"><b>Arraste</b></i>
+      <i class="chute" id="chute" aria-hidden="true" hidden><b></b></i>
+      <input id="cursor" type="range" min="1" max="48" value="20" aria-label="Seu palpite, em milhões de dólares por ano">
     </div>
-    <div class="fileiras" aria-hidden="true">
-      <div id="f-recebe"></div>
-      <div id="f-sugere"></div>
-      <div class="margem"><i id="margem"></i></div>
-      <p id="faixa-texto"></p>
-      <p class="chave">1 lâmpada = US$ 1 milhão</p>
-    </div>
-    <div class="resposta" id="resposta">
-      <p class="veredito" id="veredito"></p>
-      <p id="explicacao"></p>
-      <p class="quem" id="quem"></p>
-    </div>
+    <p class="limites" aria-hidden="true"><span>1</span><span>48, o maior salário da liga</span></p>
+    <button type="button" class="acao" id="revelar">Ver quanto ele ganha</button>
+    <p class="veredito" id="veredito" aria-live="polite" hidden></p>
   </section>
 
-  <div class="encerado">
-    <canvas id="r-recebe" aria-hidden="true"></canvas><canvas id="r-sugere" aria-hidden="true"></canvas>
-    <div class="casos" id="casos" role="group" aria-label="Casos para começar"></div>
+  <section class="placar surpresa" id="surpresa">
+    <p class="rotulo-placar">Quem joga igual recebe</p>
+    <canvas id="n-surpresa" aria-hidden="true"></canvas>
+    <p class="unidade">milhões de dólares</p>
+    <div>
+      <p>Estimativa feita com os 255 jogadores que já negociam o salário.</p>
+      <a class="acao" href="#fila">Por que tão pouco?</a>
+    </div>
+  </section>
   </div>
+  <p class="so-leitor" id="lido" aria-live="polite"></p>
 </header>
 
 <main>
-<div class="piso">
-<section class="regras" id="regras">
-  <div class="abre">
-    <h2>No primeiro contrato, vale a ordem do draft</h2>
-    <p>Todo ano os times da liga escolhem os estreantes em fila. Essa escolha é o draft. Quem sai na 1ª rodada tem salário fixado pela liga por até quatro temporadas, e quem é escolhido antes recebe mais. Só depois dá para negociar.</p>
+<section class="cena clara" id="fila">
+  <div class="titulo">
+    <h2>A liga tabela o salário dos novatos</h2>
+    <p>Os times escolhem os estreantes em fila. Quanto mais atrás, menor o salário, por até quatro anos.</p>
   </div>
-  <div class="jogada">
-    <div class="palco" id="palco">
-      <canvas id="quadra" role="img" aria-label="Quadra com um ponto por jogador. A cada passo do texto, os pontos se reorganizam: novatos pela ordem do draft, os mesmos novatos pelo que jogam, quem já negociou contrato e novatos depois do fim do primeiro contrato. Os valores de cada jogador estão na lista do fim da página."></canvas>
-      <div class="cena" id="cena" aria-hidden="true">
-        <p id="cena-nome"></p>
-        <div><span id="cena-rotulo"></span><canvas id="cena-recebe"></canvas></div>
-        <div><span>o jogo sugere</span><canvas id="cena-sugere"></canvas></div>
-      </div>
-      <div class="momentos" id="momentos" role="group" aria-label="Momentos da quadra">
-        <button type="button" aria-label="1. Novatos pela ordem do draft">1<span>Fila</span></button><button type="button" aria-label="2. Os mesmos novatos pelo jogo">2<span>Jogo</span></button><button type="button" aria-label="3. Quem já negociou contrato">3<span>Negociou</span></button><button type="button" aria-label="4. Depois do contrato de novato">4<span>Depois</span></button>
-      </div>
-    </div>
-    <div class="passos">
-      <article class="passo">
-        <h3>Novato recebe pela ordem de escolha</h3>
-        <p>São 114 novatos da 1ª rodada. Quem foi escolhido antes está à direita e recebe mais, com quase nenhuma exceção.</p>
-        <p class="medida"><b>97%</b> das diferenças de salário se explicam pela ordem de escolha e pelo ano do contrato.</p>
-        <p class="ressalva">No gráfico, ir de 2 para 4 milhões é a mesma distância que ir de 10 para 20. Os percentuais seguem essa escala.</p>
-      </article>
-      <article class="passo">
-        <h3>Pelo que jogam, os mesmos novatos se espalham</h3>
-        <p>Agora está à direita quem tem jogo para receber mais. Os salários são os mesmos, e a fila se desfaz. Oito em cada dez ficam abaixo da linha branca, em que os dois valores são iguais.</p>
-        <p class="medida"><b>25%</b> das diferenças de salário se explicam por estatísticas e idade.</p>
-      </article>
-      <article class="passo">
-        <h3>Quem já negociou recebe mais quando joga mais</h3>
-        <p>Estes 255 são das turmas do draft até 2018. O salário acompanha o jogo, mas com folga: um mesmo desempenho rende contratos bem diferentes.</p>
-        <p class="medida"><b>68%</b> das diferenças de salário se explicam por estatísticas e idade.</p>
-      </article>
-      <article class="passo">
-        <h3>No contrato seguinte, o salário segue o jogo</h3>
-        <p>Os novatos de 2019 e 2020 saíram do contrato fixado pela liga. Dos 43 que seguiram na liga, 32 passaram a receber mais do que o jogo sugeria, como Haliburton. Ao fundo, apagado, está quem já tinha negociado.</p>
-        <p class="medida">O novo salário acompanha o quê?<br>De 0 (nada) a 1 (a mesma ordem):</p>
-        <p class="medida par"><span><b>0,15</b> o salário de novato</span><span><b>0,87</b> o que o jogo sugere</span></p>
-        <p class="ressalva">Haliburton recebeu 42,2 milhões em <span class="junto">2024-25</span>, que equivalem a 37,1 no teto da liga de <span class="junto">2022-23</span>.</p>
-      </article>
-    </div>
-  </div>
+  <div class="placar painel" id="painel-fila"></div>
+  <p class="nota">Escolhidos em 2020, em milhões de dólares por ano. Faltam o 23º, que assinou depois, e o 24º, sem contrato de temporada inteira.</p>
 </section>
 
-<section class="duelo" id="duelo">
-  <div class="circulo" aria-hidden="true"></div>
-  <h2>Um contra um</h2>
-  <p class="convite">Começa com o jogador do placar. Troque os nomes.</p>
-  <div class="placar">
-    <div class="dupla">
-      <div class="nome-campo"><input id="duelo-0" class="nome" type="text" role="combobox" aria-label="Primeiro jogador" aria-expanded="false" aria-controls="duelo-0-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="duelo-0-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul><p id="duelo-0-quem"></p></div>
-      <b class="contra" aria-hidden="true">×</b>
-      <div class="nome-campo"><input id="duelo-1" class="nome" type="text" role="combobox" aria-label="Segundo jogador" aria-expanded="false" aria-controls="duelo-1-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="duelo-1-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul><p id="duelo-1-quem"></p></div>
+<section class="cena vinho" id="depois">
+  <div class="titulo">
+    <h2 id="depois-titulo">E quando eles podem negociar?</h2>
+    <div>
+      <button type="button" class="acao" id="acabar">Deixar negociar</button>
+      <p id="depois-texto" aria-live="polite">Os mesmos jogadores, na mesma fila. A tabela acaba, e cada um negocia o contrato seguinte.</p>
     </div>
-    <div id="duelo-linhas"></div>
-    <p class="resumo" id="duelo-resumo" aria-live="polite"></p>
   </div>
-  <div class="casos" id="duelo-casos" role="group" aria-label="Duelos sugeridos"></div>
+  <div class="placar painel" id="painel-depois"></div>
+  <p class="nota" id="depois-nota">Salários de 2022-23, em milhões de dólares por ano.</p>
 </section>
-</div>
 
-<section class="elenco" id="elenco">
-  <h2>Quem recebe mais e quem recebe menos do que o jogo sugere</h2>
-  <div class="filtros" role="group" aria-label="Filtros da lista">
-    <label class="escolha">Time<select id="f-time"></select></label>
-    <div class="escolha" role="group" aria-labelledby="r-fase"><span id="r-fase">Contrato</span><div class="opcoes" id="f-fase"></div></div>
-    <div class="escolha" role="group" aria-labelledby="r-posicao"><span id="r-posicao">Posição</span><div class="opcoes" id="f-posicao"></div></div>
+<section class="cena noite" id="explorar">
+  <div class="titulo">
+    <h2>Novato bom é a pechincha da liga</h2>
+    <p>Com salário tabelado, oito em cada dez recebem menos que quem joga igual. Procure qualquer jogador.</p>
   </div>
-  <p class="aviso" id="elenco-aviso" aria-live="polite"></p>
-  <p class="legenda" aria-hidden="true"><span><i class="ambar"></i>Recebe</span><span><i class="lilas"></i>Quanto falta</span><span><i class="branca"></i>Até onde o jogo sugere</span><span>1 lâmpada = US$ 1 milhão</span></p>
-  <p class="rescisao" id="elenco-rescisao" hidden>* Parte do valor é rescisão paga por um time anterior.</p>
-  <div class="colunas">
-    <div><h3><b id="conta-mais"></b> mais</h3><ol id="lista-mais"></ol></div>
-    <div><h3><b id="conta-menos"></b> menos</h3><ol id="lista-menos"></ol></div>
+  <div class="placar ficha" id="ficha">
+    <div class="nome-campo">
+      <input id="busca" class="nome" type="text" role="combobox" aria-label="Escolha um dos 446 jogadores" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <span class="trocar" aria-hidden="true">Trocar<span> jogador</span></span>
+      <ul class="lista" id="busca-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul>
+    </div>
+    <div class="numeros" aria-hidden="true">
+      <div class="lado-recebe"><p>Recebe</p><canvas id="n-recebe"></canvas></div>
+      <div class="lado-sugere"><p>Quem joga igual recebe</p><canvas id="n-sugere"></canvas></div>
+    </div>
+    <div class="fileiras" aria-hidden="true"><div id="f-recebe"></div><div id="f-sugere"></div></div>
+    <p class="veredito" id="ficha-veredito"></p>
+    <p id="explicacao"></p>
+    <p class="so-leitor" id="ficha-lida" aria-live="polite"></p>
   </div>
-  <button type="button" class="ver-todos" id="ver-todos"></button>
+  <div class="casos" id="casos" role="group" aria-label="Jogadores sugeridos"></div>
+
+  <details class="mais" id="duelo">
+    <summary>Comparar dois jogadores</summary>
+    <div class="placar">
+      <div class="dupla">
+        <div class="nome-campo"><input id="duelo-0" class="nome" type="text" role="combobox" aria-label="Primeiro jogador" aria-expanded="false" aria-controls="duelo-0-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="duelo-0-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul><p id="duelo-0-quem"></p></div>
+        <b class="contra" aria-hidden="true">×</b>
+        <div class="nome-campo"><input id="duelo-1" class="nome" type="text" role="combobox" aria-label="Segundo jogador" aria-expanded="false" aria-controls="duelo-1-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="duelo-1-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul><p id="duelo-1-quem"></p></div>
+      </div>
+      <div id="duelo-linhas"></div>
+      <p class="resumo" id="duelo-resumo" aria-live="polite"></p>
+    </div>
+    <div class="casos" id="duelo-casos" role="group" aria-label="Duelos sugeridos"></div>
+  </details>
+
+  <details class="mais elenco" id="elenco">
+    <summary>Ver a lista completa</summary>
+    <div class="filtros" role="group" aria-label="Filtros da lista">
+      <label class="escolha">Time<select id="f-time"></select></label>
+      <div class="escolha" role="group" aria-labelledby="r-fase"><span id="r-fase">Contrato</span><div class="opcoes" id="f-fase"></div></div>
+      <div class="escolha" role="group" aria-labelledby="r-posicao"><span id="r-posicao">Posição</span><div class="opcoes" id="f-posicao"></div></div>
+    </div>
+    <p class="aviso" id="elenco-aviso" aria-live="polite"></p>
+    <p class="legenda" aria-hidden="true"><span><i class="ambar"></i>Recebe</span><span><i class="branca"></i>Quem joga igual recebe</span><span>1 lâmpada = US$ 1 milhão</span></p>
+    <p class="rescisao" id="elenco-rescisao" hidden>* Parte do valor é rescisão paga por um time anterior.</p>
+    <div class="colunas">
+      <div><h3><b id="conta-mais"></b> mais que quem joga igual</h3><ol id="lista-mais"></ol></div>
+      <div><h3><b id="conta-menos"></b> menos que quem joga igual</h3><ol id="lista-menos"></ol></div>
+    </div>
+    <button type="button" class="ver-todos" id="ver-todos"></button>
+  </details>
 </section>
 </main>
 
 <footer class="fim">
-  <h2>O que o número não diz</h2>
-  <div>
-    <p><b>Sugerido não é valor justo.</b> É o que uma regressão prevê para quem tem essas estatísticas, idade e posição. Ela aprendeu com os 255 jogadores que já negociaram contrato, e cada um é previsto por modelos que não o viram.</p>
-    <p><b>A folga é grande.</b> O erro mediano é de 34%. Lesões, prêmios e defesa fora das estatísticas não entram na conta. Serve para comparar jogadores, não para definir uma proposta.</p>
-    <p><b>É associação, não causa.</b> Muitos contratos foram assinados anos antes, e quem ganha mais também pode receber mais minutos por isso.</p>
-    <p><b>Quem ficou fora.</b> Dos 539 que entraram em quadra, 93 não tinham contrato de temporada inteira ou salário confirmado. No contrato seguinte, outros 11 novatos não têm salário de temporada inteira na fonte. Contados como os menores salários, os números 0,15 e 0,87 vão a 0,30 e 0,73. Dados do Basketball Reference, HoopsHype, ESPN e Wikipédia.</p>
-  </div>
-  <p class="assina"><a href="https://github.com/ArthurGoon/salarios-nba">Código, método e resultados completos</a><span>Arthur Gon</span></p>
+  <h2>A conta por trás do placar</h2>
+  <dl>
+    <div><dt>97%</dt><dd>do salário dos 114 novatos se explica pelo lugar na fila e pelo ano do contrato.</dd></div>
+    <div><dt>68%</dt><dd>do salário dos 255 que já negociaram se explica por estatísticas e idade.</dd></div>
+    <div><dt>34%</dt><dd>é o erro típico da estimativa. Ela compara jogadores, não define proposta.</dd></div>
+  </dl>
+  <p class="assina"><span>Regressão Ridge em Python, com cada jogador previsto por modelos que não o viram. <a href="https://github.com/ArthurGoon/salarios-nba">Código e método</a></span><span>Arthur Gon</span></p>
 </footer>
-<div class="dica" id="dica" hidden></div>
 <script type="module" src="js/pagina.js"></script>
 </body>
 </html>

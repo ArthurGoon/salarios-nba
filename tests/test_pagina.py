@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 
+import pandas as pd
 import pytest
 
 from analise import RAIZ, RESULTADOS
@@ -22,26 +23,22 @@ def virgula(v):
 
 
 def test_numeros_escritos_na_pagina():
-    m, n, c = R["mercado"], R["novatos"], R["contrato_seguinte"]
-    turma, todos = c["turmas_2019_e_2020"], c["quem_saiu_conta_como_ultimo"]
+    m, n = R["mercado"], R["novatos"]
     novatos = [j for j in JOGADORES if j["fase"] == NOVATO]
     assert round(10 * sum(j["salario"] < j["sugerido"] for j in novatos) / len(novatos)) == 8
     esperado = [
-        f"São {n['jogadores']} novatos da 1ª rodada",
-        f"{100 * n['r2_draft']:.0f}% das diferenças de salário se explicam pela ordem",
-        f"{100 * n['r2_desempenho']:.0f}% das diferenças de salário se explicam por estatísticas",
-        f"{100 * m['r2']:.0f}% das diferenças de salário se explicam por estatísticas",
-        f"Estes {R['por_fase'][MERCADO]} são das turmas", f"os {R['por_fase'][MERCADO]} jogadores que já negociaram",
-        f"Dos {c['com_salario_depois']} que seguiram na liga",
-        f"{virgula(turma['modelo'][0])} o que o jogo sugere",
-        f"{sum(j['seguinte'] > j['sugerido'] for j in JOGADORES if j['seguinte'])} passaram a receber mais",
-        f"{virgula(turma['salario_de_novato'][0])} o salário de novato",
-        f"outros {c['novatos'] - c['com_salario_depois']} novatos não têm salário",
-        f"os números {virgula(turma['salario_de_novato'][0])} e {virgula(turma['modelo'][0])} "
-        f"vão a {virgula(todos['salario_de_novato'][0])} e {virgula(todos['modelo'][0])}",
-        f"erro mediano é de {m['erro_mediano_pct']:.0f}%",
-        f"Dos {R['jogadores_na_temporada']} que entraram em quadra, {len(DADOS['fora'])} não tinham"]
+        "oito em cada dez recebem menos",
+        f"{100 * n['r2_draft']:.0f}%do salário dos {n['jogadores']} novatos",
+        f"{100 * m['r2']:.0f}%do salário dos {R['por_fase'][MERCADO]} que já negociaram",
+        f"{m['erro_mediano_pct']:.0f}%é o erro típico"]
     assert not [e for e in esperado if e not in PAGINA]
+    assert f"um dos {len(JOGADORES)} jogadores" in (DOCS / "index.html").read_text(encoding="utf-8")
+
+
+def test_abertura_diz_a_verdade_sobre_haliburton():
+    todos = pd.read_csv(RAIZ / "dados" / "jogadores.csv")
+    ele = todos.set_index("jogador").loc["Tyrese Haliburton"]
+    assert (todos["AST"] > ele["AST"]).sum() == 1 and ele["idade"] == 22
 
 
 @pytest.fixture(scope="module")
@@ -63,6 +60,9 @@ def navegador():
         duelos: jogadores.flatMap((a, i) => jogadores.slice(i + 1, i + 6).map((b) => c.resumoDoDuelo(a, b)))
           .concat(jogadores.map((j) => c.resumoDoDuelo(j, c.adversario(j, jogadores)))),
         xaras: c.resumoDoDuelo(achar("Jamal Murray"), achar("Dejounte Murray")),
+        fila: c.turmaDe2020(jogadores).map((j) => j.nome),
+        depois: c.contarDepois(c.turmaDe2020(jogadores)),
+        chutes: [1, 4, 5, 6, 20, 48].map((v) => c.chute(v, achar("Tyrese Haliburton"))),
         mesmo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Tyrese Maxey")),
       }}));"""
     saida = subprocess.run([node, "--input-type=module", "-e", codigo], capture_output=True, text=True, check=True)
@@ -73,11 +73,13 @@ def test_veredito_segue_a_faixa_e_o_contrato(navegador):
     for j, (nome, lugar, veredito, explicacao) in zip(JOGADORES, navegador["jogadores"], strict=True):
         assert nome == j["nome"]
         assert lugar == ("mais" if j["salario"] > j["maior"] else "menos" if j["salario"] < j["menor"] else "dentro")
-        assert ("fila do draft" in veredito) == (j["fase"] == NOVATO)
+        assert ("liga tabela" in veredito) == (j["fase"] == NOVATO)
         perto = max(j["salario"], j["sugerido"]) < 1.5 * min(j["salario"], j["sugerido"])
         if j["fase"] == MERCADO:
-            assert veredito == {"mais": "Não. Ganha mais que o esperado", "menos": "Não. Ganha menos que o esperado",
-                                "dentro": "Sim, dentro da margem" if perto else "Talvez. A margem é larga"}[lugar]
+            meio = "Justo. Recebe perto de quem joga igual" if perto else "Talvez justo. A margem é larga"
+            assert veredito == {"mais": "Caro. Recebe mais que quem joga igual",
+                                "menos": "Barato. Recebe menos que quem joga igual",
+                                "dentro": meio}[lugar]
         assert ("rescisão" in explicacao) == bool(j["rescisao"])
         assert not re.search(r"undefined|NaN|null| 0ª", explicacao), nome
 
@@ -89,10 +91,28 @@ def test_filtro_e_duelo(navegador):
     maxey, simons = (next(j for j in JOGADORES if j["nome"] == n) for n in ("Tyrese Maxey", "Anfernee Simons"))
     vezes = f"{simons['salario'] / maxey['salario']:.1f}".replace(".", ",")
     assert f"Simons recebe {vezes} vezes o salário de Maxey" in navegador["duelo"]
-    assert "valem quase o mesmo" in navegador["duelo"]
+    assert "O jogo dos dois vale quase o mesmo" in navegador["duelo"]
     assert not [d for d in navegador["duelos"] if re.search(r"undefined|NaN|Infinity|\.\.", d)]
-    assert navegador["xaras"].startswith("O jogo sugere mais para Dejounte Murray, mas Jamal Murray recebe 85% a mais")
+    assert navegador["xaras"].startswith("O jogo de Dejounte Murray vale mais, mas Jamal Murray recebe 85% a mais")
     assert navegador["mesmo"] == "Escolha dois jogadores diferentes."
+
+
+def test_fila_e_contrato_seguinte(navegador):
+    fila = [j for j in JOGADORES if j["fase"] == NOVATO and j["draft"] == j["contrato"] == 2020]
+    fila.sort(key=lambda j: j["escolha"])
+    assert set(range(1, 31)) - {j["escolha"] for j in fila} == {23, 24}
+    assert navegador["fila"] == [j["nome"] for j in fila] and len(fila) == 28
+    assert [j["salario"] for j in fila] == sorted((j["salario"] for j in fila), reverse=True)
+    seguiram = [j for j in fila if j["seguinte"]]
+    assert [j["nome"] for j in seguiram if j["seguinte"] < j["salario"]] == ["James Wiseman"]
+    assert navegador["depois"] == ("A fila agora vai de quem joga melhor a quem joga pior. "
+                                   "Haliburton foi de 4,2 para 37,1, e só Wiseman, o antigo 2º, passou a ganhar menos.")
+
+
+def test_resposta_ao_palpite(navegador):
+    assert navegador["chutes"] == ["Você chutou 1. É um pouco mais.", "Na mosca. Pouca gente acerta.",
+                                   "Na mosca. Pouca gente acerta.", "Você chutou 6. São só 4,2.",
+                                   "Você chutou 20. São só 4,2.", "Você chutou 48. São só 4,2."]
 
 
 def test_pagina_nao_pede_nada_de_fora():

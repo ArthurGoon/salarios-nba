@@ -45,7 +45,7 @@ export function acender(camada, de, ate) {
 const regua = document.createElement("canvas").getContext("2d");
 export function ajustarNome(campo, maximo) {
   const estilo = getComputedStyle(campo);
-  const cabe = campo.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight) - 4;
+  const cabe = campo.offsetWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight) - 4;
   regua.font = "100px Camisa";
   const largura = regua.measureText(campo.value.toUpperCase() || "NOME").width;
   campo.style.fontSize = `${Math.max(16, Math.min(maximo, (cabe / largura) * 100))}px`;

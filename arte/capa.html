@@ -6,38 +6,31 @@
 <link rel="stylesheet" href="../docs/estilo.css">
 <style>
   body { width: 1280px; height: 640px; overflow: hidden; }
-  .ginasio { display: block; width: 1280px; height: 640px; min-height: 0; padding: 0; }
-  .piso-fundo { height: 170px; }
-  h1 { position: relative; z-index: 3; padding-top: 34px; font-size: 104px; line-height: 1; text-align: center; white-space: nowrap; }
-  .capa-placar { position: absolute; z-index: 2; left: 70px; right: 70px; top: 168px; height: 366px; padding: 0 44px; background: var(--painel); border: 7px solid var(--moldura); border-radius: 6px; }
-  .capa-placar::before, .capa-placar::after { content: ""; position: absolute; z-index: -1; bottom: 100%; width: 6px; height: 200px; background: var(--moldura); }
-  .capa-placar::before { left: 0; }
-  .capa-placar::after { right: 0; }
-  .capa-nome { width: max-content; margin: -7px auto 4px; padding: 12px 30px 8px; background: var(--cal); color: var(--painel); font: 46px/1 Camisa; text-transform: uppercase; }
-  .lados { display: flex; justify-content: space-between; font: 40px/1 Camisa; text-transform: uppercase; }
-  .lados small { font: bold 26px Lato; text-transform: none; color: var(--cal); }
-  .lados canvas { display: block; width: 500px; aspect-ratio: 19 / 8; margin-top: 10px; }
-  .lados div:last-child { color: var(--branco); }
-  .lados div:first-child { color: var(--ambar); }
-  .capa-reflexo canvas { position: absolute; top: 520px; width: 610px; height: 200px; filter: blur(8px); opacity: .5; mix-blend-mode: screen; }
-  .capa-pe { position: absolute; z-index: 3; left: 70px; right: 70px; bottom: 26px; display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; }
+  .ginasio { --luz: .75; width: 1280px; height: 640px; min-height: 0; padding: 0; }
+  .piso-fundo { height: 190px; }
+  .atleta { left: -10px; height: 610px; bottom: -70px; }
+  h1 { position: absolute; z-index: 3; left: 520px; top: 40px; font-size: 84px; line-height: 1; white-space: nowrap; }
+  .placares { left: 520px; right: auto; top: 238px; width: 700px; }
+  .palpite { display: flex; align-items: center; gap: 28px; padding: 20px 30px; font-size: 32px; line-height: 1.25; text-align: left; }
+  .palpite::before, .palpite::after { height: 20px; }
+  .palpite canvas { flex: none; width: 400px; margin: 0; }
+  .palpite b { color: var(--ambar); font: 46px/1.1 Camisa; text-transform: uppercase; }
+  .pe { position: absolute; z-index: 3; left: 520px; top: 510px; width: 700px; font-size: 30px; font-weight: 700; line-height: 1.35; }
 </style>
 <div class="ginasio">
   <div class="piso-fundo"><i></i></div>
-  <h1>Ele ganha pelo que joga?</h1>
-  <div class="capa-placar">
-    <p class="capa-nome">Tyrese Haliburton</p>
-    <div class="lados"><div>Recebe <small>US$ milhões</small><canvas id="a"></canvas></div><div style="text-align:right">O jogo sugere<canvas id="b"></canvas></div></div>
-  </div>
-  <div class="capa-reflexo"><canvas id="ra" style="left:70px"></canvas><canvas id="rb" style="right:70px"></canvas></div>
-  <p class="capa-pe"><span>Salários da NBA, 2022-23</span><span>Arthur Gon | github.com/ArthurGoon</span></p>
+  <div class="clarao"></div>
+  <h1>Quanto ele ganha<br>por ano?</h1>
+  <div class="placares"><div class="placar palpite"><canvas id="n"></canvas><p><b>milhões</b><br>de dólares</p></div></div>
+  <p class="pe">Quem joga igual recebe <span id="vale"></span>.<br>Salários da NBA, por Arthur Gon</p>
 </div>
 <script type="module">
-  import { AMBAR, BRANCO, Letreiro } from "../docs/js/letreiro.js";
-  const dados = await (await fetch("../docs/dados.json")).json();
-  const j = dados.jogadores.find(([nome]) => nome === "Tyrese Haliburton");
-  const valor = (coluna) => j[dados.colunas.indexOf(coluna)];
-  new Letreiro(document.getElementById("a"), document.getElementById("ra"), AMBAR).mostrar(valor("salario"));
-  new Letreiro(document.getElementById("b"), document.getElementById("rb"), BRANCO).mostrar(valor("sugerido"));
+  import { AMBAR, Letreiro } from "../docs/js/letreiro.js";
+  import { lerJogadores, milhoes } from "../docs/js/calculos.js";
+  const [dados, pagina] = await Promise.all([fetch("../docs/dados.json").then((r) => r.json()), fetch("../docs/index.html").then((r) => r.text())]);
+  const j = lerJogadores(dados).find(({ nome }) => nome === "Tyrese Haliburton");
+  document.querySelector(".ginasio").append(new DOMParser().parseFromString(pagina, "text/html").querySelector(".atleta"));
+  document.getElementById("vale").textContent = milhoes(j.sugerido);
+  new Letreiro(document.getElementById("n"), null, AMBAR).mostrar(j.salario);
 </script>
 </html>

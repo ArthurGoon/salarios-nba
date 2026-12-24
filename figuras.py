@@ -48,7 +48,7 @@ def duas_regras(d):
     b.set_title(f"{len(m)} jogadores que já negociaram", loc="left", fontsize=14)
     fig.tight_layout(w_pad=3)
     salvar(fig, "duas_regras.png", "Novato recebe pela ordem do draft. Depois, o jogo passa a contar",
-           "Cada ponto é um jogador na temporada 2022-23. A linha de cima dos novatos é a turma de 2019, no quarto ano")
+           "Cada ponto é um jogador na temporada 2022-23. A linha de cima dos novatos é a de 2019, no quarto ano")
 
 
 def grupos():

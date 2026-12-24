@@ -16,13 +16,22 @@ const DESENHO = {
 const [COLUNAS, LINHAS] = [19, 8]; // a última linha é só da ponta da vírgula
 const INICIO = [0, 6, 14]; // coluna em que começa cada algarismo; a vírgula fica na 12
 
-function acesas(valor) {
+function acesas(valor, semDecimal) {
   const [inteiro, decimal] = numero(valor).split(",");
   const mapa = new Uint8Array(COLUNAS * LINHAS);
+  if (semDecimal) {
+    const algarismos = [...String(Math.round(valor)).padStart(2, " ")];
+    const inicio = valor < 9.5 ? 1 : 4; // um algarismo só também fica no meio
+    algarismos.forEach((a, k) => DESENHO[a].split(" ").forEach((linha, y) => {
+      [...linha].forEach((bit, x) => { if (bit === "1") mapa[y * COLUNAS + inicio + k * 6 + x] = 1; });
+    }));
+    return mapa;
+  }
+  const recuo = inteiro.length === 1 ? 3 : 0;
   [...inteiro.padStart(2, " "), decimal].forEach((a, k) => DESENHO[a].split(" ").forEach((linha, y) => {
-    [...linha].forEach((bit, x) => { if (bit === "1") mapa[y * COLUNAS + INICIO[k] + x] = 1; });
+    [...linha].forEach((bit, x) => { if (bit === "1") mapa[y * COLUNAS + INICIO[k] - recuo + x] = 1; });
   }));
-  mapa[(LINHAS - 2) * COLUNAS + 12] = mapa[(LINHAS - 1) * COLUNAS + 11] = 1;
+  mapa[(LINHAS - 2) * COLUNAS + 12 - recuo] = mapa[(LINHAS - 1) * COLUNAS + 11 - recuo] = 1;
   return mapa;
 }
 
@@ -49,8 +58,8 @@ function lampada(raio, centro, borda, halo) {
 
 export class Letreiro {
   // reflexo: segundo canvas, que repete o desenho no piso encerado
-  constructor(tela, reflexo, [centro, borda, halo]) {
-    Object.assign(this, { tela, reflexo, tons: [centro, borda, halo], valor: 0, brilho: new Float32Array(COLUNAS * LINHAS) });
+  constructor(tela, reflexo, [centro, borda, halo], inteiro = false) {
+    Object.assign(this, { tela, reflexo, tons: [centro, borda, halo], inteiro, valor: 0, brilho: new Float32Array(COLUNAS * LINHAS) });
     this.medir();
   }
 
@@ -74,11 +83,19 @@ export class Letreiro {
     const alvo = valor / 1e6;
     this.parar = animar(850, (t) => {
       this.valor = de + (alvo - de) * suave(limitar(t * 1.15, 0, 1));
-      const mapa = acesas(this.valor);
+      const mapa = acesas(this.valor, this.inteiro);
       // lâmpada acende rápido e apaga devagar
       for (let i = 0; i < mapa.length; i++) this.brilho[i] += (mapa[i] - this.brilho[i]) * (t === 1 ? 1 : mapa[i] ? 0.6 : 0.28);
       this.pintar();
     });
+  }
+
+  // sem contagem, para acompanhar o dedo
+  fixar(valor) {
+    this.parar?.();
+    this.valor = valor;
+    this.brilho.set(acesas(valor, this.inteiro));
+    this.pintar();
   }
 
   pintar() {

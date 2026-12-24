@@ -4,7 +4,7 @@ import { $, acender, ajustarNome, elemento, fileira } from "./comum.js";
 import { criarBusca } from "./busca.js";
 
 const LINHAS = [
-  ["Recebe, em US$ milhões", "salario", "ambar"], ["O jogo sugere, em US$ milhões", "sugerido", "branca"], ["Minutos por jogo", "minutos"], ["Pontos", "pontos"],
+  ["Recebe, em US$ milhões", "salario", "ambar"], ["Quem joga igual recebe, em US$ milhões", "sugerido", "branca"], ["Minutos por jogo", "minutos"], ["Pontos", "pontos"],
   ["Rebotes", "rebotes"], ["Assistências", "assistencias"],
 ];
 const DUELOS = [["Tyrese Maxey", "Anfernee Simons"], ["Brook Lopez", "Rudy Gobert"], ["LeBron James", "Stephen Curry"], ["Ja Morant", "Trae Young"]];
@@ -22,7 +22,7 @@ export function criarDuelo(dados) {
     const maior = Math.max(...dados.jogadores.map((j) => j[coluna]));
     const lados = [0, 1].map((k) => {
       const lado = elemento("div", undefined, `lado lado-${k}`);
-      const [quem, valor] = [elemento("span", undefined, "quem"), elemento("b")];
+      const [quem, valor] = [elemento("span", undefined, "dono"), elemento("b")];
       const barra = luz ? fileira(luz) : elemento("span", undefined, "barra-lisa");
       if (luz) lado.append(quem, barra, valor);
       else {

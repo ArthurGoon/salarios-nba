@@ -51,7 +51,7 @@ def salarios_espn(temporada):
 
 
 def acima_da_escala(d):
-    """Novatos que recebem mais do que dois ou mais colegas de turma escolhidos antes deles.
+    """Novatos que recebem mais do que dois ou mais novatos do mesmo ano escolhidos antes deles.
 
     Na escala, quem é escolhido depois recebe menos. Quem foge disso soma outro pagamento, em geral uma rescisão.
     """

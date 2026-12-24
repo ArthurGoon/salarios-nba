@@ -2,12 +2,12 @@
 import { INICIO, MERCADO, NOVATO, POSICOES, filtrar, milhoes, dolares } from "./calculos.js";
 import { $, acender, elemento, fileira, semMovimento } from "./comum.js";
 
-const CONTRATOS = [[MERCADO, "Já negociou"], [NOVATO, "Novato da 1ª rodada"], [INICIO, "Primeiros anos"], ["", "Todos"]];
+const CONTRATOS = [[MERCADO, "Já negociou"], [NOVATO, "Contrato tabelado"], [INICIO, "Primeiros anos"], ["", "Todos"]];
 const AVISOS = {
-  [NOVATO]: "A liga fixa o salário deles pela fila do draft. Receber menos aqui é regra, não injustiça.",
-  [INICIO]: "São das turmas do draft de 2019 a 2022, fora da 1ª rodada. O sugerido é o que recebe quem já negociou contrato.",
-  "": "Aqui entram novatos, com salário fixado pela liga.",
-  [MERCADO]: "São das turmas do draft até 2018 e já puderam negociar contrato.",
+  [NOVATO]: "São os novatos da 1ª rodada. A liga fixa o salário deles.",
+  [INICIO]: "Entraram de 2019 a 2022, fora da 1ª rodada.",
+  "": "Aqui entram os novatos, com salário fixado pela liga.",
+  [MERCADO]: "Entraram até 2018 e já puderam negociar.",
 };
 
 export function criarElenco({ jogadores, times }, aoEscolher) {
@@ -25,7 +25,7 @@ export function criarElenco({ jogadores, times }, aoEscolher) {
     acender(f.children[1], 0, j.salario);
     f.children[2].style.left = `${(j.sugerido / 48e6) * 100}%`;
     b.append(elemento("b", j.nome + (j.rescisao ? "*" : "")), elemento("span", milhoes(j.salario), "recebe"), elemento("span", milhoes(j.sugerido), "sugere"), f);
-    b.setAttribute("aria-label", `${j.nome}: recebe ${dolares(j.salario)}, o jogo sugere ${dolares(j.sugerido)}`);
+    b.setAttribute("aria-label", `${j.nome}: recebe ${dolares(j.salario)}, quem joga igual recebe ${dolares(j.sugerido)}`);
     b.addEventListener("click", () => aoEscolher(j));
     const li = elemento("li");
     li.append(b);
@@ -59,7 +59,7 @@ export function criarElenco({ jogadores, times }, aoEscolher) {
       $(id).textContent = `${length} ${length === 1 ? "recebe" : "recebem"}`;
     }
     const total = `${lista.length} ${lista.length === 1 ? "jogador" : "jogadores"}`;
-    $("elenco-aviso").textContent = `${total}${iguais ? `, ${iguais} com salário igual ao sugerido` : ""}. ${AVISOS[filtro.fase]}`;
+    $("elenco-aviso").textContent = `${total}${iguais ? `, ${iguais} no mesmo valor` : ""}. ${AVISOS[filtro.fase]}`;
     $("elenco-rescisao").hidden = ![...mais.slice(0, cabe), ...menos.slice(0, cabe)].some((j) => j.rescisao);
     const sobra = Math.max(mais.length, menos.length) > (innerWidth < 900 ? 5 : 8);
     $("ver-todos").hidden = !sobra;

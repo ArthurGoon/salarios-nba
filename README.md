@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/ArthurGoon/salarios-nba/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/salarios-nba/actions/workflows/ci.yml)
 
-**Um jogador da NBA é pago pelo que joga ou pela regra do contrato em que está?**
+[![Um jogador de costas olha o placar: o palpite é 28 milhões, a resposta é 4,2 e quem joga igual recebe perto de 25,4](docs/painel.gif)](https://arthurgoon.github.io/salarios-nba/)
 
-[![O placar mostra Tyrese Haliburton com 4,2 milhões recebidos e 25,4 sugeridos, e a quadra mostra os novatos depois do primeiro contrato](docs/painel.gif)](https://arthurgoon.github.io/salarios-nba/)
+**[Abrir a página e dar um palpite](https://arthurgoon.github.io/salarios-nba/)**
 
-**[Abrir o painel](https://arthurgoon.github.io/salarios-nba/)**: escolha um dos 446 jogadores e compare o que ele recebe com o que o jogo dele sugere.
+Quem jogava como Tyrese Haliburton recebia perto de US$ 25 milhões por ano. Ele recebia 4,2. O motivo é a regra da liga: o primeiro contrato tem salário fixado pela ordem em que o jogador foi escolhido no draft, a seleção de estreantes. Quando pôde negociar, passou a receber o equivalente a 37,1.
 
-Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um desempenho mostra quem custa pouco, quem custa muito e quem vai ficar caro na próxima renovação. Este projeto responde com os salários e as estatísticas da temporada 2022-23.
+**No primeiro contrato, a ordem do draft explica 97% do salário. Depois da negociação, estatísticas e idade explicam 68%. O salário de novato diz pouco sobre o contrato seguinte, e o desempenho diz muito.**
 
 ## O que os dados mostram
 
@@ -44,14 +44,12 @@ Todo time trabalha com um teto de gastos. Saber quanto o mercado paga por um des
 
 Modelos mais complexos não melhoram o resultado, então ficou o mais simples de explicar.
 
-## Limites
+## Como ler os números
 
-- **Associação, não causa.** O salário foi combinado antes da temporada. Quem ganha mais também pode receber mais minutos por ganhar mais.
-- **Desempenho passado.** Com as estatísticas de 2021-22 no lugar das de 2022-23, o modelo explica 72% em vez de 67% nos 238 jogadores que atuaram nas duas. A diferença ainda cabe na margem de erro, mas combina com contratos assinados anos antes.
-- **Erro grande por jogador.** O erro mediano é de 34%, e a faixa em que caem 8 de cada 10 salários é larga. Serve para comparar jogadores, não para definir uma proposta.
-- **Fora da conta.** Lesões, prêmios, marketing e defesa que não aparece nas estatísticas.
-- **Rescisões.** Em 22 jogadores, parte do salário é paga por um time anterior. O painel avisa quem são.
-- **Contrato seguinte.** Dos 54 novatos de 2019 e 2020, 11 não tinham salário de temporada inteira na fonte e ficaram fora da comparação. O ano é o da assinatura, que é quando começam as quatro temporadas da tabela. Se eles entram como os últimos da fila, a correlação do modelo cai para 0,73 e a do salário de novato sobe para 0,30. Parte da turma de 2019 renovou antes da temporada 2022-23. Só com a turma de 2020, que renovou depois, o resultado se repete: 0,04 para o salário de novato e 0,87 para o modelo.
+- **O sugerido compara, não define proposta.** O erro mediano é de 34%, e lesões, prêmios e marketing não entram na conta.
+- **É associação, não causa.** O salário foi combinado antes da temporada, e quem ganha mais também pode receber mais minutos por isso.
+- **Contrato seguinte.** Dos 54 novatos de 2019 e 2020, 11 não tinham salário de temporada inteira na fonte. Se eles entram como os últimos da fila, a correlação do modelo vai a 0,73 e a do salário de novato, a 0,30. Só com os novatos de 2020, o resultado se repete: 0,04 para o salário de novato e 0,87 para o modelo.
+- **Rescisões.** Em 22 jogadores, parte do salário é paga por um time anterior. A página avisa quem são.
 
 ## Rodar
 
@@ -66,9 +64,7 @@ python -m pytest tests     # confere dados, modelo e painel
 
 Para ver o painel no computador: `python -m http.server -d docs` e abra `http://localhost:8000`.
 
-A página não usa biblioteca externa. A fonte dos letreiros e o piso da quadra são gerados pelos scripts de `arte/`.
-
-Projeto da disciplina de Mineração de Dados, UFSCar, 2026.
+A página é HTML, CSS e JavaScript, sem biblioteca externa. A fonte dos letreiros, o piso da quadra e a capa são gerados pelos arquivos de `arte/`.
 
 <details>
 <summary>English summary</summary>
