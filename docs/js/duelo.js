@@ -31,7 +31,7 @@ export function criarDuelo(dados) {
       }
       return { lado, quem, valor, barra: barra.firstChild };
     });
-    const linha = elemento("div", undefined, luz ? "linha dinheiro" : "linha");
+    const linha = elemento("div", undefined, luz ? `linha dinheiro ${luz}` : "linha");
     linha.append(elemento("span", rotulo, "rotulo"), lados[0].lado, lados[1].lado);
     return { coluna, luz, maior, lados, linha };
   });

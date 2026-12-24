@@ -29,14 +29,15 @@ def test_numeros_escritos_na_pagina():
     esperado = [
         f"São {n['jogadores']} novatos da 1ª rodada",
         f"{100 * n['r2_draft']:.0f}% das diferenças de salário se explicam pela ordem",
-        f"{100 * n['r2_desempenho']:.0f}% é quanto o desempenho",
+        f"{100 * n['r2_desempenho']:.0f}% das diferenças de salário se explicam por estatísticas",
         f"{100 * m['r2']:.0f}% das diferenças de salário se explicam por estatísticas",
-        f"Estes {R['por_fase'][MERCADO]} entraram", f"os {R['por_fase'][MERCADO]} jogadores que já negociaram",
-        f"São os {c['com_salario_depois']} que seguiram na liga",
-        f"{virgula(turma['modelo'][0])} em uma escala até 1",
-        f"salário de novato fica em {virgula(turma['salario_de_novato'][0])}",
-        f"Outros {c['novatos'] - c['com_salario_depois']} ficaram sem contrato",
-        f"os números são {virgula(todos['modelo'][0])} e {virgula(todos['salario_de_novato'][0])}",
+        f"Estes {R['por_fase'][MERCADO]} são das turmas", f"os {R['por_fase'][MERCADO]} jogadores que já negociaram",
+        f"Dos {c['com_salario_depois']} que seguiram na liga",
+        f"{virgula(turma['modelo'][0])} a do que o jogo sugere",
+        f"{sum(j['seguinte'] > j['sugerido'] for j in JOGADORES if j['seguinte'])} passaram a receber mais",
+        f"{virgula(turma['salario_de_novato'][0])} a dos salários de novato",
+        f"Outros {c['novatos'] - c['com_salario_depois']} não têm salário",
+        f"os números são {virgula(todos['salario_de_novato'][0])} e {virgula(todos['modelo'][0])}",
         f"erro mediano é de {m['erro_mediano_pct']:.0f}%",
         f"Dos {R['jogadores_na_temporada']} que entraram em quadra, {len(DADOS['fora'])} não tinham"]
     assert not [e for e in esperado if e not in PAGINA]
@@ -59,6 +60,7 @@ def navegador():
         filtro: c.filtrar(jogadores, {{ time: "13", posicao: "PG", fase: "" }}).map((j) => j.nome),
         duelo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Anfernee Simons")),
         duelos: jogadores.flatMap((a, i) => jogadores.slice(i + 1, i + 6).map((b) => c.resumoDoDuelo(a, b))),
+        xaras: c.resumoDoDuelo(achar("Jamal Murray"), achar("Dejounte Murray")),
         mesmo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Tyrese Maxey")),
       }}));"""
     saida = subprocess.run([node, "--input-type=module", "-e", codigo], capture_output=True, text=True, check=True)
@@ -70,9 +72,10 @@ def test_veredito_segue_a_faixa_e_o_contrato(navegador):
         assert nome == j["nome"]
         assert lugar == ("mais" if j["salario"] > j["maior"] else "menos" if j["salario"] < j["menor"] else "dentro")
         assert ("fila do draft" in veredito) == (j["fase"] == NOVATO)
+        perto = max(j["salario"], j["sugerido"]) < 1.5 * min(j["salario"], j["sugerido"])
         if j["fase"] == MERCADO:
             assert veredito == {"mais": "Não. Ganha mais que o esperado", "menos": "Não. Ganha menos que o esperado",
-                                "dentro": "Dentro do esperado"}[lugar]
+                                "dentro": "Sim, dentro da margem" if perto else "Talvez. A margem é larga"}[lugar]
         assert ("rescisão" in explicacao) == bool(j["rescisao"])
         assert not re.search(r"undefined|NaN|null| 0ª", explicacao), nome
 
@@ -85,7 +88,8 @@ def test_filtro_e_duelo(navegador):
     vezes = f"{simons['salario'] / maxey['salario']:.1f}".replace(".", ",")
     assert f"Simons recebe {vezes} vezes o salário de Maxey" in navegador["duelo"]
     assert "valem quase o mesmo" in navegador["duelo"]
-    assert not [d for d in navegador["duelos"] if re.search(r"undefined|NaN|Infinity", d)]
+    assert not [d for d in navegador["duelos"] if re.search(r"undefined|NaN|Infinity|\.\.", d)]
+    assert navegador["xaras"].startswith("O jogo sugere mais para Dejounte Murray, mas Jamal Murray recebe 85% a mais")
     assert navegador["mesmo"] == "Escolha dois jogadores diferentes."
 
 

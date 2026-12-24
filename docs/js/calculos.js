@@ -7,7 +7,7 @@ export const LAMPADAS = 48; // cada uma vale US$ 1 milhão; o maior salário da 
 export const numero = (v, casas = 1) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 export const milhoes = (v) => numero(v / 1e6);
 export const dolares = (v) => `US$\u00a0${milhoes(v)}\u00a0mi`;
-export const simples = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.'’]/g, "").replace(/-/g, " ").toLowerCase();
+export const simples = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.'’]/g, "").replace(/[-\s]+/g, " ").toLowerCase();
 export const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 export const sobrenome = (nome) => nome.split(" ").slice(1).join(" ") || nome;
 
@@ -24,17 +24,20 @@ export function lugar(j) {
   return j.salario < j.menor ? "menos" : "dentro";
 }
 
+const vezesEntre = ({ salario, sugerido }) => Math.max(salario, sugerido) / Math.min(salario, sugerido);
+
 export function veredito(j) {
   if (j.fase === NOVATO) return "Não. Ganha pela fila do draft";
-  if (j.fase === INICIO) return "Ainda está nos primeiros anos";
-  return { mais: "Não. Ganha mais que o esperado", menos: "Não. Ganha menos que o esperado", dentro: "Dentro do esperado" }[lugar(j)];
+  if (j.fase === INICIO) return "Cedo para dizer. Está nos primeiros anos";
+  if (lugar(j) === "dentro") return vezesEntre(j) < 1.5 ? "Sim, dentro da margem" : "Talvez. A margem é larga";
+  return lugar(j) === "mais" ? "Não. Ganha mais que o esperado" : "Não. Ganha menos que o esperado";
 }
 
 const emVezes = (v) => numero(v, Math.round(v * 10) % 10 ? 1 : 0);
 
 // Distância entre os dois valores do placar, em palavras.
-export function distancia({ salario, sugerido }) {
-  const [vezes, acima] = [Math.max(salario, sugerido) / Math.min(salario, sugerido), salario > sugerido];
+export function distancia(j) {
+  const [vezes, acima] = [vezesEntre(j), j.salario > j.sugerido];
   if (vezes < 1.1) return "Recebe quase o mesmo que o jogo dele sugere.";
   if (vezes < 1.95) return `${acima ? "Recebe" : "O jogo dele sugere"} ${Math.round(100 * (vezes - 1))}% a mais do que ${acima ? "o jogo dele sugere" : "recebe"}.`;
   return acima ? `Recebe ${emVezes(vezes)} vezes o que o jogo dele sugere.` : `O jogo dele sugere ${emVezes(vezes)} vezes o que recebe.`;
@@ -45,13 +48,15 @@ export function explicacao(j) {
   if (j.fase === NOVATO) {
     frases.push(`Foi a ${j.escolha}ª escolha do draft de ${j.draft}, e a liga fixa o salário de cada lugar da fila.`);
   } else if (j.fase === INICIO) {
-    const entrada = j.escolha ? `como ${j.escolha}ª escolha do draft` : "sem ser escolhido no draft";
-    frases.push(`Entrou em ${j.draft}, ${entrada}. O sugerido é o que recebe quem joga parecido e já negociou contrato.`);
+    const entrada = j.escolha ? `${j.escolha}ª escolha do draft` : "sem ser escolhido no draft";
+    frases.push(`É da turma de ${j.draft}, ${entrada}. O sugerido é o que recebe quem joga parecido e já negociou contrato.`);
   } else {
-    frases.push(`Já negociou contrato, e o salário ${{ mais: "passa da", menos: "fica abaixo da", dentro: "cabe na" }[lugar(j)]} margem da estimativa.`);
+    const porPouco = [j.menor, j.maior].some((v) => milhoes(v) === milhoes(j.salario)) ? "pouco " : "";
+    const onde = { mais: `passa ${porPouco}da`, menos: `fica ${porPouco}abaixo da`, dentro: "cabe na" }[lugar(j)];
+    frases.push(`Já negociou contrato, e o salário ${onde} margem da estimativa.`);
   }
   if (j.rescisao) frases.push("Parte do que recebe é rescisão paga por um time anterior.");
-  if (j.sugerido >= j.teto) frases.push("O sugerido parou no maior salário permitido.");
+  if (j.sugerido >= j.teto) frases.push("O sugerido parou no limite usado na conta.");
   if (j.jogos < 20) frases.push(`Jogou só ${j.jogos} partidas, então a estimativa vale menos.`);
   return frases.join(" ");
 }
@@ -73,7 +78,8 @@ const regra = { [NOVATO]: "está na tabela do draft", [INICIO]: "está nos prime
 
 // Compara dois jogadores em uma frase. "Quase igual" quer dizer até 10% de distância.
 export function resumoDoDuelo(a, b) {
-  const [na, nb] = [a, b].map((j) => sobrenome(j.nome));
+  const xara = sobrenome(a.nome) === sobrenome(b.nome);
+  const [na, nb] = [a, b].map((j) => (xara ? j.nome : sobrenome(j.nome)));
   if (a === b) return "Escolha dois jogadores diferentes.";
   const compara = (x, y) => {
     const [maior, vezes] = x >= y ? [na, x / y] : [nb, y / x];
@@ -89,5 +95,5 @@ export function resumoDoDuelo(a, b) {
   else if (jogo?.maior === dinheiro.maior) frase += `, que recebe ${quanto(dinheiro)}`;
   else frase += `, mas ${dinheiro.maior} recebe ${quanto(dinheiro)}`;
   const contratos = a.fase === b.fase ? "" : ` ${na} ${regra[a.fase]}; ${nb} ${regra[b.fase]}.`;
-  return `${frase}.${contratos}`;
+  return `${frase}.${contratos}`.replaceAll("Jr..", "Jr.");
 }

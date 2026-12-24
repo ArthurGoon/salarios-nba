@@ -8,23 +8,26 @@
   body { width: 1280px; height: 640px; overflow: hidden; }
   .ginasio { display: block; width: 1280px; height: 640px; min-height: 0; padding: 0; }
   .piso-fundo { height: 170px; }
-  h1 { position: relative; z-index: 3; padding-top: 34px; font-size: 116px; line-height: 1; text-align: center; white-space: nowrap; }
-  .capa-placar { position: absolute; z-index: 2; left: 70px; right: 70px; top: 176px; height: 330px; padding: 26px 44px; background: var(--painel); border: 7px solid var(--moldura); border-radius: 6px; }
+  h1 { position: relative; z-index: 3; padding-top: 34px; font-size: 104px; line-height: 1; text-align: center; white-space: nowrap; }
+  .capa-placar { position: absolute; z-index: 2; left: 70px; right: 70px; top: 168px; height: 366px; padding: 0 44px; background: var(--painel); border: 7px solid var(--moldura); border-radius: 6px; }
   .capa-placar::before, .capa-placar::after { content: ""; position: absolute; z-index: -1; bottom: 100%; width: 6px; height: 200px; background: var(--moldura); }
   .capa-placar::before { left: 0; }
   .capa-placar::after { right: 0; }
+  .capa-nome { width: max-content; margin: -7px auto 4px; padding: 12px 30px 8px; background: var(--cal); color: var(--painel); font: 46px/1 Camisa; text-transform: uppercase; }
   .lados { display: flex; justify-content: space-between; font: 40px/1 Camisa; text-transform: uppercase; }
-  .lados canvas { display: block; width: 500px; aspect-ratio: 19 / 7; margin-top: 16px; }
+  .lados small { font: bold 26px Lato; text-transform: none; color: var(--cal); }
+  .lados canvas { display: block; width: 500px; aspect-ratio: 19 / 8; margin-top: 10px; }
   .lados div:last-child { color: var(--branco); }
   .lados div:first-child { color: var(--ambar); }
-  .capa-reflexo canvas { position: absolute; top: 500px; width: 610px; height: 200px; filter: blur(8px); opacity: .5; mix-blend-mode: screen; }
-  .capa-pe { position: absolute; z-index: 3; left: 70px; right: 70px; bottom: 34px; display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; }
+  .capa-reflexo canvas { position: absolute; top: 520px; width: 610px; height: 200px; filter: blur(8px); opacity: .5; mix-blend-mode: screen; }
+  .capa-pe { position: absolute; z-index: 3; left: 70px; right: 70px; bottom: 26px; display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; }
 </style>
 <div class="ginasio">
   <div class="piso-fundo"><i></i></div>
-  <h1>Ganha pelo que joga?</h1>
+  <h1>Ele ganha pelo que joga?</h1>
   <div class="capa-placar">
-    <div class="lados"><div>Recebe<canvas id="a"></canvas></div><div style="text-align:right">O jogo sugere<canvas id="b"></canvas></div></div>
+    <p class="capa-nome">Tyrese Haliburton</p>
+    <div class="lados"><div>Recebe <small>US$ milhões</small><canvas id="a"></canvas></div><div style="text-align:right">O jogo sugere<canvas id="b"></canvas></div></div>
   </div>
   <div class="capa-reflexo"><canvas id="ra" style="left:70px"></canvas><canvas id="rb" style="right:70px"></canvas></div>
   <p class="capa-pe"><span>Salários da NBA, 2022-23</span><span>Arthur Gon | github.com/ArthurGoon</span></p>

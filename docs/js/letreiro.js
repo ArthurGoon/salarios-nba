@@ -1,6 +1,6 @@
 // Número do placar feito de lâmpadas: três algarismos de 5 por 7 e a vírgula.
 import { animar, suave } from "./comum.js";
-import { limitar } from "./calculos.js";
+import { limitar, numero } from "./calculos.js";
 
 // Miolo, borda e halo da lâmpada acesa.
 export const AMBAR = ["#fff0b8", "#ffab14", "rgba(255,160,20,.30)"];
@@ -17,7 +17,7 @@ const [COLUNAS, LINHAS] = [19, 8]; // a última linha é só da ponta da vírgul
 const INICIO = [0, 6, 14]; // coluna em que começa cada algarismo; a vírgula fica na 12
 
 function acesas(valor) {
-  const [inteiro, decimal] = valor.toFixed(1).split(".");
+  const [inteiro, decimal] = numero(valor).split(",");
   const mapa = new Uint8Array(COLUNAS * LINHAS);
   [...inteiro.padStart(2, " "), decimal].forEach((a, k) => DESENHO[a].split(" ").forEach((linha, y) => {
     [...linha].forEach((bit, x) => { if (bit === "1") mapa[y * COLUNAS + INICIO[k] + x] = 1; });

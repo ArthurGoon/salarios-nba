@@ -4,10 +4,10 @@ import { $, acender, elemento, fileira, semMovimento } from "./comum.js";
 
 const CONTRATOS = [[MERCADO, "Já negociou"], [NOVATO, "Novato da 1ª rodada"], [INICIO, "Primeiros anos"], ["", "Todos"]];
 const AVISOS = {
-  [NOVATO]: "A liga tabela o salário destes 114 pela fila do draft. Receber menos aqui é regra, não injustiça.",
-  [INICIO]: "Entraram na liga de 2019 a 2022, fora da 1ª rodada. O sugerido é o que recebe quem já negociou contrato.",
-  "": "Aqui entram novatos, que recebem menos por regra da liga.",
-  [MERCADO]: "Entraram na liga até 2018 e já puderam negociar contrato.",
+  [NOVATO]: "A liga fixa o salário deles pela fila do draft. Receber menos aqui é regra, não injustiça.",
+  [INICIO]: "São das turmas do draft de 2019 a 2022, fora da 1ª rodada. O sugerido é o que recebe quem já negociou contrato.",
+  "": "Aqui entram novatos, com salário fixado pela liga.",
+  [MERCADO]: "São das turmas do draft até 2018 e já puderam negociar contrato.",
 };
 
 export function criarElenco({ jogadores, times }, aoEscolher) {
@@ -55,8 +55,9 @@ export function criarElenco({ jogadores, times }, aoEscolher) {
     const cabe = tudo ? Infinity : innerWidth < 900 ? 5 : 8;
     trocar($("lista-mais"), mais.slice(0, cabe));
     trocar($("lista-menos"), menos.slice(0, cabe));
-    $("conta-mais").textContent = mais.length;
-    $("conta-menos").textContent = menos.length;
+    for (const [id, { length }] of [["conta-mais", mais], ["conta-menos", menos]]) {
+      $(id).textContent = `${length} ${length === 1 ? "recebe" : "recebem"}`;
+    }
     const total = `${lista.length} ${lista.length === 1 ? "jogador" : "jogadores"}`;
     $("elenco-aviso").textContent = `${total}${iguais ? `, ${iguais} com salário igual ao sugerido` : ""}. ${AVISOS[filtro.fase]}`;
     $("elenco-rescisao").hidden = ![...mais.slice(0, cabe), ...menos.slice(0, cabe)].some((j) => j.rescisao);

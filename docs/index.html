@@ -60,9 +60,10 @@
       <p id="faixa-texto"></p>
       <p class="chave">1 lâmpada = US$ 1 milhão</p>
     </div>
-    <div class="resposta">
+    <div class="resposta" id="resposta">
       <p class="veredito" id="veredito"></p>
-      <div><p id="explicacao"></p><p class="quem" id="quem"></p></div>
+      <p id="explicacao"></p>
+      <p class="quem" id="quem"></p>
     </div>
   </section>
 
@@ -96,23 +97,24 @@
         <h3>Novato recebe pela ordem de escolha</h3>
         <p>São 114 novatos da 1ª rodada. Quem foi escolhido antes está à direita e recebe mais, com quase nenhuma exceção.</p>
         <p class="medida"><b>97%</b> das diferenças de salário se explicam pela ordem de escolha e pelo ano do contrato.</p>
-        <p class="ressalva">Na altura, cada degrau multiplica o salário: de 2 para 4 milhões é o mesmo passo que de 10 para 20.</p>
+        <p class="ressalva">Na altura, cada degrau multiplica o salário: de 2 para 4 milhões é o mesmo passo que de 10 para 20. Os percentuais seguem essa escala.</p>
       </article>
       <article class="passo">
         <h3>Pelo que jogam, os mesmos novatos se espalham</h3>
         <p>Agora está à direita quem tem jogo para receber mais. Os salários são os mesmos, e a fila se desfaz. Oito em cada dez ficam abaixo da linha branca, em que os dois valores são iguais.</p>
-        <p class="medida"><b>25%</b> é quanto o desempenho em quadra explica do salário deles.</p>
+        <p class="medida"><b>25%</b> das diferenças de salário se explicam por estatísticas e idade.</p>
       </article>
       <article class="passo">
         <h3>Quem já negociou recebe mais quando joga mais</h3>
-        <p>Estes 255 entraram na liga até 2018. O salário acompanha o jogo, mas com folga: um mesmo desempenho rende contratos bem diferentes.</p>
+        <p>Estes 255 são das turmas do draft até 2018. O salário acompanha o jogo, mas com folga: um mesmo desempenho rende contratos bem diferentes.</p>
         <p class="medida"><b>68%</b> das diferenças de salário se explicam por estatísticas e idade.</p>
       </article>
       <article class="passo">
         <h3>No contrato seguinte, o salário segue o jogo</h3>
-        <p>Os novatos de 2019 e 2020 saíram do contrato fixado pela liga e se juntaram a quem já negociou.</p>
-        <p class="medida"><b>0,86</b> em uma escala até 1: é quanto a ordem dos novos salários repete a ordem do jogo. A ordem do salário de novato fica em 0,16.</p>
-        <p class="ressalva">São os 44 que seguiram na liga, em valores de 2022-23. Outros 11 ficaram sem contrato de temporada inteira. Se entram no fim da fila, os números são 0,74 e 0,32.</p>
+        <p>Os novatos de 2019 e 2020 saíram do contrato fixado pela liga. Dos 44 que seguiram na liga, 32 passaram a receber mais do que o jogo sugeria, como Haliburton. Ao fundo, apagado, está quem já tinha negociado.</p>
+        <p class="medida">Quanto a ordem dos novos salários repete outras duas (1 é igual):</p>
+        <p class="medida par"><span><b>0,16</b> a dos salários de novato</span><span><b>0,86</b> a do que o jogo sugere</span></p>
+        <p class="ressalva">Valores corrigidos pelo teto da liga de 2022-23. O de Haliburton, em 2024-25, é de 42,2 milhões. Outros 11 não têm salário de temporada inteira na fonte. Se entram no fim da fila, os números são 0,32 e 0,74.</p>
       </article>
     </div>
   </div>
@@ -120,8 +122,8 @@
 
 <section class="duelo" id="duelo">
   <div class="circulo" aria-hidden="true"></div>
-  <h2>Jogo parecido, salário diferente</h2>
-  <p class="convite">Este é o jogador do placar contra alguém da mesma posição. Troque os nomes.</p>
+  <h2>Um contra um</h2>
+  <p class="convite">Começa com o jogador do placar. Troque os nomes.</p>
   <div class="placar">
     <div class="dupla">
       <div class="nome-campo"><input id="duelo-0" class="nome" type="text" role="combobox" aria-label="Primeiro jogador" aria-expanded="false" aria-controls="duelo-0-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><ul class="lista" id="duelo-0-lista" role="listbox" aria-label="Jogadores encontrados" hidden></ul><p id="duelo-0-quem"></p></div>
@@ -143,10 +145,10 @@
     <div class="escolha" role="group" aria-labelledby="r-posicao"><span id="r-posicao">Posição</span><div class="opcoes" id="f-posicao"></div></div>
   </div>
   <p class="aviso" id="elenco-aviso" aria-live="polite"></p>
-  <p class="legenda" aria-hidden="true"><span><i class="ambar"></i>Recebe</span><span><i class="branca"></i>O jogo sugere</span><span>US$ milhões, 1 lâmpada cada</span></p>
+  <p class="legenda" aria-hidden="true"><span><i class="ambar"></i>Recebe</span><span><i class="lilas"></i>Quanto falta</span><span><i class="branca"></i>Até onde o jogo sugere</span><span>1 lâmpada = US$ 1 milhão</span></p>
   <div class="colunas">
-    <div><h3><b id="conta-mais"></b> recebem mais</h3><ol id="lista-mais"></ol></div>
-    <div><h3><b id="conta-menos"></b> recebem menos</h3><ol id="lista-menos"></ol></div>
+    <div><h3><b id="conta-mais"></b> mais</h3><ol id="lista-mais"></ol></div>
+    <div><h3><b id="conta-menos"></b> menos</h3><ol id="lista-menos"></ol></div>
   </div>
   <p class="rescisao" id="elenco-rescisao" hidden>* Parte do valor é rescisão paga por um time anterior.</p>
   <button type="button" class="ver-todos" id="ver-todos"></button>

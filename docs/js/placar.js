@@ -50,9 +50,9 @@ export function criarPlacar(dados, aoEscolher) {
   function preencherBarra() {
     const mudou = depois && atual.seguinte !== null;
     $("barra-recebe").textContent = milhoes(mudou ? atual.seguinte : atual.salario);
-    $("barra-recebe").previousSibling.textContent = mudou ? "passou a " : "recebe ";
+    $("barra-recebe").previousSibling.replaceChildren(...(mudou ? ["passou a", elemento("span", " receber", "largo"), " "] : ["recebe "]));
     $("barra-sugere").textContent = milhoes(atual.sugerido);
-    $("barra-veredito").textContent = veredito(atual);
+    $("barra-veredito").textContent = mudou ? "Saiu da fila do draft" : veredito(atual);
   }
   document.addEventListener("momento", (e) => {
     if (depois === e.detail) return;
@@ -60,7 +60,24 @@ export function criarPlacar(dados, aoEscolher) {
     setTimeout(preencherBarra, depois && !semMovimento() ? VIRADA : 0);
   });
 
+  // A resposta sai de cena e só volta quando os números param de rolar.
+  let espera;
+  function responder(j) {
+    clearTimeout(espera);
+    const escrever = () => {
+      $("veredito").textContent = veredito(j);
+      $("explicacao").textContent = explicacao(j);
+      $("quem").textContent = `${j.time}, ${POSICOES[j.posicao].toLowerCase()}, ${j.idade} anos. `
+        + `${numero(j.pontos)} pontos, ${numero(j.rebotes)} rebotes e ${numero(j.assistencias)} assistências por jogo.`;
+      $("resposta").classList.remove("espera");
+    };
+    if (!atual || semMovimento()) return escrever();
+    $("resposta").classList.add("espera");
+    espera = setTimeout(escrever, 700);
+  }
+
   return (j) => {
+    responder(j);
     atual = j;
     mostrarNome(j);
     mostrarNaBarra(j);
@@ -72,11 +89,7 @@ export function criarPlacar(dados, aoEscolher) {
     const [de, ate] = [j.menor, j.maior].map((v) => limitar(v / 1e6 / LAMPADAS, 0, 1) * 100);
     $("margem").style.left = `${de}%`;
     $("margem").style.width = `${ate - de}%`;
-    $("faixa-texto").textContent = `Margem: 8 em cada 10 salários ficam entre ${milhoes(j.menor)} e ${milhoes(j.maior)}`;
-    $("quem").textContent = `${j.time}, ${POSICOES[j.posicao].toLowerCase()}, ${j.idade} anos. `
-      + `${numero(j.pontos)} pontos, ${numero(j.rebotes)} rebotes e ${numero(j.assistencias)} assistências por jogo.`;
-    $("veredito").textContent = veredito(j);
-    $("explicacao").textContent = explicacao(j);
+    $("faixa-texto").textContent = `Margem: 8 em cada 10 contratos negociados ficam entre ${milhoes(j.menor)} e ${milhoes(j.maior)}`;
     $("placar-lido").textContent = `${j.nome} recebe ${dolares(j.salario)} e o jogo sugere ${dolares(j.sugerido)}. ${veredito(j)}.`;
     botoes.forEach(([b, p]) => b.setAttribute("aria-pressed", p === j));
     $("barra").classList.remove("pisca");

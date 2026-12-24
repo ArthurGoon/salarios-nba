@@ -20,7 +20,7 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
   };
   const marcar = (i) => {
     atual = i;
-    [...lista.children].forEach((li, k) => li.setAttribute("aria-selected", k === i));
+    [...lista.children].slice(0, achados.length).forEach((li, k) => li.setAttribute("aria-selected", k === i));
     lista.children[i].scrollIntoView({ block: "nearest" });
     campo.setAttribute("aria-activedescendant", lista.children[i].id);
   };
@@ -34,7 +34,8 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
   function procurar() {
     const t = campo.value === escolhido?.nome ? "" : simples(campo.value.trim());
     const combina = (nome) => nome.startsWith(t) || nome.includes(` ${t}`);
-    achados = t ? jogadores.filter((j) => combina(j.busca)).slice(0, 7) : jogadores.filter((j) => CONHECIDOS.includes(j.nome));
+    const todos = jogadores.filter((j) => (t ? combina(j.busca) : CONHECIDOS.includes(j.nome)));
+    achados = todos.slice(0, 7);
     lista.replaceChildren(...achados.map((j, i) => {
       const li = elemento("li");
       li.id = `${lista.id}-${i}`;
@@ -47,8 +48,10 @@ export function criarBusca(campo, lista, { jogadores, fora }, aoEscolher) {
     if (!achados.length) {
       const f = foraSimples.find(([, nome]) => combina(nome));
       lista.append(elemento("li", f ? `${f[0]} ficou fora: sem contrato de temporada inteira ou sem salário confirmado.`
-        : "Ninguém com esse nome jogou em 2022-23.", "vazio"));
+        : "Não achei esse nome entre os jogadores de 2022-23.", "vazio"));
     }
+    const resto = todos.length - achados.length;
+    if (resto) lista.append(elemento("li", `Há mais ${resto}. Continue digitando.`, "vazio"));
     lista.hidden = false;
     campo.setAttribute("aria-expanded", "true");
     if (achados.length) marcar(0);
