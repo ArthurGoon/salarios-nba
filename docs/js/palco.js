@@ -14,7 +14,7 @@ export class Palco {
     this.ginasio = ginasio;
     this.jogadores = jogadores;
     this.bolas = jogadores.map((j) => ({ j, v: 0, x: 0, y: RAIO, z: 0, r: RAIO, giro: j.i, tomba: (j.i * 1.7) % 3, alfa: 0, cor: [...LARANJA] }));
-    this.alvos = jogadores.map((j) => ({ j, v: j.sugerido / 1e6, x: 0, z: 0, r: 0.37, alfa: 0 }));
+    this.alvos = jogadores.map((j) => ({ j, v: j.sugerido / 1e6, x: 0, z: 0, r: 0.37, alfa: 0, pe: 0, escala: 0.7 }));
     this.metro = 0.3; // metros de quadra por milhão de dólares
     this.abre = 1.45;
     this.sol = 1;
@@ -31,6 +31,7 @@ export class Palco {
 
   medir() {
     [this.w, this.h] = [innerWidth, innerHeight];
+    for (const a of this.alvos) a.escala = estreita() ? 1.15 : 0.7;
     this.ginasio.medir(this.w, this.h, Math.min(devicePixelRatio, 2));
   }
 
@@ -61,10 +62,10 @@ export class Palco {
         Object.assign(b, { v: vai.v, y: vai.r, z: vai.z, r: vai.r }, nasce?.(j, vai));
         Object.assign(a, { z: vai.z });
       }
-      const fim = vai ? { alfa: 1, y: vai.r, ...vai } : { v: b.v, z: b.z, y: b.y, r: b.r, alfa: 0, aro: 0 };
+      const fim = vai ? { alfa: 1, y: vai.r, ...vai } : { v: b.v, z: b.z, y: b.y, r: b.r, alfa: 0, aro: 0, pe: 0 };
       const espera = atraso(j);
       total = Math.max(total, dura + espera);
-      passos.push({ b, a, fim, espera, alto: b.alfa < 0.01 || !vai ? alto(j) : 0, de: { ...b, cor: [...b.cor], az: a.z, aa: a.alfa, ar: a.r } });
+      passos.push({ b, a, fim, espera, alto: b.alfa < 0.01 || !vai ? alto(j) : 0, de: { ...b, cor: [...b.cor], az: a.z, aa: a.alfa, ar: a.r, ap: a.pe } });
     }
     animar("bolas", total, (_, t) => {
       for (const { b, a, fim, espera, alto: h, de } of passos) {
@@ -80,6 +81,7 @@ export class Palco {
         if (fim.cor) b.cor = de.cor.map((c, n) => c + (fim.cor[n] - c) * k);
         a.z = de.az + (fim.z - de.az) * k;
         a.alfa = de.aa + ((fim.aro ?? 1) - de.aa) * suave(limitar((t * total) / 700, 0, 1));
+        a.pe = de.ap + ((fim.pe ?? 0) - de.ap) * suave(limitar((t * total) / 700, 0, 1));
         a.r = de.ar + ((fim.raioAro ?? 0.37) - de.ar) * k;
       }
     });

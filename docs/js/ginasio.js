@@ -61,10 +61,10 @@ const PROGRAMAS = {
       cor = vec4(c, 1. - mix(.07, .34, rasante));
     }`],
 
-  peca: [`in vec3 a, n; in vec3 c; out vec3 no, co, po; uniform vec3 uDesloc; uniform float uGiro, uSombra;
+  peca: [`in vec3 a, n; in vec3 c; out vec3 no, co, po; uniform vec3 uDesloc; uniform float uGiro, uSombra, uEscala;
     void main() {
       float s = sin(uGiro), k = cos(uGiro);
-      vec3 p = vec3(a.x * k + a.z * s, a.y, a.z * k - a.x * s) + uDesloc;
+      vec3 p = vec3(a.x * k + a.z * s, a.y, a.z * k - a.x * s) * uEscala + uDesloc;
       no = vec3(n.x * k + n.z * s, n.y, n.z * k - n.x * s); co = c;
       if (uSombra > .5) p = vec3(p.x + p.y * .42, .012, p.z - p.y * .38);
       p.y *= uEspelho; po = p; gl_Position = uPV * vec4(p, 1.);
@@ -162,6 +162,7 @@ export class Ginasio {
     this.aniso = gl.getExtension("EXT_texture_filter_anisotropic");
     this.tabua = this.textura(piso, true);
     this.figuras = {};
+    this.redinha = rede(0, null);
   }
 
   compilar(v, f) {
@@ -262,10 +263,10 @@ export class Ginasio {
     this.soltar();
   }
 
-  peca(nome, desloc, { alfa = 1, sombra = 0, giro = 0 } = {}) {
+  peca(nome, desloc, { alfa = 1, sombra = 0, giro = 0, escala = 1 } = {}) {
     const { gl } = this;
     const { b, n } = this.malhas[nome];
-    const prog = this.usar("peca", { uDesloc: desloc, uAlfa: alfa, uSombra: sombra, uGiro: giro });
+    const prog = this.usar("peca", { uDesloc: desloc, uAlfa: alfa, uSombra: sombra, uGiro: giro, uEscala: escala });
     gl.bindBuffer(gl.ARRAY_BUFFER, b);
     this.ligar(prog, [["a", 3], ["n", 3], ["c", 3]]);
     gl.drawArrays(gl.TRIANGLES, 0, n);
@@ -357,11 +358,13 @@ export class Ginasio {
     if (e.cesta.alfa > 0.02) this.peca("cesta", [e.cesta.x, 0, 0], { alfa: 0.26 * e.cesta.alfa, sombra: 1 });
     if (e.cone.alfa > 0.02) this.peca("cone", [e.cone.x, 0, e.cone.z], { alfa: 0.3 * e.cone.alfa, sombra: 1 });
     if (e.camisa.alfa > 0.02) this.peca("cabide", [e.camisa.x, 0, e.camisa.z], { alfa: 0.26 * e.camisa.alfa, sombra: 1 });
+    for (const a of e.aros) if (a.pe > 0.02) this.peca("cesta", [a.x, 0, a.z], { alfa: 0.22 * a.pe, sombra: 1, escala: a.escala });
     gl.depthFunc(gl.LEQUAL);
 
     this.fios(e.fios);
     if (e.cesta.alfa > 0.02) this.peca("cesta", [e.cesta.x, 0, 0], { alfa: e.cesta.alfa });
     if (e.cone.alfa > 0.02) this.peca("cone", [e.cone.x, 0, e.cone.z], { alfa: e.cone.alfa });
+    this.cestinhas(e.aros.filter((a) => a.pe > 0.02));
     this.camisa(e);
     this.redes(e);
     this.bolas(e);
@@ -373,6 +376,19 @@ export class Ginasio {
   fios(lista) {
     const g = this.tela.height / this.h;
     this.lote("fio", lista.flatMap(({ p, r, cor, alfa, g: larga }) => [...p, ...r, ...cor, alfa, larga * g]), [["p", 3], ["r", 3], ["t", 4], ["g", 1]]);
+  }
+
+  // Uma cesta menor para cada jogador da turma.
+  cestinhas(lista) {
+    if (!lista.length) return;
+    const g = Math.max(0.7, this.tela.height / 1400);
+    for (const a of lista) this.peca("cesta", [a.x, 0, a.z], { alfa: a.pe, escala: a.escala });
+    this.lote("fio", lista.flatMap((a) => this.redinha.flatMap(([p, r]) => [
+      p[0] * a.escala + a.x, p[1] * a.escala, p[2] * a.escala + a.z, r[0] * a.escala + a.x, r[1] * a.escala, r[2] * a.escala + a.z, 0.99, 0.98, 0.94, 0.8 * a.pe, g])),
+    [["p", 3], ["r", 3], ["t", 4], ["g", 1]]);
+    this.gl.depthMask(false);
+    for (const a of lista) this.peca("vidro", [a.x, 0, a.z], { alfa: 0.38 * a.pe, escala: a.escala });
+    this.gl.depthMask(true);
   }
 
   camisa({ camisa: c }) {

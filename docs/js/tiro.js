@@ -9,7 +9,8 @@ import { CORES } from "./times.js";
 const RITMO = 1.12;
 
 export function etiqueta(id, rotulo, valor, resto) {
-  $(id).replaceChildren(elemento("span", rotulo), elemento("b", valor), ...(resto ? [elemento("span", resto)] : []));
+  const [n, unidade] = String(valor).split(" ");
+  $(id).replaceChildren(elemento("span", rotulo), elemento("b", n), ...(unidade ? [elemento("span", unidade, "mi")] : []), ...(resto ? [elemento("span", resto)] : []));
 }
 
 export const lentes = {

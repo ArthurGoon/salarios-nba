@@ -29,7 +29,7 @@
 
 <div id="rotulos" aria-hidden="true">
   <div id="ordens"></div>
-  <p class="etiqueta linha" id="e-linha">cestas em fila</p>
+  <p class="etiqueta linha" id="e-linha">linha das cestas</p>
   <p class="etiqueta cesta" id="e-cesta"></p>
   <p class="etiqueta cone" id="e-cone"></p>
   <p class="etiqueta bola" id="e-bola"></p>
@@ -38,10 +38,10 @@
 <main>
   <section class="cena" id="arremesso">
     <div class="quadro">
-      <p class="topo"><span>Salários da NBA, 2022-23</span> <a href="https://github.com/ArthurGoon/salarios-nba">Código</a></p>
+      <p class="topo"><span>Salários da NBA em 2022-23, em dólares</span> <a href="https://github.com/ArthurGoon/salarios-nba">Código</a></p>
       <div class="fala" aria-live="polite">
         <h1 id="arremesso-titulo">Ele ganha pelo que joga?</h1>
-        <p id="arremesso-texto">A cesta marca quanto recebe quem joga igual. Onde cai o salário dele, em milhões de dólares?</p>
+        <p id="arremesso-texto">A cesta marca quanto ganha por ano quem joga igual. Onde cai o salário dele?</p>
       </div>
       <div class="mesa">
         <div class="jogador"><b id="nome">Tyrese Haliburton</b><span id="feito">20,7 pontos, 10,4 assistências por jogo, 22 anos</span></div>
@@ -57,10 +57,10 @@
     <div class="quadro">
       <div class="fala">
         <h2>O novato ganha pela fila, não pelo jogo</h2>
-        <p>A turma de 2020 arremessou junta. A liga fixa o salário pela ordem de escolha, e ela explica 97% do que um novato recebe.</p>
+        <p>No draft, os times escolhem os novatos em fila. O lugar na fila fixa o salário e explica 97% dele.</p>
       </div>
       <div class="painel">
-        <input class="so-leitor" id="escolhido" type="range" min="0" max="27" step="1" value="11" aria-label="Jogador da turma, na ordem de escolha">
+        <input class="so-leitor" id="escolhido" type="range" min="0" max="11" step="1" value="11" aria-label="Jogador da turma, na ordem de escolha">
         <button class="grande" id="seguir" type="button">E quando o contrato acaba?</button>
       </div>
     </div>
@@ -70,11 +70,11 @@
     <div class="quadro">
       <div class="fala" aria-live="polite">
         <h2 id="contrato-titulo">Depois, ele ganha pelo que joga</h2>
-        <p id="contrato-texto">As raias agora vão de quem joga mais a quem joga menos: cesta longe, bola longe. De 0 a 1, a ligação entre jogo e salário foi de 0,04 para 0,87.</p>
+        <p id="contrato-texto">Os mesmos doze, agora com salário negociado. Quem tinha a cesta longe foi atrás dela.</p>
       </div>
       <div class="painel">
         <div class="chave" role="group" aria-label="Contrato"><button id="antes" type="button" aria-pressed="false">Contrato de novato</button><button id="depois" type="button" aria-pressed="true">Contrato seguinte</button></div>
-        <p class="nota">6 dos 28 saíram: sem salário de temporada inteira depois.</p>
+        <p class="nota">Hayes ficou sem contrato de temporada inteira. Na turma toda, a ligação entre jogo e salário foi de 0,04 para 0,87. O máximo é 1.</p>
         <button class="leve" id="todos" type="button">Ver a liga inteira</button>
       </div>
     </div>
@@ -83,14 +83,14 @@
   <section class="cena quadra" id="liga">
     <div class="quadro">
       <div class="fala" aria-live="polite">
-        <h2 id="liga-titulo">Só passa da cesta quem já negociou</h2>
-        <p id="liga-texto">São 446 salários. A linha vermelha são as cestas em fila: bola antes dela ganha menos que quem joga igual, depois dela ganha mais.</p>
+        <h2 id="liga-titulo">Só 27 de 446 ganham bem acima do que jogam</h2>
+        <p id="liga-texto">Cada bola é um salário e a linha vermelha são as cestas. Bola antes da linha ganha menos que quem joga igual. Depois dela, mais.</p>
       </div>
       <div class="painel">
         <div class="contagem" id="contagem" role="group" aria-label="Destacar">
-          <button type="button" value="menos"><i></i><b id="n-menos">102</b> curtas</button>
-          <button type="button" value="dentro"><i></i><b id="n-dentro">317</b> na cesta</button>
-          <button type="button" value="mais"><i></i><b id="n-mais">27</b> longas</button>
+          <button type="button" value="menos"><i></i><b id="n-menos">102</b> abaixo</button>
+          <button type="button" value="dentro"><i></i><b id="n-dentro">317</b> perto</button>
+          <button type="button" value="mais"><i></i><b id="n-mais">27</b> acima</button>
         </div>
         <div class="chave" id="fases" role="group" aria-label="Contrato"><button type="button" value="">Todos</button><button type="button" value="Escala de novato">Novatos</button><button type="button" value="Já negociou">Já negociaram</button></div>
         <div class="campos">
@@ -98,7 +98,7 @@
           <select id="time" aria-label="Time"><option value="">Todos os times</option></select>
         </div>
         <button class="grande" id="ver" type="button">Ver o arremesso</button>
-        <p class="nota">Na cesta: dentro da margem que cobre 8 em cada 10 que já negociaram.</p>
+        <p class="nota">“Perto” é a margem em que caem 8 de cada 10 que já negociaram.</p>
       </div>
       <button class="grande" id="voltar" type="button">Voltar à quadra</button>
     </div>
@@ -108,7 +108,7 @@
     <div class="quadro">
       <div class="fala">
         <h2>Primeiro a fila, depois o jogo</h2>
-        <p>A ordem do draft explica 97% do salário do novato. Depois da negociação, estatísticas e idade explicam 68%, com erro típico de 34%.</p>
+        <p>A ordem do draft explica 97% do salário do novato. Depois da negociação, estatísticas e idade explicam 68%, e a conta erra 34% em um caso típico.</p>
         <a class="grande" href="https://github.com/ArthurGoon/salarios-nba">Código, dados e método</a>
       </div>
       <p class="rodape">Associação não é causa. <a href="https://github.com/ArthurGoon">Arthur Gon, cientista de dados</a></p>

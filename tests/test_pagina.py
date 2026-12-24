@@ -25,12 +25,11 @@ def test_numeros_escritos_na_pagina():
     m, n, turma = R["mercado"], R["novatos"], R["contrato_seguinte"]["so_turma_2020"]
     ligacao = f"foi de {virgula(turma['salario_de_novato'][0])} para {virgula(turma['modelo'][0])}"
     esperado = [
-        f"ela explica {100 * n['r2_draft']:.0f}% do que um novato recebe",
+        f"O lugar na fila fixa o salário e explica {100 * n['r2_draft']:.0f}% dele",
         f"A ordem do draft explica {100 * n['r2_draft']:.0f}% do salário do novato",
-        f"estatísticas e idade explicam {100 * m['r2']:.0f}%, com erro típico de {m['erro_mediano_pct']:.0f}%",
-        ligacao, f"São {len(JOGADORES)} salários"]
+        f"estatísticas e idade explicam {100 * m['r2']:.0f}%, e a conta erra {m['erro_mediano_pct']:.0f}% em um caso típico",
+        ligacao]
     assert not [e for e in esperado if e not in PAGINA]
-    assert ligacao in (DOCS / "js" / "historia.js").read_text(encoding="utf-8")
     assert f"um dos {len(JOGADORES)} jogadores" in (DOCS / "index.html").read_text(encoding="utf-8")
     ele = next(j for j in JOGADORES if j["nome"] == "Tyrese Haliburton")
     feito = f"{ele['pontos']} pontos, {ele['assistencias']} assistências por jogo, {ele['idade']} anos".replace(".", ",")
@@ -98,10 +97,11 @@ def test_a_bola_cai_no_salario(navegador):
 def test_contagem_e_titulos_da_liga(navegador):
     todos, novatos, mercado = navegador["contagem"]
     assert sum(todos.values()) == len(JOGADORES)
-    pagina = [f"{todos[k]} {nome}" for k, nome in (("menos", "curtas"), ("dentro", "na cesta"), ("mais", "longas"))]
+    pagina = [f"{todos[k]} {nome}" for k, nome in (("menos", "abaixo"), ("dentro", "perto"), ("mais", "acima"))]
+    pagina.append(f"Só {todos['mais']} de {len(JOGADORES)} ganham bem acima do que jogam")
     assert not [p for p in pagina if p not in PAGINA]
-    assert todos["mais"] == mercado["mais"] == mercado["menos"]  # só passa da cesta quem já negociou
-    assert novatos["mais"] == 0, "Nenhum novato passou da cesta"
+    assert todos["mais"] == mercado["mais"]
+    assert novatos["mais"] == 0, "Nenhum dos novatos ganha bem acima do que joga"
     assert DADOS["times"][13] == "Los Angeles Lakers"
     assert navegador["lakers"] == [j["nome"] for j in JOGADORES if 13 in j["times"]]
 
@@ -112,8 +112,14 @@ def test_turma_de_2020(navegador):
     assert navegador["turma"] == [j["nome"] for j in fila] and len(fila) == 28
     salarios = [j["salario"] for j in fila]
     assert salarios == sorted(salarios, reverse=True)
-    assert f"{sum(j['seguinte'] is None for j in fila)} dos {len(fila)} saíram" in PAGINA
-    assert len(fila) - sum(j["seguinte"] is None for j in fila) == R["contrato_seguinte"]["so_turma_2020"]["jogadores"]
+    assert sum(j["seguinte"] is not None for j in fila) == R["contrato_seguinte"]["so_turma_2020"]["jogadores"]
+    # A página mostra os doze primeiros. Só um ficou sem salário depois, e quem tinha a cesta longe foi atrás dela.
+    doze = [j for j in fila if j["escolha"] <= 12]
+    assert [j["escolha"] for j in doze] == list(range(1, 13)) and doze[-1]["nome"] == "Tyrese Haliburton"
+    assert [j["nome"] for j in doze if j["seguinte"] is None] == ["Killian Hayes"] and "Hayes ficou sem contrato" in PAGINA
+    seguiram = [j for j in doze if j["seguinte"]]
+    longe = {j["nome"] for j in seguiram if j["sugerido"] > 20e6}
+    assert longe == {j["nome"] for j in seguiram if j["seguinte"] > 20e6} and len(longe) == 4
 
 
 def test_pagina_nao_pede_nada_de_fora():

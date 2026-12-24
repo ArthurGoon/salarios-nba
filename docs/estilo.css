@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0}
 html{background:#cce3d9;color:var(--tinta);font:18px/1.4 Lato,sans-serif;-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 a{color:inherit;text-underline-offset:4px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
@@ -32,9 +32,12 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 
 .etiqueta{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:5px 11px 6px;border-radius:4px;font-size:17px;will-change:transform}
 .etiqueta b{font:400 25px/1 Camisa;letter-spacing:.01em}
+.etiqueta .mi{margin-left:-4px}
 .etiqueta.cesta{background:var(--creme)}
 .etiqueta.bola{background:var(--tinta);color:var(--creme)}
 .etiqueta.linha{background:#c9340e;color:#fff;font-size:16px;font-weight:700;padding:3px 9px 4px}
+.etiqueta.dica::before,.etiqueta.dica::after{content:"";align-self:center;border:6px solid transparent}
+.etiqueta.dica::before{border-right:8px solid var(--tinta);border-left:0}.etiqueta.dica::after{border-left:8px solid var(--tinta);border-right:0}
 .etiqueta.cone{background:var(--sol)}
 #rotulos{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .etiqueta,#ordens{transition:opacity .25s,visibility .25s}
@@ -55,13 +58,14 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 .banco button:hover canvas{transform:translateY(-4px)}
 .banco [aria-pressed=true]{background:var(--creme)}
 
-.quadra .fala{top:clamp(56px,11vh,120px);max-width:33vw}
-.quadra h2{font-size:clamp(36px,3.9vw,60px)}
-.painel{position:absolute;left:var(--margem);bottom:clamp(28px,7vh,72px);width:33vw;max-width:470px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.quadra .quadro{display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:clamp(34px,6.5vh,62px) var(--margem) 0}
+.quadra .fala{position:static;max-width:min(520px,31vw)}
+.quadra h2{font-size:clamp(34px,3.6vw,58px)}
+.painel{width:31vw;max-width:460px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .chave{display:flex;background:rgba(253,247,232,.62);border-radius:6px;padding:4px}
-.chave button{border:0;background:none;border-radius:4px;min-height:44px;padding:0 15px;font-size:17px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
+.chave button{border:0;background:none;border-radius:4px;min-height:44px;padding:0 clamp(9px,1vw,15px);font-size:17px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
 .chave [aria-pressed=true]{background:var(--tinta);color:var(--creme)}
-.nota{font-size:15px}
+.nota{font-size:15px;max-width:25em}
 .contagem{display:flex;flex-wrap:wrap;gap:4px 20px}
 .contagem button{border:0;background:none;padding:4px 0;font-size:18px;display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;border-bottom:3px solid transparent}
 .contagem [aria-pressed=true]{border-color:var(--tinta)}
@@ -79,7 +83,7 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 #achados [aria-selected=true]{background:#cfe4da}#achados .vazio{display:block;cursor:default}
 #voltar{position:absolute;left:var(--margem);bottom:34px}
 #liga:not(.so-um) #voltar,.so-um .painel{opacity:0;visibility:hidden}
-.so-um .fala{top:62px;max-width:min(760px,54vw)}
+.so-um .fala{max-width:min(760px,54vw)}
 #fim{height:100vh;height:100svh}
 #fim .fala{max-width:min(800px,56vw)}
 a.grande{display:inline-flex;align-items:center;text-decoration:none;margin-top:24px}
@@ -98,13 +102,13 @@ a.grande{display:inline-flex;align-items:center;text-decoration:none;margin-top:
   .jogador b{font-size:19px}.jogador{font-size:15px}
   .acoes{margin:8px 0 6px;gap:8px}.acoes button{flex:1;min-height:50px;padding:0 8px;font-size:17px;white-space:nowrap}
   .banco{justify-content:space-between;gap:0}.banco button{padding:3px 4px 1px;min-width:44px;font-size:14px}.banco canvas{width:34px;height:42px}
-  .quadra .fala{top:16px;max-width:none}.quadra h2{font-size:clamp(28px,8.4vw,34px)}
-  .painel{width:auto;right:var(--margem);max-width:none;bottom:14px;gap:8px;align-items:stretch}
+  .quadra .quadro{justify-content:space-between;padding:14px var(--margem);gap:0}.quadra .fala{max-width:none}.quadra h2{font-size:clamp(28px,8.4vw,34px)}
+  .painel{width:100%;max-width:none;gap:8px;align-items:stretch}
   .chave button{flex:1;padding:0 6px;font-size:16px}
   .contagem{justify-content:space-between;gap:0}.contagem button{font-size:16px;gap:5px}.contagem b{font-size:23px}
   .campos input,.campos select{height:46px;font-size:16px}
   .grande,.leve{min-height:50px;font-size:17px}
-  .so-um .fala{top:44px;max-width:none}#voltar{right:var(--margem);bottom:24px}
+  .so-um .fala{padding-top:28px}#voltar{right:var(--margem);bottom:24px}
   .rodape{flex-wrap:wrap;gap:2px 20px;font-size:15px}
   #fim .fala{top:40px;max-width:none}
 }
