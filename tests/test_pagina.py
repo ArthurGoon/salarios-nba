@@ -5,11 +5,10 @@ import re
 import shutil
 import subprocess
 
-import pandas as pd
 import pytest
 
 from analise import RAIZ, RESULTADOS
-from preparar_dados import MERCADO, NOVATO
+from preparar_dados import NOVATO
 
 DOCS = RAIZ / "docs"
 PAGINA = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (DOCS / "index.html").read_text(encoding="utf-8").split("<body>")[1]))
@@ -23,96 +22,98 @@ def virgula(v):
 
 
 def test_numeros_escritos_na_pagina():
-    m, n = R["mercado"], R["novatos"]
-    novatos = [j for j in JOGADORES if j["fase"] == NOVATO]
-    assert round(10 * sum(j["salario"] < j["sugerido"] for j in novatos) / len(novatos)) == 8
+    m, n, turma = R["mercado"], R["novatos"], R["contrato_seguinte"]["so_turma_2020"]
+    ligacao = f"foi de {virgula(turma['salario_de_novato'][0])} para {virgula(turma['modelo'][0])}"
     esperado = [
-        "oito em cada dez recebem menos",
-        f"{100 * n['r2_draft']:.0f}%do salário dos {n['jogadores']} novatos",
-        f"{100 * m['r2']:.0f}%do salário dos {R['por_fase'][MERCADO]} que já negociaram",
-        f"{m['erro_mediano_pct']:.0f}%é o erro típico"]
+        f"ela explica {100 * n['r2_draft']:.0f}% do que um novato recebe",
+        f"A ordem do draft explica {100 * n['r2_draft']:.0f}% do salário do novato",
+        f"estatísticas e idade explicam {100 * m['r2']:.0f}%, com erro típico de {m['erro_mediano_pct']:.0f}%",
+        ligacao, f"São {len(JOGADORES)} salários"]
     assert not [e for e in esperado if e not in PAGINA]
+    assert ligacao in (DOCS / "js" / "historia.js").read_text(encoding="utf-8")
     assert f"um dos {len(JOGADORES)} jogadores" in (DOCS / "index.html").read_text(encoding="utf-8")
-
-
-def test_abertura_diz_a_verdade_sobre_haliburton():
-    todos = pd.read_csv(RAIZ / "dados" / "jogadores.csv")
-    ele = todos.set_index("jogador").loc["Tyrese Haliburton"]
-    assert (todos["AST"] > ele["AST"]).sum() == 1 and ele["idade"] == 22
+    ele = next(j for j in JOGADORES if j["nome"] == "Tyrese Haliburton")
+    feito = f"{ele['pontos']} pontos, {ele['assistencias']} assistências por jogo, {ele['idade']} anos".replace(".", ",")
+    assert feito in PAGINA
 
 
 @pytest.fixture(scope="module")
 def navegador():
-    """O que calculos.js responde para cada jogador."""
+    """O que calculos.js e arremesso.js respondem para cada jogador."""
     node = shutil.which("node")
     if not node:
         pytest.skip("precisa do Node.js")
     codigo = f"""
-      import {{ readFileSync }} from "node:fs";
-      const fonte = readFileSync({str(DOCS / "js" / "calculos.js")!r}, "utf8");
-      const c = await import("data:text/javascript," + encodeURIComponent(fonte));
+      import {{ readFileSync, mkdtempSync, copyFileSync, writeFileSync }} from "node:fs";
+      const pasta = mkdtempSync("/tmp/nba-");
+      writeFileSync(pasta + "/package.json", '{{"type":"module"}}');
+      const js = {str(DOCS / "js")!r};
+      for (const a of ["calculos", "arremesso", "malha"]) copyFileSync(`${{js}}/${{a}}.js`, `${{pasta}}/${{a}}.js`);
+      const c = await import(pasta + "/calculos.js");
+      const {{ arremessar }} = await import(pasta + "/arremesso.js");
       const jogadores = c.lerJogadores(JSON.parse(readFileSync({str(DOCS / "dados.json")!r}, "utf8")));
-      const achar = (n) => jogadores.find((j) => j.nome === n);
+      const tiro = (j) => {{
+        const t = arremessar((j.sugerido / 1e6) * 0.3, (j.salario / 1e6) * 0.3, 0.2);
+        const [queda, fim] = [t.em(t.cai + 1e-6), t.em(t.dura)];
+        const altos = Array.from({{ length: 300 }}, (_, i) => t.em((i / 299) * t.dura));
+        const naTabela = (p) => Math.abs(p.x - (j.sugerido / 1e6) * 0.3 - 0.6) < 0.1 && p.y > 2.8 && p.z < 1.1;
+        const tabela = altos.filter(naTabela).map((p) => p.y);
+        const baixo = Math.min(...altos.map((p) => p.y));
+        return [queda.x / 0.3, queda.y, fim.x / 0.3, fim.y, baixo, Math.min(99, ...tabela), t.dura];
+      }};
+      const turma = c.turmaDe2020(jogadores);
       console.log(JSON.stringify({{
-        jogadores: jogadores.map((j) => [j.nome, c.lugar(j), c.veredito(j), c.explicacao(j)]),
-        filtro: c.filtrar(jogadores, {{ time: "13", posicao: "PG", fase: "" }}).map((j) => j.nome),
-        duelo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Anfernee Simons")),
-        duelos: jogadores.flatMap((a, i) => jogadores.slice(i + 1, i + 6).map((b) => c.resumoDoDuelo(a, b)))
-          .concat(jogadores.map((j) => c.resumoDoDuelo(j, c.adversario(j, jogadores)))),
-        xaras: c.resumoDoDuelo(achar("Jamal Murray"), achar("Dejounte Murray")),
-        fila: c.turmaDe2020(jogadores).map((j) => j.nome),
-        depois: c.contarDepois(c.turmaDe2020(jogadores)),
-        chutes: [1, 4, 5, 6, 20, 48].map((v) => c.chute(v, achar("Tyrese Haliburton"))),
-        mesmo: c.resumoDoDuelo(achar("Tyrese Maxey"), achar("Tyrese Maxey")),
+        jogadores: jogadores.map((j) => [j.nome, c.lugar(j), ...c.resultado(j)]),
+        contagem: ["", c.NOVATO, c.MERCADO].map((fase) => c.contar(c.filtrar(jogadores, {{ fase }}))),
+        lakers: c.filtrar(jogadores, {{ time: "13" }}).map((j) => j.nome),
+        turma: turma.map((j) => j.nome),
+        tiros: jogadores.map(tiro),
       }}));"""
     saida = subprocess.run([node, "--input-type=module", "-e", codigo], capture_output=True, text=True, check=True)
     return json.loads(saida.stdout)
 
 
-def test_veredito_segue_a_faixa_e_o_contrato(navegador):
-    for j, (nome, lugar, veredito, explicacao) in zip(JOGADORES, navegador["jogadores"], strict=True):
+def test_resultado_diz_o_que_os_dados_dizem(navegador):
+    for j, (nome, lugar, titulo, texto) in zip(JOGADORES, navegador["jogadores"], strict=True):
         assert nome == j["nome"]
         assert lugar == ("mais" if j["salario"] > j["maior"] else "menos" if j["salario"] < j["menor"] else "dentro")
-        assert ("liga tabela" in veredito) == (j["fase"] == NOVATO)
-        perto = max(j["salario"], j["sugerido"]) < 1.5 * min(j["salario"], j["sugerido"])
-        if j["fase"] == MERCADO:
-            meio = "Justo. Recebe perto de quem joga igual" if perto else "Talvez justo. A margem é larga"
-            assert veredito == {"mais": "Caro. Recebe mais que quem joga igual",
-                                "menos": "Barato. Recebe menos que quem joga igual",
-                                "dentro": meio}[lugar]
-        assert ("rescisão" in explicacao) == bool(j["rescisao"])
-        assert not re.search(r"undefined|NaN|null| 0ª", explicacao), nome
+        falta = (j["sugerido"] - j["salario"]) / 1e6
+        assert titulo.startswith("Na cesta" if abs(falta) < 1 else "Faltaram" if falta > 0 else "Passou")
+        assert not re.search(r"undefined|NaN|null|-", titulo + texto.replace(nome.split(" ", 1)[-1], "")), nome
+    achar = {n: (t, x) for n, _, t, x in navegador["jogadores"]}
+    assert achar["Tyrese Haliburton"] == (
+        "Faltaram 21,2 milhões", "Haliburton recebe 4,2 milhões. Quem joga igual recebe 25,4.")
+    assert achar["John Wall"][0] == "Passou 29,7 milhões" and achar["Stephen Curry"][0] == "Na cesta"
 
 
-def test_filtro_e_duelo(navegador):
-    lakers = DADOS["times"].index("Los Angeles Lakers")
-    assert lakers == 13
-    assert navegador["filtro"] == [j["nome"] for j in JOGADORES if lakers in j["times"] and j["posicao"] == "PG"]
-    maxey, simons = (next(j for j in JOGADORES if j["nome"] == n) for n in ("Tyrese Maxey", "Anfernee Simons"))
-    vezes = f"{simons['salario'] / maxey['salario']:.1f}".replace(".", ",")
-    assert f"Simons recebe {vezes} vezes o salário de Maxey" in navegador["duelo"]
-    assert "O jogo dos dois vale quase o mesmo" in navegador["duelo"]
-    assert not [d for d in navegador["duelos"] if re.search(r"undefined|NaN|Infinity|\.\.", d)]
-    assert navegador["xaras"].startswith("O jogo de Dejounte Murray vale mais, mas Jamal Murray recebe 85% a mais")
-    assert navegador["mesmo"] == "Escolha dois jogadores diferentes."
+def test_a_bola_cai_no_salario(navegador):
+    """O desenho é o dado: a bola toca o chão no salário, para ali e nunca atravessa o piso nem a tabela."""
+    for j, (cai, altura, fim, fim_y, baixo, na_tabela, dura) in zip(JOGADORES, navegador["tiros"], strict=True):
+        assert abs(cai - j["salario"] / 1e6) < 0.02 and abs(fim - j["salario"] / 1e6) < 0.02, j["nome"]
+        assert abs(altura - 0.2) < 0.01 and abs(fim_y - 0.2) < 0.01 and baixo > 0.19, j["nome"]
+        assert na_tabela > 4.1, j["nome"]
+        assert 1.5 < dura < 8, j["nome"]
 
 
-def test_fila_e_contrato_seguinte(navegador):
+def test_contagem_e_titulos_da_liga(navegador):
+    todos, novatos, mercado = navegador["contagem"]
+    assert sum(todos.values()) == len(JOGADORES)
+    pagina = [f"{todos[k]} {nome}" for k, nome in (("menos", "curtas"), ("dentro", "na cesta"), ("mais", "longas"))]
+    assert not [p for p in pagina if p not in PAGINA]
+    assert todos["mais"] == mercado["mais"] == mercado["menos"]  # só passa da cesta quem já negociou
+    assert novatos["mais"] == 0, "Nenhum novato passou da cesta"
+    assert DADOS["times"][13] == "Los Angeles Lakers"
+    assert navegador["lakers"] == [j["nome"] for j in JOGADORES if 13 in j["times"]]
+
+
+def test_turma_de_2020(navegador):
     fila = [j for j in JOGADORES if j["fase"] == NOVATO and j["draft"] == j["contrato"] == 2020]
     fila.sort(key=lambda j: j["escolha"])
-    assert set(range(1, 31)) - {j["escolha"] for j in fila} == {23, 24}
-    assert navegador["fila"] == [j["nome"] for j in fila] and len(fila) == 28
-    assert [j["salario"] for j in fila] == sorted((j["salario"] for j in fila), reverse=True)
-    seguiram = [j for j in fila if j["seguinte"]]
-    assert [j["nome"] for j in seguiram if j["seguinte"] < j["salario"]] == ["James Wiseman"]
-    assert navegador["depois"] == ("A fila agora vai de quem joga melhor a quem joga pior. "
-                                   "Haliburton foi de 4,2 para 37,1, e só Wiseman, o antigo 2º, passou a ganhar menos.")
-
-
-def test_resposta_ao_palpite(navegador):
-    assert navegador["chutes"] == ["Você chutou 1. É um pouco mais.", "Na mosca. Pouca gente acerta.",
-                                   "Na mosca. Pouca gente acerta.", "Você chutou 6. São só 4,2.",
-                                   "Você chutou 20. São só 4,2.", "Você chutou 48. São só 4,2."]
+    assert navegador["turma"] == [j["nome"] for j in fila] and len(fila) == 28
+    salarios = [j["salario"] for j in fila]
+    assert salarios == sorted(salarios, reverse=True)
+    assert f"{sum(j['seguinte'] is None for j in fila)} dos {len(fila)} saíram" in PAGINA
+    assert len(fila) - sum(j["seguinte"] is None for j in fila) == R["contrato_seguinte"]["so_turma_2020"]["jogadores"]
 
 
 def test_pagina_nao_pede_nada_de_fora():

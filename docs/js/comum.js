@@ -1,9 +1,11 @@
 // Peças usadas por mais de uma parte da página.
-import { LAMPADAS, limitar } from "./calculos.js";
+import { limitar } from "./calculos.js";
 
 export const $ = (id) => document.getElementById(id);
-export const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const suave = (t) => 1 - (1 - t) ** 3;
+export const parado = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const suave = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+export const chegar = (t) => 1 - (1 - t) ** 3;
+export const reto = (t) => t;
 
 export function elemento(tag, texto, classe) {
   const e = document.createElement(tag);
@@ -12,41 +14,43 @@ export function elemento(tag, texto, classe) {
   return e;
 }
 
-// Chama passo(0 a 1) a cada quadro. Devolve a função que interrompe.
-export function animar(duracao, passo) {
-  if (semMovimento()) {
-    passo(1);
-    return () => {};
+// Um relógio só para a página toda. Sem nada em movimento, ele para e não gasta quadros.
+const andando = new Map();
+let [pintar, quadro] = [() => {}, 0];
+
+function bater(agora) {
+  quadro = 0;
+  for (const [chave, a] of [...andando]) {
+    a.inicio ??= agora;
+    const t = limitar((agora - a.inicio - a.atraso) / a.dura, 0, 1);
+    if (agora - a.inicio >= a.atraso) a.passo(a.curva(t), t);
+    if (t >= 1 && andando.get(chave) === a) {
+      andando.delete(chave);
+      a.fim?.();
+    }
   }
-  let quadro;
-  const inicio = performance.now();
-  const andar = (agora) => {
-    const t = limitar((agora - inicio) / duracao, 0, 1);
-    passo(t);
-    if (t < 1) quadro = requestAnimationFrame(andar);
-  };
-  quadro = requestAnimationFrame(andar);
-  return () => cancelAnimationFrame(quadro);
+  pintar(agora);
+  if (andando.size) redesenhar();
 }
 
-// Fileira de 48 lâmpadas. Cada camada acende um trecho, em dólares.
-export function fileira(...camadas) {
-  const f = elemento("span", undefined, "fileira");
-  f.setAttribute("aria-hidden", "true");
-  f.append(...camadas.map((c) => elemento("i", undefined, c)));
-  return f;
-}
-export function acender(camada, de, ate) {
-  const parte = (v) => limitar((v / 1e6 / LAMPADAS) * 100, 0, 100);
-  camada.style.clipPath = `inset(0 ${100 - parte(ate)}% 0 ${parte(de)}%)`;
+export const aoPintar = (f) => { pintar = f; };
+export const redesenhar = () => { quadro ||= requestAnimationFrame(bater); };
+export const parar = (chave) => andando.delete(chave);
+
+// Chama passo(0 a 1) a cada quadro. A mesma chave interrompe a animação anterior.
+export function animar(chave, dura, passo, { atraso = 0, curva = suave, fim } = {}) {
+  andando.delete(chave);
+  if (parado() || dura <= 0) {
+    passo(1, 1);
+    fim?.();
+  } else andando.set(chave, { dura, passo, atraso, curva, fim });
+  redesenhar();
 }
 
-// Deixa a letra de camisa do maior tamanho que cabe no campo.
-const regua = document.createElement("canvas").getContext("2d");
-export function ajustarNome(campo, maximo) {
-  const estilo = getComputedStyle(campo);
-  const cabe = campo.offsetWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight) - 4;
-  regua.font = "100px Camisa";
-  const largura = regua.measureText(campo.value.toUpperCase() || "NOME").width;
-  campo.style.fontSize = `${Math.max(16, Math.min(maximo, (cabe / largura) * 100))}px`;
+// Leva os campos de um objeto até os valores pedidos.
+export function levar(chave, objeto, alvo, dura, opcoes) {
+  const de = Object.fromEntries(Object.keys(alvo).map((k) => [k, objeto[k]]));
+  animar(chave, dura, (t) => {
+    for (const k in alvo) objeto[k] = de[k] + (alvo[k] - de[k]) * t;
+  }, opcoes);
 }
