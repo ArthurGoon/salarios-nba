@@ -1,36 +1,26 @@
 <!doctype html>
-<!-- Capa de 1280 por 640 (docs/capa.png). Abra com um servidor na raiz do repositório: /arte/capa.html -->
+<!-- Capa de 1280 por 640 (docs/capa.png): a própria página, depois do arremesso. Abra com um servidor na raiz: /arte/capa.html -->
 <html lang="pt-BR">
 <meta charset="utf-8">
 <title>Capa</title>
 <link rel="stylesheet" href="../docs/estilo.css">
 <style>
-  body { width: 1280px; height: 640px; overflow: hidden; }
-  .ginasio { --luz: .75; width: 1280px; height: 640px; min-height: 0; padding: 0; }
-  .piso-fundo { height: 190px; }
-  .atleta { left: -10px; height: 610px; bottom: -70px; }
-  h1 { position: absolute; z-index: 3; left: 520px; top: 40px; font-size: 84px; line-height: 1; white-space: nowrap; }
-  .placares { left: 520px; right: auto; top: 238px; width: 700px; }
-  .palpite { display: flex; align-items: center; gap: 28px; padding: 20px 30px; font-size: 32px; line-height: 1.25; text-align: left; }
-  .palpite::before, .palpite::after { height: 20px; }
-  .palpite canvas { flex: none; width: 400px; margin: 0; }
-  .palpite b { color: var(--ambar); font: 46px/1.1 Camisa; text-transform: uppercase; }
-  .pe { position: absolute; z-index: 3; left: 520px; top: 510px; width: 700px; font-size: 30px; font-weight: 700; line-height: 1.35; }
+  body { width: 1280px; height: 640px; overflow: hidden; position: relative; }
+  iframe { position: absolute; left: 0; top: -14px; width: 1280px; height: 752px; border: 0; }
+  h1 { position: absolute; left: 48px; top: 42px; font-size: 96px; white-space: nowrap; }
+  p { position: absolute; left: 50px; top: 150px; font-size: 31px; font-weight: 700; }
 </style>
-<div class="ginasio">
-  <div class="piso-fundo"><i></i></div>
-  <div class="clarao"></div>
-  <h1>Quanto ele ganha<br>por ano?</h1>
-  <div class="placares"><div class="placar palpite"><canvas id="n"></canvas><p><b>milhões</b><br>de dólares</p></div></div>
-  <p class="pe">Quem joga igual recebe <span id="vale"></span>.<br>Salários da NBA, por Arthur Gon</p>
-</div>
-<script type="module">
-  import { AMBAR, Letreiro } from "../docs/js/letreiro.js";
-  import { lerJogadores, milhoes } from "../docs/js/calculos.js";
-  const [dados, pagina] = await Promise.all([fetch("../docs/dados.json").then((r) => r.json()), fetch("../docs/index.html").then((r) => r.text())]);
-  const j = lerJogadores(dados).find(({ nome }) => nome === "Tyrese Haliburton");
-  document.querySelector(".ginasio").append(new DOMParser().parseFromString(pagina, "text/html").querySelector(".atleta"));
-  document.getElementById("vale").textContent = milhoes(j.sugerido);
-  new Letreiro(document.getElementById("n"), null, AMBAR).mostrar(j.salario);
+<iframe src="../docs/index.html" title="Página"></iframe>
+<h1>Ele ganha pelo que joga?</h1>
+<p>Salários da NBA, por Arthur Gon</p>
+<script>
+  const quadro = document.querySelector("iframe");
+  quadro.addEventListener("load", () => {
+    const d = quadro.contentDocument;
+    d.head.append(Object.assign(d.createElement("style"), { textContent: "main,#e-cone{visibility:hidden!important}main *{visibility:hidden!important;transition:none!important}.etiqueta{font-size:25px;padding:7px 14px 8px}.etiqueta b{font-size:38px}" }));
+    const vez = setInterval(() => {
+      if (d.getElementById("banco").children.length) { clearInterval(vez); setTimeout(() => d.getElementById("arremessar").click(), 900); }
+    }, 100);
+  });
 </script>
 </html>

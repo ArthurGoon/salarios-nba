@@ -31,13 +31,16 @@ h1,h2{font:400 clamp(44px,5.1vw,78px)/.95 Camisa,Lato,sans-serif;text-transform:
 .fala p{margin-top:16px;font-size:clamp(18px,1.55vw,23px);max-width:27em;text-wrap:pretty}
 
 .etiqueta{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:5px 11px 6px;border-radius:4px;font-size:17px;will-change:transform}
+.etiqueta::after{content:"";position:absolute;left:var(--x,50%);top:var(--y,100%);height:var(--fio,0px);width:2px;margin-left:-1px;background:var(--creme)}
+.etiqueta:not([style*="100%"])::after{top:auto;bottom:100%}
+.etiqueta.bola::after{background:var(--tinta)}
 .etiqueta b{font:400 25px/1 Camisa;letter-spacing:.01em}
 .etiqueta .mi{margin-left:-4px}
 .etiqueta.cesta{background:var(--creme)}
 .etiqueta.bola{background:var(--tinta);color:var(--creme)}
 .etiqueta.linha{background:#c9340e;color:#fff;font-size:16px;font-weight:700;padding:3px 9px 4px}
 .etiqueta.dica::before,.etiqueta.dica::after{content:"";align-self:center;border:6px solid transparent}
-.etiqueta.dica::before{border-right:8px solid var(--tinta);border-left:0}.etiqueta.dica::after{border-left:8px solid var(--tinta);border-right:0}
+.etiqueta.dica::before{border-right:8px solid var(--tinta);border-left:0}.etiqueta.dica::after{position:static;width:0;height:0;margin:0;background:none;border-left:8px solid var(--tinta);border-right:0}
 .etiqueta.cone{background:var(--sol)}
 #rotulos{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .etiqueta,#ordens{transition:opacity .25s,visibility .25s}
@@ -98,6 +101,8 @@ a.grande{display:inline-flex;align-items:center;text-decoration:none;margin-top:
   h1,h2{font-size:clamp(34px,10.4vw,42px)}
   .fala p{margin-top:8px;font-size:17px;line-height:1.35}
   .etiqueta{font-size:15px;padding:3px 8px 4px;gap:6px}.etiqueta b{font-size:20px}
+  #liga h2{font-size:clamp(26px,7.4vw,30px)}#liga .nota{font-size:14px}
+  #ordens span{font-size:15px}#ordens.em-pe span{writing-mode:vertical-rl;font-size:14px}
   .mesa{display:block;bottom:12px}
   .jogador b{font-size:19px}.jogador{font-size:15px}
   .acoes{margin:8px 0 6px;gap:8px}.acoes button{flex:1;min-height:50px;padding:0 8px;font-size:17px;white-space:nowrap}

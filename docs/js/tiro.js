@@ -27,6 +27,7 @@ export function preparar(palco, j, numeroDaCamisa, dura = 900) {
   parar("voo");
   palco.ginasio.figura("camisa", camisa({ nome: sobrenome(j.nome), numero: numeroDaCamisa, cor, faixa, texto }));
   palco.foco = null;
+  palco.erguer(null);
   palco.rastro = [];
   palco.arrumar((o) => (o === j ? { v: SAIDA[0] / metroDoTiro(), y: SAIDA[1], z: 0, r: RAIO, cor: LARANJA } : null), { dura: Math.min(dura, 700) });
   palco.levar("cesta", { v: j.sugerido / 1e6, alfa: 1 }, dura);
@@ -79,12 +80,12 @@ export function rotularTiro(palco, j) {
   if (!estreita()) {
     palco.colar($("e-cesta"), [cesta + 0.3, 4.05, 0], -0.5, -1.35);
     palco.colar($("e-bola"), [b.x, b.y + RAIO, b.z], -0.5, -1.4);
-    palco.colar($("e-cone"), [cone, 0, palco.cone.z + 0.45], -0.5, 0.35);
+    palco.colar($("e-cone"), [cone, 0, palco.cone.z + 0.45], -0.5, 0.95);
     return;
   }
   palco.colar($("e-cesta"), [cesta, 4.05, 0], -0.5, -1.25);
-  const y = palco.colar($("e-bola"), [b.x, RAIO, b.z + 0.45], 0, -0.5);
-  const c = palco.colar($("e-cone"), [cone, 0.2, palco.cone.z + 0.4], 0, -0.5);
+  const y = palco.colar($("e-bola"), [b.x, b.y + RAIO, b.z], -0.5, -1.25);
+  const c = palco.colar($("e-cone"), [cone, 0.72, palco.cone.z], -0.5, -1.2);
   const junto = $("e-bola").classList.contains("aparece") && Math.abs(c - y) < 34;
-  if (junto) palco.colar($("e-cone"), [cone, 0.2, palco.cone.z + 0.4], 0, -0.5, y + (c > y ? 34 : -34) - c);
+  if (junto) palco.colar($("e-cone"), [cone, 0, palco.cone.z + 0.3], -0.5, 0.3);
 }

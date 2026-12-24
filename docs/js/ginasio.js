@@ -1,6 +1,8 @@
 // Desenha o ginásio em WebGL 2, sem biblioteca. Recebe a câmera e o que está em cena e pinta um quadro.
 import { matriz } from "./camera.js";
-import { cabide, cesta, cone, rede, vidro } from "./malha.js";
+import { argola, ARO_ALTURA, cabide, cesta, cone, rede, vidro } from "./malha.js";
+
+const BAIXA = 0.62; // altura do aro das cestas da turma
 
 const COMUM = `#version 300 es
 precision highp float;
@@ -155,7 +157,7 @@ export class Ginasio {
     Object.assign(this, { tela, gl, prog: {}, malhas: {} });
     for (const [nome, [v, f]] of Object.entries(PROGRAMAS)) this.prog[nome] = this.compilar(v, f);
     this.quad = this.guardar(QUADRADO);
-    for (const [nome, dados] of Object.entries({ cesta: cesta(), vidro: vidro(), cone: cone(), cabide: cabide() })) {
+    for (const [nome, dados] of Object.entries({ cesta: cesta(), vidro: vidro(), cone: cone(), cabide: cabide(), argola: argola() })) {
       this.malhas[nome] = { b: this.guardar(dados), n: dados.length / 9 };
     }
     this.lotes = Object.fromEntries(["bola", "marca", "fio", "pano"].map((n) => [n, gl.createBuffer()]));
@@ -358,13 +360,13 @@ export class Ginasio {
     if (e.cesta.alfa > 0.02) this.peca("cesta", [e.cesta.x, 0, 0], { alfa: 0.26 * e.cesta.alfa, sombra: 1 });
     if (e.cone.alfa > 0.02) this.peca("cone", [e.cone.x, 0, e.cone.z], { alfa: 0.3 * e.cone.alfa, sombra: 1 });
     if (e.camisa.alfa > 0.02) this.peca("cabide", [e.camisa.x, 0, e.camisa.z], { alfa: 0.26 * e.camisa.alfa, sombra: 1 });
-    for (const a of e.aros) if (a.pe > 0.02) this.peca("cesta", [a.x, 0, a.z], { alfa: 0.22 * a.pe, sombra: 1, escala: a.escala });
+    for (const a of e.aros) if (a.pe > 0.02) this.peca("cesta", [a.x, 0, a.z], { alfa: 0.22 * a.pe * a.alfa, sombra: 1, escala: a.escala });
     gl.depthFunc(gl.LEQUAL);
 
     this.fios(e.fios);
     if (e.cesta.alfa > 0.02) this.peca("cesta", [e.cesta.x, 0, 0], { alfa: e.cesta.alfa });
     if (e.cone.alfa > 0.02) this.peca("cone", [e.cone.x, 0, e.cone.z], { alfa: e.cone.alfa });
-    this.cestinhas(e.aros.filter((a) => a.pe > 0.02));
+    this.cestinhas(e.aros.filter((a) => a.alfa * e.baixas > 0.02), e.baixas);
     this.camisa(e);
     this.redes(e);
     this.bolas(e);
@@ -378,16 +380,22 @@ export class Ginasio {
     this.lote("fio", lista.flatMap(({ p, r, cor, alfa, g: larga }) => [...p, ...r, ...cor, alfa, larga * g]), [["p", 3], ["r", 3], ["t", 4], ["g", 1]]);
   }
 
-  // Uma cesta menor para cada jogador da turma.
-  cestinhas(lista) {
+  // A turma: cestas baixas, só aro e rede. A do jogador escolhido sobe e ganha tabela ("pe" vai de 0 a 1).
+  cestinhas(lista, forca) {
     if (!lista.length) return;
-    const g = Math.max(0.7, this.tela.height / 1400);
-    for (const a of lista) this.peca("cesta", [a.x, 0, a.z], { alfa: a.pe, escala: a.escala });
-    this.lote("fio", lista.flatMap((a) => this.redinha.flatMap(([p, r]) => [
-      p[0] * a.escala + a.x, p[1] * a.escala, p[2] * a.escala + a.z, r[0] * a.escala + a.x, r[1] * a.escala, r[2] * a.escala + a.z, 0.99, 0.98, 0.94, 0.8 * a.pe, g])),
-    [["p", 3], ["r", 3], ["t", 4], ["g", 1]]);
+    const g = Math.max(1, this.tela.height / 1000);
+    const fios = [];
+    for (const a of lista) {
+      const em = BAIXA + (ARO_ALTURA * a.escala - BAIXA) * a.pe;
+      const tam = 1 + (a.escala - 1) * a.pe;
+      this.peca("argola", [a.x, em, a.z], { alfa: a.alfa * forca, escala: tam });
+      if (a.pe > 0.02) this.peca("cesta", [a.x, em - ARO_ALTURA * a.escala, a.z], { alfa: a.pe * a.alfa, escala: a.escala });
+      const no = (p) => [p[0] * tam + a.x, em + (p[1] - ARO_ALTURA) * tam, p[2] * tam + a.z];
+      for (const [p, r] of this.redinha) fios.push(...no(p), ...no(r), 0.99, 0.98, 0.94, 0.9 * a.alfa * forca, g);
+    }
+    this.lote("fio", fios, [["p", 3], ["r", 3], ["t", 4], ["g", 1]]);
     this.gl.depthMask(false);
-    for (const a of lista) this.peca("vidro", [a.x, 0, a.z], { alfa: 0.38 * a.pe, escala: a.escala });
+    for (const a of lista) if (a.pe > 0.02) this.peca("vidro", [a.x, 0, a.z], { alfa: 0.34 * a.pe * a.alfa, escala: a.escala });
     this.gl.depthMask(true);
   }
 

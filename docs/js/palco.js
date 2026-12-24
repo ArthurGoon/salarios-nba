@@ -62,10 +62,10 @@ export class Palco {
         Object.assign(b, { v: vai.v, y: vai.r, z: vai.z, r: vai.r }, nasce?.(j, vai));
         Object.assign(a, { z: vai.z });
       }
-      const fim = vai ? { alfa: 1, y: vai.r, ...vai } : { v: b.v, z: b.z, y: b.y, r: b.r, alfa: 0, aro: 0, pe: 0 };
+      const fim = vai ? { alfa: 1, y: vai.r, ...vai } : { v: b.v, z: b.z, y: b.y, r: b.r, alfa: 0, aro: 0 };
       const espera = atraso(j);
       total = Math.max(total, dura + espera);
-      passos.push({ b, a, fim, espera, alto: b.alfa < 0.01 || !vai ? alto(j) : 0, de: { ...b, cor: [...b.cor], az: a.z, aa: a.alfa, ar: a.r, ap: a.pe } });
+      passos.push({ b, a, fim, espera, alto: b.alfa < 0.01 || !vai ? alto(j) : 0, de: { ...b, cor: [...b.cor], az: a.z, aa: a.alfa, ar: a.r } });
     }
     animar("bolas", total, (_, t) => {
       for (const { b, a, fim, espera, alto: h, de } of passos) {
@@ -81,10 +81,15 @@ export class Palco {
         if (fim.cor) b.cor = de.cor.map((c, n) => c + (fim.cor[n] - c) * k);
         a.z = de.az + (fim.z - de.az) * k;
         a.alfa = de.aa + ((fim.aro ?? 1) - de.aa) * suave(limitar((t * total) / 700, 0, 1));
-        a.pe = de.ap + ((fim.pe ?? 0) - de.ap) * suave(limitar((t * total) / 700, 0, 1));
         a.r = de.ar + ((fim.raioAro ?? 0.37) - de.ar) * k;
       }
     });
+  }
+
+  // Só a cesta do jogador escolhido fica de pé. As outras são baixas e não tapam ninguém.
+  erguer(j) {
+    const de = this.alvos.map((a) => a.pe);
+    animar("erguer", 450, (t) => this.alvos.forEach((a, i) => { a.pe = de[i] + ((a.j === j ? 1 : 0) - de[i]) * t; }));
   }
 
   pintar() {
@@ -102,6 +107,7 @@ export class Palco {
       const a = this.alvos[i];
       const forte = b.j === foco;
       const alfa = forte ? 0.95 : this.elos * 0.3 * a.alfa;
+      if (this.elos > 0.01 && a.alfa > 0.3) fio([0, 0.02, b.z], [b.x, 0.02, b.z], GIZ, this.elos * 0.3 * a.alfa, 1.3);
       if (b.alfa < 0.3 || alfa < 0.01 || Math.abs(a.x - b.x) < 0.05) continue;
       fio([b.x, 0.02, b.z], [a.x - Math.sign(a.x - b.x) * (forte && !this.elos ? 0 : a.r), 0.02, a.z], GIZ, alfa, forte ? 2.6 : 1.3);
     }
@@ -109,7 +115,7 @@ export class Palco {
     for (let i = 1; i < this.rastro.length; i++) fio(this.rastro[i - 1], this.rastro[i], [0.85, 0.33, 0.1], 0.75, 2.2);
     const pe = estreita();
     this.ginasio.pintar(this.camera, {
-      fim: this.x(50), abre: this.abre, hora: this.hora, sol: this.sol, fios, aros: this.alvos, bolas: this.bolas,
+      fim: this.x(50), abre: this.abre, hora: this.hora, sol: this.sol, fios, aros: this.alvos, baixas: this.elos, bolas: this.bolas,
       parede: pe ? [4.6, 8.6] : [9, 13],
       cesta: { x: this.x(cesta.v), alfa: cesta.alfa, passagem: cesta.passagem },
       cone: { x: this.x(cone.v), z: cone.z, alfa: cone.alfa },
@@ -131,8 +137,23 @@ export class Palco {
     const q = this.tela(p);
     const [lw, lh] = [el.offsetWidth, el.offsetHeight];
     const y = limitar(q.y + dy * lh + mais, 8, this.h - lh - 8);
+    el.style.setProperty("--fio", "0px");
     el.style.transform = `translate(${limitar(q.x + dx * lw, 10, this.w - lw - 10).toFixed(1)}px,${y.toFixed(1)}px)`;
     return y;
+  }
+
+  // Etiqueta fora da quadra, na altura "y" da tela, com um fio até o ponto.
+  pendurar(el, p, y, minimo = 10) {
+    const q = this.tela(p);
+    const [lw, lh] = [el.offsetWidth, el.offsetHeight];
+    const x = limitar(q.x - lw / 2, minimo, this.w - lw - 10);
+    const acima = y < q.y;
+    const topo = limitar(acima ? y - lh : y, 8, this.h - lh - 8);
+    el.style.transform = `translate(${x.toFixed(1)}px,${topo.toFixed(1)}px)`;
+    el.style.setProperty("--x", `${(q.x - x).toFixed(1)}px`);
+    el.style.setProperty("--y", acima ? "100%" : "auto");
+    el.style.setProperty("--fio", `${Math.max(0, acima ? q.y - topo - lh : topo - q.y).toFixed(1)}px`);
+    return x + lw + 8;
   }
 
   perto(px, py, raio) {

@@ -94,6 +94,13 @@ export function cabide() {
   return new Float32Array(m.v);
 }
 
+// Só o aro, para as cestas baixas da turma. O centro fica na altura zero.
+export function argola() {
+  const m = criar();
+  m.rosca(ARO_RAIO, 0.045, 0, ARO);
+  return new Float32Array(m.v);
+}
+
 // Fios da rede, do aro para baixo. "abre" infla a rede quando a bola passa na altura y.
 export function rede(x, passagem) {
   const [N, L, H] = [12, 5, 0.62];

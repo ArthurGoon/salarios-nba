@@ -8,8 +8,8 @@ import { desmontar, etiqueta, lancar, lentes, metroDoTiro, preparar, rotularTiro
 import { ABERTURA, CORES } from "./times.js";
 
 const bolaDaTurma = () => (estreita() ? 0.44 : 0.33);
-const [QUADRA, LIGA] = [8.8, 11]; // metade da largura quando a quadra se abre
-const PERGUNTA = ["Ele ganha pelo que joga?", "A cesta marca quanto ganha por ano quem joga igual. Onde cai o salário dele?"];
+const [QUADRA, LIGA] = [9.6, 11]; // metade da largura quando a quadra se abre
+const pergunta = (j) => [`${sobrenome(j.nome)} ganha pelo que joga?`, "A cesta marca quanto ganha por ano quem joga igual. Onde cai o salário dele?"];
 const COR = { menos: CREME, dentro: LARANJA, mais: AMEIXA };
 
 export function iniciar(dados, jogadores, ginasio) {
@@ -44,14 +44,14 @@ export function iniciar(dados, jogadores, ginasio) {
     const larga = liga ? LIGA : QUADRA;
     const canto = (v, z, y = 0) => [v * metro, y, z];
     const lente = {
-      turma: { az: -13, el: 33, fov: 32, pontos: [canto(-1, larga), canto(43, larga), canto(43, -larga), canto(38, -larga, 3.4)] },
+      turma: { az: -5, el: 33, fov: 30, pontos: [canto(-1, larga), canto(41, larga), canto(41, -larga), canto(30, -larga, 2.9)] },
       liga: { az: -10, el: 42, fov: 30, pontos: [canto(-1, larga), canto(51, larga), canto(51, -larga), canto(-1, -larga)] },
-      turmaEmPe: { az: -84, el: 50, fov: 30, pontos: [canto(-2, -larga), canto(-2, larga), canto(41, -larga), canto(41, larga), canto(38, 0, 3.4)] },
+      turmaEmPe: { az: -90, el: 54, fov: 28, pontos: [canto(-1.5, -larga), canto(-1.5, larga), canto(51.5, -larga), canto(51.5, larga)] },
       ligaEmPe: { az: -90, el: 52, fov: 28, pontos: [canto(-2, -larga), canto(-2, larga), canto(51, -larga), canto(51, larga)] },
     }[(liga ? "liga" : "turma") + (pe ? "EmPe" : "")];
-    const retangulo = pe ? [4, topo.bottom + (liga ? 12 : 34), w - 4, base.top - (liga ? 28 : 36)]
-      : liga ? [Math.max(topo.right, w * 0.3) + 66, 34, w + 26, h - 14] : [Math.max(topo.right, w * 0.3) + 86, h * 0.08, w + 40, h - 50];
-    palco.filmar({ metro, abre: larga, sol: 0.35, lente: () => lente, retangulo }, dura);
+    const retangulo = pe ? [4, topo.bottom + (liga ? 72 : 16), w - 4, base.top - (liga ? 78 : 122)]
+      : liga ? [Math.max(topo.right, w * 0.3) + 100, 84, w + 26, h - 14] : [Math.max(topo.right, w * 0.3) + 86, h * 0.06, w + 60, h - 22];
+    palco.filmar({ metro, abre: larga, sol: 0.65, lente: () => lente, retangulo }, dura);
   }
   function filmarFim(dura) {
     const [w, h] = [innerWidth, innerHeight];
@@ -78,7 +78,7 @@ export function iniciar(dados, jogadores, ginasio) {
 
   function escolher(j, dura = 700) {
     Object.assign(jogo, { j, fase: "mira" });
-    dizer("arremesso", PERGUNTA);
+    dizer("arremesso", pergunta(j));
     $("nome").textContent = j.nome;
     $("feito").textContent = `${numero(j.pontos)} pontos, ${numero(j.assistencias)} assistências por jogo, ${j.idade} anos`;
     etiqueta("e-cesta", "Quem joga igual", `${milhoes(j.sugerido)} mi`);
@@ -130,7 +130,7 @@ export function iniciar(dados, jogadores, ginasio) {
   }
 
   // Cenas 2 e 3: a turma de 2020, uma raia por ordem de escolha.
-  const naRaia = (escolha) => -7.4 + ((escolha - 1) / 11) * 15;
+  const naRaia = (escolha) => -8.3 + ((escolha - 1) / 11) * 16;
   const raia = (j) => naRaia(j.escolha);
   const naTurma = new Set(turma);
   let depois = false;
@@ -138,8 +138,9 @@ export function iniciar(dados, jogadores, ginasio) {
   function focar(j) {
     if (palco.foco === j || !j) return;
     palco.foco = j;
+    palco.erguer(cena === 1 || cena === 2 ? j : null);
     const v = cena === 2 && depois ? j.seguinte : j.salario;
-    etiqueta("e-bola", cena === 3 ? j.nome : sobrenome(j.nome), v === null ? "fora" : `${milhoes(v)} mi`);
+    etiqueta("e-bola", sobrenome(j.nome), v === null ? "fora" : `${milhoes(v)} mi`);
     etiqueta("e-cesta", "Quem joga igual", `${milhoes(j.sugerido)} mi`);
     if (cena === 3) $("ver").textContent = `Ver o arremesso de ${sobrenome(j.nome)}`;
     if (cena === 1) {
@@ -152,15 +153,16 @@ export function iniciar(dados, jogadores, ginasio) {
 
   // O que cada ponta das raias quer dizer, escrito na beira da quadra.
   function legendar(tipo) {
-    const pontas = tipo === "draft" ? turma.filter((j) => !estreita() || [1, 4, 8, 12].includes(j.escolha)).map((j) => [raia(j), estreita() ? `${j.escolha}º` : `${j.escolha}º ${sobrenome(j.nome)}`])
+    const pontas = tipo === "draft" ? turma.map((j) => [raia(j), `${j.escolha}º ${sobrenome(j.nome)}`])
       : tipo === "jogo" ? [[-9.8, "Joga mais"], [9.2, "Joga menos"]] : [];
     $("ordens").classList.toggle("aparece", pontas.length > 0);
+    if (pontas.length) $("ordens").classList.toggle("em-pe", tipo === "draft");
     if (pontas.length) $("ordens").replaceChildren(...pontas.map(([z, t]) => Object.assign(elemento("span", t), { z })));
   }
 
   function formarFila(dura) {
     palco.mudar("elos", 1, dura);
-    palco.arrumar((j) => (naTurma.has(j) ? { v: j.salario / 1e6, z: raia(j), r: bolaDaTurma(), cor: LARANJA, pe: 1, raioAro: 0.34 } : null), {
+    palco.arrumar((j) => (naTurma.has(j) ? { v: j.salario / 1e6, z: raia(j), r: bolaDaTurma(), cor: LARANJA, raioAro: 0.37 } : null), {
       dura: 1000,
       atraso: (j) => (naTurma.has(j) && j !== jogo.j ? 700 + j.escolha * 45 : 0),
       alto: () => 2.2,
@@ -174,12 +176,12 @@ export function iniciar(dados, jogadores, ginasio) {
     $("depois").setAttribute("aria-pressed", sim);
     legendar("draft");
     dizer("contrato", sim
-      ? ["Depois, ele ganha pelo que joga", "Os mesmos doze, agora com salário negociado. Quem tinha a cesta longe foi atrás dela."]
+      ? ["Depois, o salário vai atrás do jogo", "Os mesmos doze, já com salário negociado. Os quatro com a cesta mais longe são os quatro que mais ganham agora."]
       : ["E quando esse contrato acaba?", "Cada um negocia o próprio salário. As cestas ficam onde estão, e as bolas rolam."]);
     palco.arrumar((j) => {
       if (!naTurma.has(j)) return null;
       const saiu = sim && j.seguinte === null;
-      return { v: saiu ? -3 : (sim ? j.seguinte : j.salario) / 1e6, z: raia(j), r: bolaDaTurma(), cor: LARANJA, alfa: saiu ? 0 : 1, aro: saiu ? 0 : 1, pe: saiu ? 0 : 1, raioAro: 0.34 };
+      return { v: saiu ? -3 : (sim ? j.seguinte : j.salario) / 1e6, z: raia(j), r: bolaDaTurma(), cor: LARANJA, alfa: saiu ? 0 : 1, aro: saiu ? 0 : 1, raioAro: 0.37 };
     }, { dura: 1500, atraso: (j) => (naTurma.has(j) ? j.escolha * 22 : 0) });
     palco.foco = null;
     focar(heroi);
@@ -198,12 +200,12 @@ export function iniciar(dados, jogadores, ginasio) {
     const n = contar(lista);
     for (const k in n) $(`n-${k}`).textContent = n[k];
     const time = filtro.time === "" ? "" : dados.times[filtro.time];
-    const titulo = time ? `${time}: ${lista.length} ${lista.length === 1 ? "salário" : "salários"}` : {
-      "": `Só ${n.mais} de ${lista.length} ganham bem acima do que jogam`,
-      [NOVATO]: `Nenhum dos ${lista.length} novatos ganha bem acima`,
-      [MERCADO]: `Quem já negociou: ${n.mais} bem acima, ${n.menos} bem abaixo`,
-    }[filtro.fase];
-    dizer("liga", [titulo, "Cada bola é um salário e a linha vermelha são as cestas. Bola antes da linha ganha menos que quem joga igual. Depois dela, mais."]);
+    const legenda = "Cada bola é um salário e a linha vermelha são as cestas. Antes dela, ganha menos que quem joga igual. Depois, ganha mais.";
+    dizer("liga", time ? [`${time}: ${lista.length} ${lista.length === 1 ? "salário" : "salários"}`, legenda] : {
+      "": [`${n.menos} ganham bem menos do que jogam. ${n.mais} ganham bem mais`, legenda],
+      [NOVATO]: [`Nenhum dos ${lista.length} novatos ganha bem mais do que joga`, `O salário deles segue a tabela da liga. ${n.menos} ganham bem menos do que quem joga igual.`],
+      [MERCADO]: [`Quem já negociou erra para os dois lados`, `${n.menos} ganham bem menos e ${n.mais} ganham bem mais. Os outros ${n.dentro} ficam perto de quem joga igual.`],
+    }[filtro.fase]);
   }
 
   function espalhar(dura = 900) {
@@ -216,6 +218,7 @@ export function iniciar(dados, jogadores, ginasio) {
     }, { dura, atraso: (j) => (palco.bolas[j.i].alfa < 0.01 ? (j.i * 37) % 700 : 0), nasce: () => ({ y: 5 }) });
     const escolhas = fila.filter((j) => vistos.has(j) && (!realce || lugar(j) === realce));
     palco.foco = null;
+    palco.erguer(null);
     if (escolhas.length) focar(escolhas.includes(heroi) ? heroi : escolhas.reduce((a, b) => (Math.abs(b.diferenca) > Math.abs(a.diferenca) ? b : a)));
     else mostrar();
   }
@@ -300,11 +303,12 @@ export function iniciar(dados, jogadores, ginasio) {
     if (n === 3) {
       marcarFiltros();
       espalhar();
+      filmarQuadra(calma);
     }
   }
   function negociarSemTexto() {
     depois = false;
-    palco.arrumar((j) => (naTurma.has(j) ? { v: j.salario / 1e6, z: raia(j), r: bolaDaTurma(), cor: LARANJA, pe: 1, raioAro: 0.34 } : null), { dura: 1100 });
+    palco.arrumar((j) => (naTurma.has(j) ? { v: j.salario / 1e6, z: raia(j), r: bolaDaTurma(), cor: LARANJA, raioAro: 0.37 } : null), { dura: 1100 });
   }
 
   function rolar() {
@@ -318,31 +322,40 @@ export function iniciar(dados, jogadores, ginasio) {
   // Etiquetas presas ao que elas dizem.
   palco.rotular = () => {
     if (cena === 0 || solo) return rotularTiro(palco, solo ?? jogo.j);
+    const pe = estreita();
     if (cena < 4) for (const o of $("ordens").children) {
-      palco.colar(o, estreita() ? [-0.6, 0, o.z] : [-0.7, 0, o.z], estreita() ? -0.5 : -1, estreita() ? 0.25 : -0.5);
+      palco.colar(o, pe ? [-0.6, 0, o.z] : [-0.7, 0, o.z], pe ? -0.5 : -1, pe ? 0 : -0.5, pe ? (cena === 3 ? 38 : 34) : 0);
     }
-    if (cena === 3) palco.colar($("e-linha"), [palco.x(46), 0, -9.8], estreita() ? 0.12 : -0.5, estreita() ? -0.5 : 0.45);
+    if (cena === 3) palco.colar($("e-linha"), [palco.x(48.5), 0, -9.8], pe ? 0.2 : 0.06, pe ? -0.2 : -0.6);
     const j = palco.foco;
     if (!j) return undefined;
     const [b, a] = [palco.bolas[j.i], palco.alvos[j.i]];
-    if (cena < 3 && estreita() && b.x > a.x) {
-      palco.colar($("e-bola"), [b.x + b.r, b.y, b.z], -0.5, -1.3);
-      return palco.colar($("e-cesta"), [a.x - 0.5, 0, a.z], -0.5, 0.2);
+    const passou = b.x > a.x;
+    if (cena === 3) {
+      // As duas etiquetas ficam fora da quadra: uma puxa para cada lado, sem se cobrir.
+      const [bola, cesta] = [[b.x, b.y, b.z], [a.x, 0, a.z]];
+      if (pe) {
+        const [cima, baixo] = [palco.tela([palco.x(51), 0, b.z]).y - 8, palco.tela([-0.5, 0, b.z]).y + 8];
+        palco.pendurar($("e-bola"), bola, passou ? cima : baixo);
+        return palco.pendurar($("e-cesta"), cesta, passou ? baixo : cima);
+      }
+      const cima = palco.tela([palco.x(20), 0, -LIGA]).y - 14;
+      const duas = [["e-bola", bola], ["e-cesta", cesta]];
+      if (passou) duas.reverse();
+      const canto = palco.tela([0, 0, -LIGA]).x - 12;
+      return palco.pendurar($(duas[1][0]), duas[1][1], cima, palco.pendurar($(duas[0][0]), duas[0][1], cima, canto));
     }
-    if (cena < 3) {
-      palco.colar($("e-cesta"), [a.x, 4.05 * a.escala, a.z], estreita() ? -0.5 : 0.18, estreita() ? -1.15 : -0.4);
-      return palco.colar($("e-bola"), [b.x, 0, b.z + b.r], -0.5, 0.35);
+    if (pe) {
+      const baixo = palco.tela([-0.5, 0, b.z]).y + 5;
+      if (passou) {
+        palco.colar($("e-bola"), [b.x + b.r, b.y, b.z], -0.5, -1.3);
+        return palco.pendurar($("e-cesta"), [a.x, 0, a.z], baixo);
+      }
+      palco.pendurar($("e-bola"), [b.x, b.y, b.z], baixo);
+      return palco.colar($("e-cesta"), [a.x, 4.05 * a.escala, a.z], -0.5, -1.15);
     }
-    if (estreita() && b.x > a.x) {
-      palco.colar($("e-bola"), [b.x + b.r, b.y, b.z], -0.5, -1.4);
-      return palco.colar($("e-cesta"), [a.x - a.r, 0, a.z], -0.5, 0.3);
-    }
-    if (estreita()) {
-      palco.colar($("e-cesta"), [a.x + a.r, 0, a.z], -0.5, -1.3);
-      return palco.colar($("e-bola"), [b.x - b.r, b.y, b.z], -0.5, 0.4);
-    }
-    palco.colar($("e-bola"), [b.x, b.y + b.r, b.z], cena === 3 ? -0.08 : -0.5, -1.4);
-    return palco.colar($("e-cesta"), [a.x, 0, a.z + a.r], -0.5, 0.3);
+    palco.colar($("e-cesta"), [a.x, 4.05 * a.escala, a.z], -0.5, -1.2);
+    return passou ? palco.colar($("e-bola"), [b.x, b.y + b.r, b.z], -0.5, -1.25) : palco.colar($("e-bola"), [b.x, 0, b.z + b.r], -0.5, 0.3);
   };
 
   // Peças da tela.
@@ -385,12 +398,14 @@ export function iniciar(dados, jogadores, ginasio) {
     realce = "";
     marcarFiltros();
     espalhar(600);
+    if (estreita()) filmarQuadra(500);
   });
   $("time").addEventListener("change", (ev) => {
     Object.assign(filtro, { time: ev.target.value, fase: "" });
     realce = "";
     marcarFiltros();
     espalhar(600);
+    if (estreita()) filmarQuadra(500);
   });
   $("contagem").addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
@@ -398,6 +413,7 @@ export function iniciar(dados, jogadores, ginasio) {
     realce = realce === b.value ? "" : b.value;
     marcarFiltros();
     espalhar(500);
+    if (estreita()) filmarQuadra(500);
   });
   $("ver").addEventListener("click", () => palco.foco && verArremesso(palco.foco));
   $("voltar").addEventListener("click", voltarAQuadra);

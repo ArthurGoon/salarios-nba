@@ -40,7 +40,7 @@
     <div class="quadro">
       <p class="topo"><span>Salários da NBA em 2022-23, em dólares</span> <a href="https://github.com/ArthurGoon/salarios-nba">Código</a></p>
       <div class="fala" aria-live="polite">
-        <h1 id="arremesso-titulo">Ele ganha pelo que joga?</h1>
+        <h1 id="arremesso-titulo">Haliburton ganha pelo que joga?</h1>
         <p id="arremesso-texto">A cesta marca quanto ganha por ano quem joga igual. Onde cai o salário dele?</p>
       </div>
       <div class="mesa">
@@ -57,7 +57,7 @@
     <div class="quadro">
       <div class="fala">
         <h2>O novato ganha pela fila, não pelo jogo</h2>
-        <p>No draft, os times escolhem os novatos em fila. O lugar na fila fixa o salário e explica 97% dele.</p>
+        <p>No draft, os times escolhem os novatos em fila. Quem sai antes ganha mais: a ordem explica 97% do salário.</p>
       </div>
       <div class="painel">
         <input class="so-leitor" id="escolhido" type="range" min="0" max="11" step="1" value="11" aria-label="Jogador da turma, na ordem de escolha">
@@ -69,12 +69,12 @@
   <section class="cena quadra" id="contrato">
     <div class="quadro">
       <div class="fala" aria-live="polite">
-        <h2 id="contrato-titulo">Depois, ele ganha pelo que joga</h2>
-        <p id="contrato-texto">Os mesmos doze, agora com salário negociado. Quem tinha a cesta longe foi atrás dela.</p>
+        <h2 id="contrato-titulo">Depois, o salário vai atrás do jogo</h2>
+        <p id="contrato-texto">Os mesmos doze, já com salário negociado. Os quatro com a cesta mais longe são os quatro que mais ganham agora.</p>
       </div>
       <div class="painel">
         <div class="chave" role="group" aria-label="Contrato"><button id="antes" type="button" aria-pressed="false">Contrato de novato</button><button id="depois" type="button" aria-pressed="true">Contrato seguinte</button></div>
-        <p class="nota">Hayes ficou sem contrato de temporada inteira. Na turma toda, a ligação entre jogo e salário foi de 0,04 para 0,87. O máximo é 1.</p>
+        <p class="nota">Hayes ficou sem contrato de temporada inteira.</p>
         <button class="leve" id="todos" type="button">Ver a liga inteira</button>
       </div>
     </div>
@@ -83,8 +83,8 @@
   <section class="cena quadra" id="liga">
     <div class="quadro">
       <div class="fala" aria-live="polite">
-        <h2 id="liga-titulo">Só 27 de 446 ganham bem acima do que jogam</h2>
-        <p id="liga-texto">Cada bola é um salário e a linha vermelha são as cestas. Bola antes da linha ganha menos que quem joga igual. Depois dela, mais.</p>
+        <h2 id="liga-titulo">102 ganham bem menos do que jogam. 27 ganham bem mais</h2>
+        <p id="liga-texto">Cada bola é um salário e a linha vermelha são as cestas. Antes dela, ganha menos que quem joga igual. Depois, ganha mais.</p>
       </div>
       <div class="painel">
         <div class="contagem" id="contagem" role="group" aria-label="Destacar">
@@ -98,7 +98,7 @@
           <select id="time" aria-label="Time"><option value="">Todos os times</option></select>
         </div>
         <button class="grande" id="ver" type="button">Ver o arremesso</button>
-        <p class="nota">“Perto” é a margem em que caem 8 de cada 10 que já negociaram.</p>
+        <p class="nota">Abaixo e acima contam só diferenças grandes, que 2 em cada 10 dos que já negociaram têm.</p>
       </div>
       <button class="grande" id="voltar" type="button">Voltar à quadra</button>
     </div>
@@ -108,10 +108,10 @@
     <div class="quadro">
       <div class="fala">
         <h2>Primeiro a fila, depois o jogo</h2>
-        <p>A ordem do draft explica 97% do salário do novato. Depois da negociação, estatísticas e idade explicam 68%, e a conta erra 34% em um caso típico.</p>
+        <p>A ordem do draft explica 97% do salário do novato. Depois da negociação, estatísticas e idade explicam 68%. São elas que põem cada cesta no lugar, com erro típico de 34%.</p>
         <a class="grande" href="https://github.com/ArthurGoon/salarios-nba">Código, dados e método</a>
       </div>
-      <p class="rodape">Associação não é causa. <a href="https://github.com/ArthurGoon">Arthur Gon, cientista de dados</a></p>
+      <p class="rodape"><span>Salário e jogo andam juntos. Isso não prova que um causa o outro.</span> <a href="https://github.com/ArthurGoon">Arthur Gon, cientista de dados</a></p>
     </div>
   </section>
 </main>
