@@ -49,7 +49,7 @@ export function criarPlacar(dados, aoEscolher) {
   let [depois, virada] = [false, 0];
   function preencherBarra(noFim = false) {
     clearTimeout(virada);
-    if (depois && !noFim) virada = setTimeout(preencherBarra, semMovimento() ? 0 : VIRADA, true); // junto com o placar da cena
+    if (depois && !noFim) virada = setTimeout(() => preencherBarra(true), semMovimento() ? 0 : VIRADA); // junto com o placar da cena
     const mudou = noFim && atual.seguinte !== null;
     $("barra-recebe").textContent = milhoes(mudou ? atual.seguinte : atual.salario);
     $("barra-recebe").previousSibling.replaceChildren(...(mudou ? [elemento("span", "passou a receber ", "largo"), elemento("span", "depois ", "curto")] : ["recebe "]));
