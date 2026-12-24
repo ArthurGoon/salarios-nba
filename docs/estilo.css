@@ -63,6 +63,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .numeros p { font: 400 clamp(22px, 2vw, 28px)/1.05 Camisa, sans-serif; text-transform: uppercase; }
 .numeros small { display: block; margin-top: 2px; font-size: 15px; color: var(--leve); }
 .numeros canvas { display: block; width: min(100%, 47.5vh, 480px); aspect-ratio: 19 / 8; margin-top: 8px; }
+@media (min-width: 900px) and (max-height: 860px) { .numeros canvas { width: min(100%, 40vh, 480px); } }
 .lado-recebe { color: var(--ambar); }
 .lado-sugere { color: var(--branco); }
 
