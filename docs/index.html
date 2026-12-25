@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// rede ruim: se o estilo ou um programa não chegar, recarrega a página, no máximo três vezes
+let recarregando = false;
+addEventListener("error", (e) => {
+  const chave = "recargas " + location.pathname, vez = +(sessionStorage[chave] || 0) + 1;
+  if (recarregando || vez > 3 || !/^(LINK|SCRIPT)$/.test(e.target.tagName)) return;
+  recarregando = true;
+  sessionStorage[chave] = vez;
+  setTimeout(() => location.reload(), vez * 300);
+}, true);
+</script>
 <title>Ele ganha pelo que joga? Os salários da NBA em 2022-23</title>
 <meta name="description" content="Cada salário da NBA vira um arremesso. A cesta marca quanto recebe quem joga igual, e a bola cai no salário do jogador.">
 <meta name="theme-color" content="#cce3d9">
@@ -23,6 +34,20 @@
 <link rel="preload" href="dados.json" as="fetch" crossorigin>
 <link rel="modulepreload" href="js/pagina.js">
 <link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="js/calculos.js">
+<link rel="modulepreload" href="js/comum.js">
+<link rel="modulepreload" href="js/ginasio.js">
+<link rel="modulepreload" href="js/camera.js">
+<link rel="modulepreload" href="js/malha.js">
+<link rel="modulepreload" href="js/ginasio2d.js">
+<link rel="modulepreload" href="js/historia.js">
+<link rel="modulepreload" href="js/busca.js">
+<link rel="modulepreload" href="js/figuras.js">
+<link rel="modulepreload" href="js/palco.js">
+<link rel="modulepreload" href="js/tiro.js">
+<link rel="modulepreload" href="js/arremesso.js">
+<link rel="modulepreload" href="js/times.js">
+<link rel="modulepreload" href="js/baixar.js">
 </head>
 <body>
 <div id="palco" aria-hidden="true"><canvas id="quadra"></canvas></div>

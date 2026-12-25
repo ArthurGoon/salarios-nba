@@ -142,3 +142,12 @@ def test_pagina_nao_pede_nada_de_fora():
     for arquivo in [DOCS / "index.html", DOCS / "estilo.css", *(DOCS / "js").glob("*.js")]:
         texto = arquivo.read_text(encoding="utf-8")
         assert not re.search(r"(src|url\()=?[\"']?https?://|fetch\([\"']http|@import", texto), arquivo.name
+
+
+def test_lista_de_programas_do_inicio_da_pagina_esta_em_dia():
+    """O modulepreload baixa todos os programas de uma vez: a lista precisa ser a dos import."""
+    pedidos = {"js/pagina.js"}
+    for arquivo in (DOCS / "js").glob("*.js"):
+        pedidos |= {f"js/{m}" for m in re.findall(r'^import .*?"\./([^"]+)"', arquivo.read_text(encoding="utf-8"), re.M)}
+    pagina = (DOCS / "index.html").read_text(encoding="utf-8")
+    assert set(re.findall(r'rel="modulepreload" href="([^"]+)"', pagina)) == pedidos
